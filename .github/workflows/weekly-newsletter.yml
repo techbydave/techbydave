@@ -1,0 +1,48 @@
+name: TechByDave Weekly (Sunday newsletter)
+
+on:
+  # Every Sunday at 9:07am Toronto. Two crons because GitHub schedules in UTC
+  # and Toronto changes offset; the first step lets only the matching one run.
+  # It never double-sends: the script skips an issue Kit already has.
+  schedule:
+    - cron: "7 13 * * 0"   # 9:07am Toronto in summer time (EDT, UTC-4)
+    - cron: "7 14 * * 0"   # 9:07am Toronto in winter time (EST, UTC-5)
+  workflow_dispatch: {}    # "Run workflow" = build and send this week's issue now
+
+jobs:
+  send-weekly:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only run the cron that matches Toronto's current UTC offset
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          OFFSET=$(TZ=America/Toronto date +%z)
+          RUN=false
+          if [ "$EVENT" != "schedule" ]; then
+            RUN=true   # manual runs always go ahead
+          elif [ "$OFFSET" = "-0400" ] && [ "$SCHEDULE" = "7 13 * * 0" ]; then
+            RUN=true
+          elif [ "$OFFSET" = "-0500" ] && [ "$SCHEDULE" = "7 14 * * 0" ]; then
+            RUN=true
+          fi
+          echo "Toronto offset $OFFSET, event $EVENT, schedule '$SCHEDULE' -> run=$RUN"
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+
+      - name: Check out repo
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Send this week's issue
+        if: steps.gate.outputs.run == 'true'
+        env:
+          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+        run: python scripts/send_weekly_newsletter.py

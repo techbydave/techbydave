@@ -82,8 +82,8 @@ jobs:
           git add drafts
           git diff --cached --quiet || (git commit -m "Auto: daily draft" && git push)
 
-      # The daily email digest now has its own workflow (Daily newsletter
-      # digest), which runs at 9:30am Toronto time.
+      # The newsletter has its own workflow (TechByDave Weekly), which sends
+      # every Sunday at 9:07am Toronto time.
 
       - name: Build site
         run: |

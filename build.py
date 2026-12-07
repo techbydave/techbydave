@@ -827,6 +827,17 @@ footer.site-foot .sp{flex:1}
 .nl-page__recent{text-align:left}
 .nl-page__recent h2{font:800 1.1rem/1.2 var(--display);margin:0 0 .6rem}
 .nl-page__recent ul{margin:0;padding-left:1.1rem;display:grid;gap:.4rem}
+.nl-hero{display:flex;flex-direction:column;align-items:center;gap:1.1rem;margin-bottom:1.4rem}
+.nl-hero__face{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid var(--beacon);box-shadow:0 0 0 8px color-mix(in srgb,var(--beacon) 14%,transparent)}
+.nl-hero .nl-page__lead{margin-bottom:0}
+.nl-note{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.3rem;margin:0 0 2.2rem;font-size:1.02rem;line-height:1.6}
+.nl-note p{margin:0}
+.nl-note__sig{margin-top:.7rem!important;font:700 .95rem var(--display);color:var(--beacon)}
+.nl-page__recent li{display:flex;justify-content:space-between;gap:.8rem;align-items:baseline}
+.nl-v{flex:none;font:700 .74rem/1 var(--display);padding:.32rem .55rem;border-radius:99px;border:1px solid var(--line)}
+.nl-v--buy{color:#3ddc97;border-color:color-mix(in srgb,#3ddc97 45%,transparent)}
+.nl-v--wait{color:var(--beacon);border-color:color-mix(in srgb,var(--beacon) 45%,transparent)}
+.nl-v--skip{color:#ff7a7a;border-color:color-mix(in srgb,#ff7a7a 45%,transparent)}
 .nl-inline .newsletter-card{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center;justify-content:space-between}
 .nl-inline .nl-copy{flex:1 1 280px}
 .nl-inline .nl-form{flex:1 1 340px;max-width:470px}
@@ -1097,8 +1108,8 @@ POPUP_HTML = """
   <div class="nl-popup__backdrop" data-nl-close></div>
   <div class="newsletter-card nl-popup__card" role="dialog" aria-labelledby="nl-popup-title">
     <button type="button" class="nl-popup__close" data-nl-close aria-label="Close">&times;</button>
-    <h3 id="nl-popup-title" class="newsletter-card__title">Get TechByDave in your inbox</h3>
-    <p class="newsletter-card__body">One short daily digest of what got published. No spam, unsubscribe anytime.</p>
+    <h3 id="nl-popup-title" class="newsletter-card__title">Get TechByDave Weekly</h3>
+    <p class="newsletter-card__body">Every Sunday morning: the week's biggest tech stories and my honest verdict on each. Five minutes, free.</p>
     <form class="newsletter-form" action="__KIT_FORM_ACTION__" method="post">
       <label for="nl-email-popup" class="sr-only">Email address</label>
       <input id="nl-email-popup" type="email" name="email_address" placeholder="you@example.com" required />
@@ -1113,8 +1124,8 @@ INLINE_SIGNUP_HTML = """
 <section class="nl-inline wrap" id="newsletter">
   <div class="newsletter-card">
     <div class="nl-copy">
-      <h3 class="newsletter-card__title">Get TechByDave in your inbox</h3>
-      <p class="newsletter-card__body">One short daily digest of what got published. No spam, unsubscribe anytime.</p>
+      <h3 class="newsletter-card__title">Get TechByDave Weekly</h3>
+      <p class="newsletter-card__body">Every Sunday morning: the week's biggest tech stories and my honest verdict on each. Five minutes, free.</p>
     </div>
     <div class="nl-form">
       <form class="newsletter-form" action="__KIT_FORM_ACTION__" method="post">
@@ -1162,7 +1173,7 @@ Every post on {SITE_TITLE} goes out with my own take, and hands-on reviews are w
 
 ## Newsletter
 
-Want it without checking back constantly? Subscribe below for a once-daily digest of everything published that day: one email, no spam.
+Want it without checking back constantly? Subscribe to TechByDave Weekly: one email every Sunday morning with the week's biggest stories and my verdict on each.
 
 ## Affiliate links
 
@@ -1194,7 +1205,7 @@ Some posts contain Amazon Associates affiliate links. If you click one and make 
 
 ## Newsletter
 
-If you subscribe to the newsletter, your email address is stored with our email service provider, Kit, and used only to send you the daily digest. It is never sold or shared with third parties. You can unsubscribe at any time using the link in every email.
+If you subscribe to the newsletter, your email address is stored with our email service provider, Kit, and used only to send you TechByDave Weekly. It is never sold or shared with third parties. You can unsubscribe at any time using the link in every email.
 
 ## Contact
 
@@ -1253,7 +1264,7 @@ MEDIA_KIT_MARKDOWN = f"""{SITE_TITLE} is an independent consumer tech publicatio
 Our readers are people about to buy something. They come to {SITE_TITLE} to find out what changed, what it costs, and whether it's worth the upgrade.
 
 - **Social followers:** 3,000+ across TikTok, Instagram, YouTube, X and Pinterest
-- **Daily newsletter:** a once-a-day digest email sent to subscribers
+- **TechByDave Weekly:** a newsletter sent to subscribers every Sunday
 - **Publishing:** a new story every day, plus in-depth buying guides
 
 ## Ways to work with us
@@ -1261,7 +1272,7 @@ Our readers are people about to buy something. They come to {SITE_TITLE} to find
 - **Product reviews:** a hands-on written review plus a short video for TikTok, Instagram Reels and YouTube Shorts.
 - **Launch coverage:** we cover new products on launch day and respect embargoes.
 - **Buying guides:** we consider products for guides such as best new phones and best everyday-carry gadgets.
-- **Newsletter sponsorship:** one sponsored spot in the daily digest email, clearly labeled.
+- **Newsletter sponsorship:** one sponsored spot in TechByDave Weekly, clearly labeled.
 - **Sponsored posts and videos:** a dedicated piece about your product, always labeled as sponsored.
 
 ## Our review promise
@@ -2245,33 +2256,46 @@ def build():
             f.write(simple)
 
     # ---- newsletter.html: the link in every social bio (techbydave.com/newsletter) ----
+    VERDICT_WORD = {"BUY": "Worth it", "WAIT": "Wait", "SKIP": "Skip"}
+    def nl_verdict(m):
+        v = (m.get("verdict") or "").strip().upper()
+        return f'<span class="nl-v nl-v--{v.lower()}">{VERDICT_WORD[v]}</span>' if v in VERDICT_WORD else ""
     recent = "".join(
-        f'<li><a href="posts/{m["slug"]}.html">{html.escape(m.get("title", m["slug"]))}</a></li>'
-        for m in posts[:3])
+        f'<li><a href="posts/{m["slug"]}.html">{html.escape(m.get("title", m["slug"]))}</a>{nl_verdict(m)}</li>'
+        for m in [m for m in posts if (m.get("verdict") or "").strip().upper() in VERDICT_WORD][:4])
     nl_body = f"""
     <section class="nl-page" id="nl-page">
-      <p class="nl-page__kicker">Free newsletter</p>
-      <h1 class="nl-page__title">Is it worth it, or a waste?</h1>
-      <p class="nl-page__lead">Get {SITE_TITLE}'s honest gadget verdicts in your inbox: what to buy, what to skip, and the deals actually worth grabbing.</p>
+      <div class="nl-hero">
+        <img class="nl-hero__face" src="images/{ABOUT_PHOTO}" alt="Dave, who writes TechByDave Weekly" width="132" height="132" />
+        <div class="nl-hero__copy">
+          <p class="nl-page__kicker">Free, every Sunday</p>
+          <h1 class="nl-page__title">TechByDave Weekly</h1>
+          <p class="nl-page__lead">The week's biggest tech stories in five minutes, and my honest verdict on each: worth it, wait, or skip.</p>
+        </div>
+      </div>
       <form class="newsletter-form nl-page__form" action="{KIT_FORM_ACTION}" method="post">
         <label for="nl-email-page" class="sr-only">Email address</label>
         <input id="nl-email-page" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required />
-        <button type="submit">Subscribe</button>
+        <button type="submit">Get it on Sunday</button>
       </form>
       <p class="nl-status"></p>
-      <p class="nl-page__fine">Free. No spam. Unsubscribe anytime.</p>
+      <p class="nl-page__fine">Free. One email a week. Unsubscribe anytime.</p>
       <ul class="nl-page__perks">
-        <li><b>📱 Quick verdicts</b><span>Buy, wait or skip on new phones, laptops, earbuds and smart home gear.</span></li>
-        <li><b>💸 Smarter buys</b><span>Real deals and cheaper alternatives that do the same job.</span></li>
-        <li><b>✅ No hype</b><span>Short, honest and to the point. Read it in two minutes.</span></li>
+        <li><b>The week in tech</b><span>The stories that actually matter, each in a few lines, with a link if you want the full story.</span></li>
+        <li><b>A verdict on every one</b><span>Worth it, wait or skip, so you know what to do with your money.</span></li>
+        <li><b>Written by me</b><span>No hype and no press-release fluff. If something's a waste, I'll say so.</span></li>
       </ul>
+      <div class="nl-note">
+        <p>Hey, I'm Dave. I test gadgets and follow tech news so you don't have to. Every Sunday I send one short email with the week's biggest stories and whether they're worth your money. It's the same "worth it or a waste?" you know from my videos, just all in one place.</p>
+        <p class="nl-note__sig">Dave, TechByDave</p>
+      </div>
       {f'<div class="nl-page__recent"><h2>Recent verdicts</h2><ul>{recent}</ul></div>' if recent else ""}
     </section>"""
     with open(os.path.join(DIST_DIR, "newsletter.html"), "w", encoding="utf-8") as f:
         f.write(render_page(
-            title=html.escape(f"{SITE_TITLE} Newsletter: Daily Tech Verdicts by Email"),
-            description=html.escape(f"Get {SITE_TITLE}'s free newsletter: honest buy, wait or skip verdicts on new gadgets, "
-                                    f"plus deals and cheaper alternatives."),
+            title=html.escape(f"TechByDave Weekly: the week in tech, with honest verdicts"),
+            description=html.escape("A free email every Sunday: the week's biggest tech stories in five minutes, "
+                                    "with Dave's honest verdict on each: worth it, wait or skip."),
             canonical=f"{base}/newsletter.html", body=nl_body, signup=False))
 
     # ---- search index, app manifest ----

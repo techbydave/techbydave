@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-TechByDave: daily newsletter digest, sent through Kit.
+TechByDave Weekly: the Sunday newsletter, sent through Kit.
 
-Replaces the old Netlify Forms + Resend version. Kit now holds your
-subscribers, sends the email, and adds the unsubscribe link.
+Kit holds your subscribers, sends the email, and adds the unsubscribe link.
 
-Once a day (when the workflow runs, right after the daily post is written):
-  1. finds posts in posts/ dated or published today (exits quietly if none),
-  2. skips if today's digest was already created in Kit,
+Every Sunday morning (when the workflow runs):
+  1. finds posts in posts/ dated or published in the last 7 days, and keeps
+     the newest five (exits quietly if there are none),
+  2. skips if this week's issue was already created in Kit,
   3. creates a Kit broadcast to ALL your subscribers, scheduled to send
-     15 minutes from now so the site has time to finish deploying.
+     15 minutes from now. Each story shows its verdict (worth it, wait, skip).
 
 The time of day is controlled by the cron lines in the workflow, not here.
 
@@ -19,9 +19,6 @@ Standard library only. Environment variables:
   DRY_RUN       "true" = check the key and print the email, send nothing
   FORCE         "true" = ignore the duplicate check
   DIGEST_DATE   override "today" for testing (YYYY-MM-DD)
-
-The email uses images/email-header.png from your site, so keep that file in
-your images/ folder.
 """
 
 import html
@@ -47,6 +44,8 @@ POSTS_DIR = Path("posts")
 
 NOW_LOCAL = datetime.now(ZoneInfo(TIMEZONE))
 TODAY = os.environ.get("DIGEST_DATE", "").strip() or NOW_LOCAL.strftime("%Y-%m-%d")
+WEEK_START = (datetime.strptime(TODAY, "%Y-%m-%d") - timedelta(days=6)).strftime("%Y-%m-%d")
+MAX_STORIES = 5
 
 
 def fail(msg):
@@ -84,15 +83,16 @@ def parse_frontmatter(text):
     return fm, m.group(2)
 
 
-def find_todays_posts():
+def find_weeks_posts():
     posts = []
     if not POSTS_DIR.exists():
         fail(f"posts folder not found (cwd: {os.getcwd()})")
     for f in sorted(POSTS_DIR.glob("*.md")):
         fm, body = parse_frontmatter(f.read_text(encoding="utf-8"))
-        # Include posts dated today AND posts that went live today (a draft you
-        # edited and published a day late still gets emailed).
-        if TODAY not in (fm.get("date", "")[:10], fm.get("published", "")[:10]):
+        # Posts dated this week AND posts that went live this week (a draft you
+        # edited and published late still makes it in).
+        days = {fm.get("date", "")[:10], fm.get("published", "")[:10]} - {""}
+        if not any(WEEK_START <= d <= TODAY for d in days):
             continue
         title = fm.get("title") or f.stem
         slug = fm.get("slug") or slugify(title)
@@ -109,11 +109,13 @@ def find_todays_posts():
             "excerpt": excerpt,
             "image": post_image(fm, body),
             "tag": (fm.get("tags") or "").split(",")[0].strip(),
-            "sort": fm.get("date", "")[:10] + fm.get("published", ""),
+            "verdict": (fm.get("verdict") or "").strip().upper(),
+            "verdict_line": fm.get("verdict_line") or "",
+            "sort": max(days),
         })
     # Newest post first, so it becomes the email's lead story and subject line.
     posts.sort(key=lambda p: p["sort"], reverse=True)
-    return posts
+    return posts[:MAX_STORIES]
 
 
 # ---------------------------------------------------------------------------
@@ -122,7 +124,6 @@ def find_todays_posts():
 # ---------------------------------------------------------------------------
 
 SITE_NAME = "TechByDave"
-HEADER_IMAGE = "email-header.png"          # lives in images/ on the site
 SOCIALS = [
     ("Instagram", "https://www.instagram.com/techby_dave"),
     ("X", "https://x.com/techby_dave"),
@@ -177,6 +178,20 @@ def picture(p, radius=14):
             f"border-radius:{radius}px;margin:0 0 18px'></a>")
 
 
+VERDICTS = {"BUY": ("Worth it", "#3ddc97"), "WAIT": ("Wait", BEACON), "SKIP": ("Skip", "#ff7a7a")}
+
+
+def verdict(p):
+    if p["verdict"] not in VERDICTS:
+        return ""
+    word, color = VERDICTS[p["verdict"]]
+    line = (f" <span style='color:{INK_SOFT};font:400 15px/1.5 {TEXT}'>{esc(p['verdict_line'])}</span>"
+            if p["verdict_line"] else "")
+    return (f"<p style='margin:0 0 14px;font:700 14px/1.5 {DISPLAY};color:{color}'>"
+            f"<span style='display:inline-block;border:1px solid {color};border-radius:99px;padding:3px 10px;margin-right:6px'>"
+            f"My verdict: {word}</span>{line}</p>")
+
+
 def lead_story(p):
     return (
         f"<tr><td style='padding:28px 32px 8px'>"
@@ -187,6 +202,7 @@ def lead_story(p):
           f"{esc(p['title'])}</h1></a>"
         + (f"<p style='margin:0 0 22px;font:400 18px/1.55 {TEXT};color:{INK_SOFT}'>{esc(p['excerpt'])}</p>"
            if p["excerpt"] else "")
+        + verdict(p)
         + f"<table role='presentation' cellpadding='0' cellspacing='0' border='0'><tr>"
           f"<td style='background:{BEACON};border-radius:99px'>"
           f"<a href='{esc(p['url'])}' style='display:inline-block;padding:12px 22px;font:700 15px/1 {DISPLAY};"
@@ -206,9 +222,17 @@ def more_story(p):
           f"{esc(p['title'])}</h2></a>"
         + (f"<p style='margin:0 0 10px;font:400 16px/1.55 {TEXT};color:{INK_SOFT}'>{esc(p['excerpt'])}</p>"
            if p["excerpt"] else "")
+        + verdict(p)
         + f"<a href='{esc(p['url'])}' style='font:600 14px/1 {DISPLAY};color:{TRAIL};text-decoration:none'>"
           f"Read more &rarr;</a></td></tr>"
     )
+
+
+def week_label():
+    a = datetime.strptime(WEEK_START, "%Y-%m-%d"); b = datetime.strptime(TODAY, "%Y-%m-%d")
+    first = f"{a:%B} {a.day}" if a.month != b.month else f"{a:%B} {a.day}"
+    last = f"{b.day}" if a.month == b.month else f"{b:%B} {b.day}"
+    return f"The week of {first} to {last}, {b.year}"
 
 
 def build_html(posts):
@@ -220,11 +244,13 @@ def build_html(posts):
 <tr><td align="center" style="padding:0 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"
        style="width:100%;max-width:600px;background:{PANEL};border:1px solid {LINE};border-radius:18px;overflow:hidden">
-  <tr><td style="padding:0">
-    <a href="{esc(SITE_URL)}/" style="text-decoration:none">
-      <img src="{esc(image_url(HEADER_IMAGE))}" alt="{SITE_NAME}: the daily digest" width="600"
-           style="display:block;width:100%;max-width:600px;height:auto;border:0;background:{BG};color:{INK};font:800 18px/1.4 {DISPLAY};padding:0">
+  <tr><td style="padding:30px 32px 6px">
+    <div style="font:600 13px/1 {DISPLAY};color:{TRAIL};margin:0 0 12px">{esc(week_label())}</div>
+    <a href="{esc(SITE_URL)}/newsletter.html" style="text-decoration:none">
+      <div style="font:800 34px/1.05 {DISPLAY};letter-spacing:-0.8px;color:{INK}">
+        <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:{BEACON};margin-right:10px;vertical-align:middle"></span>TechByDave Weekly</div>
     </a>
+    <p style="margin:14px 0 0;font:400 17px/1.55 {TEXT};color:{INK_SOFT}">Hey, it's Dave. Here are this week's biggest tech stories, and my verdict on each: worth it, wait or skip.</p>
   </td></tr>
   {lead_story(posts[0])}
   <tr><td style="height:22px;line-height:22px">&nbsp;</td></tr>
@@ -235,7 +261,7 @@ def build_html(posts):
     <a href="{esc(SITE_URL)}/" style="color:{INK};text-decoration:none;font-weight:800">{SITE_NAME}</a>
     &nbsp;&middot;&nbsp; <a href="{esc(SITE_URL)}/" style="color:{TRAIL};text-decoration:none">{esc(SITE_URL.split('//')[-1])}</a><br>
     {socials}<br>
-    <span style="font-size:13px">You're getting this because you subscribed at {esc(SITE_URL.split('//')[-1])}.</span>
+    <span style="font-size:13px">You're getting TechByDave Weekly because you subscribed at {esc(SITE_URL.split('//')[-1])}. See you next Sunday.</span>
   </td></tr>
 </table>
 </td></tr>
@@ -252,12 +278,12 @@ def main():
     if not KIT_API_KEY:
         fail("KIT_API_KEY is not set.")
 
-    posts = find_todays_posts()
+    posts = find_weeks_posts()
     if not posts:
-        print(f"No posts dated {TODAY}. Nothing to send.")
+        print(f"No posts from {WEEK_START} to {TODAY}. Nothing to send.")
         return
 
-    subject = posts[0]["title"]
+    subject = f"TechByDave Weekly: {posts[0]['title']}"
     preview = posts[0]["excerpt"][:140]
     send_at = (datetime.now(timezone.utc) + timedelta(minutes=SEND_DELAY_MINUTES)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -272,14 +298,14 @@ def main():
         return
 
     if not FORCE and already_created(subject):
-        print("Today's digest was already created. Skipping.")
+        print("This week's issue was already created. Skipping.")
         return
 
     result = kit("/broadcasts", method="POST", body={
         "subject": subject,
         "preview_text": preview,
         "content": build_html(posts),
-        "description": f"Daily digest {TODAY}",
+        "description": f"TechByDave Weekly {TODAY}",
         "public": False,
         "send_at": send_at,
     })
@@ -293,5 +319,5 @@ if __name__ == "__main__":
     except SystemExit:
         raise
     except Exception as e:
-        print(f"Digest failed: {e}", file=sys.stderr)
+        print(f"Weekly newsletter failed: {e}", file=sys.stderr)
         sys.exit(1)
