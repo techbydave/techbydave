@@ -354,17 +354,34 @@ def in_google(meta):
 
 
 def generate_sitemap(posts):
+    """Lists every page Google should index, each with a <lastmod> date so Google
+    knows what changed and recrawls it sooner. Posts use their "updated:" time
+    (or publish time); the homepage, archive and topic pages use their newest
+    post's date. The fixed pages (about, contact...) leave lastmod out, since a
+    date that changes on every build without the page changing makes Google
+    ignore lastmod for the whole site."""
     posts = [m for m in posts if in_google(m)]
     base = SITE_URL.rstrip("/")
-    urls = [f"{base}/", f"{base}/about.html", f"{base}/editorial-policy.html",
-            f"{base}/contact.html", f"{base}/privacy.html", f"{base}/media-kit.html"]
-    urls += [f"{base}/archive.html", f"{base}/newsletter.html"]
-    urls += [f"{base}/topics/{slug}.html" for _, slug, _ in TOPICS
-             if any(slug in {t for _, t in topics_for(m)} for m in posts)]
-    urls += [f"{base}/posts/{m['slug']}.html" for m in posts]
-    entries = "".join(f"\n  <url><loc>{html.escape(u)}</loc></url>" for u in urls)
+
+    def post_date(m):
+        published = m["_published"].isoformat(timespec="seconds")
+        return _modified(m, published)
+
+    newest = max((post_date(m) for m in posts), default="")
+    entries = [(f"{base}/", newest)]
+    entries += [(f"{base}/{page}", "") for page in
+                ("about.html", "editorial-policy.html", "contact.html", "privacy.html", "media-kit.html")]
+    entries += [(f"{base}/archive.html", newest), (f"{base}/newsletter.html", "")]
+    for _, slug, _ in TOPICS:
+        in_topic = [post_date(m) for m in posts if slug in {t for _, t in topics_for(m)}]
+        if in_topic:
+            entries.append((f"{base}/topics/{slug}.html", max(in_topic)))
+    entries += [(f"{base}/posts/{m['slug']}.html", post_date(m)) for m in posts]
+    xml = "".join(
+        f"\n  <url><loc>{html.escape(u)}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>"
+        for u, d in entries)
     return f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{entries}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{xml}
 </urlset>"""
 
 
@@ -2195,10 +2212,10 @@ def build():
              "description": "Honest buy, wait or skip verdicts on new gadgets, by Dave in Toronto.",
              "logo": {"@type": "ImageObject", "url": f"{base}/icon-512.png", "width": 512, "height": 512},
              "founder": {"@id": base + "/about.html#dave"},
-             "sameAs": [u for _, u in SOCIAL_LINKS]},
+             "sameAs": [u for _, u in SOCIAL_LINKS] + [AMAZON_STOREFRONT]},
             {"@type": "Person", "@id": base + "/about.html#dave", "name": AUTHOR_NAME,
              "url": base + "/about.html", "jobTitle": "Tech reviewer", "worksFor": {"@id": base + "/#org"},
-             "sameAs": [u for _, u in SOCIAL_LINKS]},
+             "sameAs": [u for _, u in SOCIAL_LINKS] + [AMAZON_STOREFRONT]},
         ],
     }, ensure_ascii=False).replace("</", "<\\/")
     index = render_page(
@@ -2246,11 +2263,31 @@ def build():
         {markdown_to_html(md)}
       </div>
     </article>"""
+        # The About page tells Google it's Dave's profile page, pointing at the same
+        # Person and Organization as the homepage, so searches for "tech by dave"
+        # connect the person, the brand and the socials.
+        about_schema = ""
+        if filename == "about.html":
+            about_schema = '<script type="application/ld+json">' + json.dumps({
+                "@context": "https://schema.org",
+                "@type": "ProfilePage",
+                "@id": f"{base}/about.html",
+                "url": f"{base}/about.html",
+                "name": f"About Dave, founder of {SITE_TITLE}",
+                "isPartOf": {"@id": base + "/#website"},
+                "mainEntity": {"@type": "Person", "@id": base + "/about.html#dave", "name": AUTHOR_NAME,
+                               "url": f"{base}/about.html", "jobTitle": "Tech reviewer",
+                               "worksFor": {"@type": "Organization", "@id": base + "/#org",
+                                            "name": SITE_TITLE, "url": base + "/"},
+                               "image": f"{base}/images/{ABOUT_PHOTO}",
+                               "sameAs": [u for _, u in SOCIAL_LINKS] + [AMAZON_STOREFRONT]},
+            }, ensure_ascii=False).replace("</", "<\\/") + "</script>"
         simple = render_page(
             title=html.escape(SIMPLE_PAGE_TITLES.get(filename, f"{page_title} \u00b7 {SITE_TITLE}")),
             description=html.escape(desc),
             canonical=f"{base}/{filename}",
             body=body,
+            head_extra=about_schema,
         )
         with open(os.path.join(DIST_DIR, filename), "w", encoding="utf-8") as f:
             f.write(simple)
