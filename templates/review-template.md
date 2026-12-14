@@ -57,5 +57,3 @@ HOW TO USE THIS TEMPLATE
 ## My take
 
 [Your final verdict in 2-3 sentences, in your own words.]
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

@@ -10,9 +10,9 @@ verdict: SKIP
 verdict_line: Skip the $5,899 flagship. The NW-ZX900 or a discounted previous model is the sane buy.
 ---
 
-The [Sony NW-WM1ZM3](https://www.amazon.com/s?k=Sony+NW-WM1ZM3&tag=techtreck02-20) weighs about 670 g. The model it replaces weighs 490 g. That's a lot of extra metal to carry around for a music player, and Sony is charging for every gram of it: $5,899.99 in the US.
+The Sony NW-WM1ZM3 weighs about 670 g. The model it replaces weighs 490 g. That's a lot of extra metal to carry around for a music player, and Sony is charging for every gram of it: $5,899.99 in the US.
 
-Sony announced three players this week. Alongside the Sony NW-WM1ZM3 are the [Sony NW-WM1AM3](https://www.amazon.com/s?k=Sony+NW-WM1AM3&tag=techtreck02-20) at $2,999.99 and the [Sony NW-ZX900](https://www.amazon.com/s?k=Sony+NW-ZX900&tag=techtreck02-20) at $1,899.99. All three run Android 16, and US preorders opened October 15.
+Sony announced three players this week. Alongside the Sony NW-WM1ZM3 are the Sony NW-WM1AM3 at $2,999.99 and the Sony NW-ZX900 at $1,899.99. All three run Android 16, and US preorders opened October 15.
 
 ## What the money buys
 
@@ -37,5 +37,3 @@ Release details are messy. Sony Japan confirmed November 27, 2026, with prices o
 I don't see the point of this than just a waste of money , this is also not offering a feature worth trying and even with my take , people are still going to spend money on wanting the feeling of having the a new redesign iPod 
 
 **Sources:** [The PC Enthusiast](https://thepcenthusiast.com/sony-nw-wm1zm3-wm1am3-zx900-walkman/), [Porta-Fi](https://porta-fi.com/sony-nw-wm1zm3-nw-wm1am3-nw-zx900-walkman/), [Tech AI Wire](https://techaiwire.com/articles/sony-walkman-nw-wm1zm3-nw-wm1am3-nw-zx900-price/), [What Hi-Fi?](https://www.whathifi.com/hi-fi/portable-music-players/sony-launches-two-new-hi-res-walkmans-but-the-prices-may-shock-you), [ASCII.jp](https://ascii.jp/en/elem/000/004/443/4443119/), [BTTR](https://www.bttr.reviews/the-walkman-is-back/), [Audiomatome](https://audiomatome.com/en/news/2026-10-16-sony-walkman-wm1m3-zx900/)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

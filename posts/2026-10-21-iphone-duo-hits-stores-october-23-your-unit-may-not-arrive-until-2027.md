@@ -8,7 +8,7 @@ snippet: Apple's first foldable starts at $1,999 and goes on sale October 23, bu
 image: dailypics2.png
 ---
 
-Within about half an hour of preorders opening on October 16, Macworld's U.S. tracking showed delivery estimates for the [iPhone Duo](https://www.amazon.com/s?k=iPhone+Duo&tag=techtreck02-20) slipping to January 25, 2027. The phone goes on sale October 23. If you didn't order in that first window, you're probably buying a 2027 phone.
+Within about half an hour of preorders opening on October 16, Macworld's U.S. tracking showed delivery estimates for the iPhone Duo slipping to January 25, 2027. The phone goes on sale October 23. If you didn't order in that first window, you're probably buying a 2027 phone.
 
 That's the practical story. The rest is what you'd be waiting for.
 
@@ -18,7 +18,7 @@ The iPhone Duo is Apple's first foldable, and it's book-style. It has a 5.4-inch
 
 ## What it costs
 
-It starts at $1,999 for 256GB. The 512GB model is $2,199, 1TB is $2,599, and 2TB is $3,199. Colors are Star White and Night Sky. Apple's own financing works out to $83.29 a month over 24 months for the base model. Cases are extra: the [iPhone Duo Case](https://www.amazon.com/s?k=iPhone+Duo+Case&tag=techtreck02-20) is $79, and the [iPhone Duo Folio with Kickstand](https://www.amazon.com/s?k=iPhone+Duo+Folio+with+Kickstand&tag=techtreck02-20) is $129.
+It starts at $1,999 for 256GB. The 512GB model is $2,199, 1TB is $2,599, and 2TB is $3,199. Colors are Star White and Night Sky. Apple's own financing works out to $83.29 a month over 24 months for the base model. Cases are extra: the iPhone Duo Case is $79, and the iPhone Duo Folio with Kickstand is $129.
 
 ## What you give up
 
@@ -41,5 +41,3 @@ If you can wait, wait. Foldables tend to get thinner, lighter and cheaper over t
 i have had many tweets about this device already with its release and i want to say its a mix of feelings for me , knowing that the screen is the problem and the fact that they are late to the game of foldables , they have waited to release such a device but still sucks because of its screen and under display camera , which for the first trails of most companies doesn't work 
 
 **Sources:** [MacRumors](https://www.macrumors.com/2026/09/09/iphone-duo-pricing-pre-orders-release-date/), [Make Tech Easier](https://maketecheasier.com/iphone-duo-foldable-price-release-date/), [Macworld](https://www.macworld.com/article/2629813/iphone-duo-folding-design-price-specs-release-date.html), [AT&T](https://www.att.com/buy/phones/apple-iphone-duo.html), [T-Mobile](https://www.t-mobile.com/cell-phone/apple-iphone-duo), [Wikipedia](https://en.wikipedia.org/wiki/IPhone_Duo), [Engadget](https://www.engadget.com/)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

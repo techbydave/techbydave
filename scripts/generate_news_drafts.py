@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
 """
-Tuesday and Thursday news drafts for TechByDave.
+Question-and-answer drafts for TechByDave, every weekday.
 
-At 5:00am Toronto time on Tuesdays and Thursdays this:
-  1. uses Claude + web search to find the TWO biggest consumer-tech stories of
-     the week (launches, openings, price changes, big announcements),
-  2. writes each one into drafts/ as a QUESTION-AND-ANSWER draft, like the
-     iPhone 15 Plus draft: a search-friendly headline, tags, a verdict, and a
-     list of questions for YOU to answer in your own words. Under each
-     question are the facts the research found, so you don't have to dig.
-  3. puts the sources at the bottom of the post.
+Two kinds, same format:
+  - "news"  (Tuesday and Thursday, 5:00am): the TWO biggest consumer-tech
+    stories of the week. Run by .github/workflows/news-drafts.yml.
+  - "guide" (Monday, Wednesday and Friday, about 4am): ONE product people are
+    searching for right now, as buying questions (is it worth it, X vs Y,
+    should I upgrade). Run by generate_posts.py from deploy.yml.
+
+Each draft goes into drafts/ with a search-friendly headline, tags, a verdict,
+and a list of questions for YOU to answer in your own words. Under each
+question are the facts the research found, so you don't have to dig. The
+sources go at the bottom. There are no shopping or affiliate links.
 
 Nothing goes live on its own. Every question is an "[[ADD YOUR ANSWER: ...]]"
 line, and the 9:00am publish step (publish_drafts.py) holds a draft until all
 of those lines are replaced with your answers.
 
-The Monday/Wednesday/Friday buying-guide drafts are a separate script
-(generate_posts.py) and keep running as before.
-
-Run by .github/workflows/news-drafts.yml. Needs ANTHROPIC_API_KEY.
+Needs ANTHROPIC_API_KEY.
 """
 
 import os
@@ -31,31 +31,31 @@ import anthropic
 from generate_posts import (
     DRAFTS_DIR,
     MODEL,
-    AMAZON_AFFILIATE_TAG,
-    _amazon_search_url,
     _clean_sources,
     _single_line,
     _strip_citation_tags,
     _tag_list,
-    AFFILIATE_DISCLOSURE,
     existing_titles,
     now_local,
     slugify,
 )
 
-NEWS_DAYS = {1, 3}      # Tuesday, Thursday (Monday=0)
-NUM_STORIES = 2
-MAX_SEARCHES = 8        # 2 to find the week's biggest stories, then ~3 per story
+# Which days each kind runs (Monday=0), how many drafts, and how many web searches.
+KINDS = {
+    "news":  {"days": {1, 3},    "stories": 2, "searches": 8, "label": "Tuesday and Thursday"},
+    "guide": {"days": {0, 2, 4}, "stories": 1, "searches": 5, "label": "Monday, Wednesday and Friday"},
+}
 
-SUBMIT_TOOL = {
+def submit_tool(num_stories):
+    return {
     "name": "submit_news_drafts",
-    "description": "Submit both story drafts once research is done. Call exactly once, as your final action.",
+    "description": "Submit the story drafts once research is done. Call exactly once, as your final action.",
     "input_schema": {
         "type": "object",
         "properties": {
             "stories": {
                 "type": "array",
-                "description": f"Exactly {NUM_STORIES} different stories.",
+                "description": f"Exactly {num_stories} different stor{'y' if num_stories == 1 else 'ies'}.",
                 "items": {
                     "type": "object",
                     "properties": {
@@ -81,7 +81,6 @@ SUBMIT_TOOL = {
                                 "required": ["heading", "prompt", "facts"],
                             },
                         },
-                        "product_mentions": {"type": "array", "items": {"type": "string"}, "description": "Exact names of real, buyable products in the facts. Empty if none."},
                         "sources": {
                             "type": "array",
                             "items": {
@@ -92,19 +91,23 @@ SUBMIT_TOOL = {
                             "description": "Every page the facts came from: site name and full https URL. At least 3, from at least 2 different outlets.",
                         },
                     },
-                    "required": ["title", "snippet", "tags", "verdict", "verdict_line", "what_happened", "questions", "product_mentions", "sources"],
+                    "required": ["title", "snippet", "tags", "verdict", "verdict_line", "what_happened", "questions", "sources"],
                 },
             }
         },
         "required": ["stories"],
     },
-}
+    }
 
 
-def build_prompt(today, avoid_titles):
+def build_prompt(kind, today, avoid_titles):
     avoid = ""
     if avoid_titles:
         avoid = "The blog already covered these, so pick different stories:\n" + "\n".join(f"- {t}" for t in avoid_titles[-30:]) + "\n\n"
+    if kind == "guide":
+        return build_guide_prompt(today, avoid)
+    NUM_STORIES = KINDS["news"]["stories"]
+    MAX_SEARCHES = KINDS["news"]["searches"]
     return f"""You are the research assistant for "TechByDave", a consumer tech blog whose angle is
 "Worth it or a waste? Honest gadget verdicts and smarter buys." Today is {today:%A, %B %d, %Y}.
 
@@ -134,12 +137,45 @@ Rules:
 Research first, then call submit_news_drafts exactly once."""
 
 
-def call_claude(prompt):
+def build_guide_prompt(today, avoid):
+    searches = KINDS["guide"]["searches"]
+    return f"""You are the research assistant for "TechByDave", a consumer tech blog whose angle is
+"Worth it or a waste? Honest gadget verdicts and smarter buys." Today is {today:%A, %B %d, %Y}.
+
+Your job: pick ONE consumer-tech product that people are searching for right now and prepare a
+question-and-answer buying draft about it. Dave (the editor) writes every answer himself; you supply
+the headline, tags, verdict, the questions and the sourced facts he needs.
+
+Pick something a small, new site can rank for: a product that just launched or got a price, a big
+price drop or deal, or a comparison people are weighing (the new model against last year's or its main
+rival). Phones, laptops, tablets, wearables, headphones, smart home, gaming hardware, cameras and
+everyday-carry gadgets. Skip enterprise software, funding rounds, lawsuits and research papers.
+
+{avoid}You have {searches} web searches. Plan them like this:
+1. What's trending in consumer tech right now, to pick the product.
+2. Its exact facts: model name, price (US first), release date, key specs, what changed.
+3. Current deals or the best price for it.
+4. The best alternatives: a cheaper rival or the older model, with prices and the key differences.
+5. Its Canadian price or availability if a source lists it, or the next fact you still need.
+
+Rules:
+- Only state facts your search results confirm. If something is rumoured, say "rumoured" and name who reported it.
+- Every fact names its source in brackets.
+- The headline is for Google: exact product name first, then the question or key fact, under 60
+  characters (for example "Pixel 11a vs Pixel 10a: Is It Worth the Upgrade?"). No puns.
+- 5-7 questions real buyers search, in a sensible reading order: price and where to buy, what's new,
+  "is it worth it", "X vs Y", "should I upgrade from X", the cheaper alternative, Canada availability.
+- Never write as if you used the product. Never invent quotes.
+
+Research first, then call submit_news_drafts exactly once, with exactly 1 story."""
+
+
+def call_claude(prompt, num_stories, max_searches):
     client = anthropic.Anthropic()
     response = client.messages.create(
         model=MODEL,
         max_tokens=12000,
-        tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": MAX_SEARCHES}, SUBMIT_TOOL],
+        tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": max_searches}, submit_tool(num_stories)],
         messages=[{"role": "user", "content": prompt}],
     )
     call = next((b for b in response.content if b.type == "tool_use" and b.name == "submit_news_drafts"), None)
@@ -148,14 +184,14 @@ def call_claude(prompt):
     stories = call.input.get("stories") or []
     if not stories:
         raise ValueError("No stories returned.")
-    return stories[:NUM_STORIES]
+    return stories[:num_stories]
 
 
 def clean(text):
     return _single_line(_strip_citation_tags(str(text or "")))
 
 
-def render_story(story, today):
+def render_story(story, today, kind):
     title = clean(story["title"])
     slug = slugify(title)
     if not slug:
@@ -184,13 +220,7 @@ def render_story(story, today):
                  "Change the verdict at the top of this file if you disagree with it. Delete this whole line when done.]]")
 
     body = "\n\n".join(parts)
-    names = [clean(n) for n in story.get("product_mentions", []) if clean(n)][:3]
-    linked = bool(names and AMAZON_AFFILIATE_TAG)
-    if linked:
-        body += "\n\n**Check today's price:** " + ", ".join(f"[{n}]({_amazon_search_url(n)})" for n in names)
     body += "\n\n## Sources\n\n" + "\n".join(f"- [{n}]({u})" for n, u in sources)
-    if linked:
-        body += AFFILIATE_DISCLOSURE
 
     verdict = clean(story.get("verdict")).upper()
     if verdict not in ("BUY", "WAIT", "SKIP"):
@@ -200,7 +230,7 @@ def render_story(story, today):
         f"title: {title}",
         f"date: {today.isoformat()}",
         f"slug: {slug}",
-        "type: news",
+        f"type: {kind}",
         f"tags: {', '.join(_tag_list(story.get('tags')))}",
         f"snippet: {clean(story.get('snippet'))}",
         f"verdict: {verdict}",
@@ -210,25 +240,26 @@ def render_story(story, today):
     return slug, front + "\n\n" + body + "\n"
 
 
-def main():
+def run(kind):
+    cfg = KINDS[kind]
     if not os.environ.get("ANTHROPIC_API_KEY"):
         print("ERROR: ANTHROPIC_API_KEY is not set.", file=sys.stderr)
         sys.exit(1)
     today = now_local().date()
     force = os.environ.get("FORCE", "").lower() == "true"
-    if not force and today.weekday() not in NEWS_DAYS:
-        print("No news drafts today: they're written on Tuesday and Thursday.")
+    if not force and today.weekday() not in cfg["days"]:
+        print(f"No {kind} drafts today: they're written on {cfg['label']}.")
         return
-    if not force and any("type: news" in f.read_text(errors="ignore") for f in Path(DRAFTS_DIR).glob(f"{today.isoformat()}-*.md")):
-        print("Today's news drafts already exist. Skipping.")
+    if not force and any(f"type: {kind}" in f.read_text(errors="ignore") for f in Path(DRAFTS_DIR).glob(f"{today.isoformat()}-*.md")):
+        print(f"Today's {kind} draft already exists. Skipping.")
         return
 
-    stories = call_claude(build_prompt(today, existing_titles()))
+    stories = call_claude(build_prompt(kind, today, existing_titles()), cfg["stories"], cfg["searches"])
     DRAFTS_DIR.mkdir(parents=True, exist_ok=True)
     written = 0
     for story in stories:
         try:
-            slug, text = render_story(story, today)
+            slug, text = render_story(story, today, kind)
         except ValueError as e:
             print(f"  skipped a story: {e}", file=sys.stderr)
             continue
@@ -238,7 +269,11 @@ def main():
         print(f"  wrote {path}")
     if not written:
         raise RuntimeError("No drafts were written.")
-    print(f"Done: {written} news draft(s).")
+    print(f"Done: {written} {kind} draft(s).")
+
+
+def main():
+    run("news")
 
 
 if __name__ == "__main__":

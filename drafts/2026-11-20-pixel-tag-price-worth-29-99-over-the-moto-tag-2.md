@@ -8,11 +8,11 @@ verdict: BUY
 verdict_line: Buy it for a wallet or bag if you're on Android. For keys, the Moto Tag 2 at $19.99 is the better value.
 ---
 
-The Google [Pixel Tag](https://www.amazon.com/s?k=Pixel+Tag&tag=techtreck02-20) costs $29.99 for one or $99.99 for a four-pack, and it's a good tracker with one awkward flaw: it has no way to attach to your keys. If you carry an Android phone and want something that slips into a wallet or luggage pocket, buy it. If you mostly want a tag for a key ring, a cheaper round tracker does that job better.
+The Google Pixel Tag costs $29.99 for one or $99.99 for a four-pack, and it's a good tracker with one awkward flaw: it has no way to attach to your keys. If you carry an Android phone and want something that slips into a wallet or luggage pocket, buy it. If you mostly want a tag for a key ring, a cheaper round tracker does that job better.
 
 ## Quick verdict: buy for wallets and bags, skip for keys
 
-The Pixel Tag is the first tracker Google has built for its own Find Hub network. It's a thin stainless steel tag with UWB for arrow-and-distance finding, a loud speaker, and a replaceable battery. How-To Geek's review calls it the best Android tracker you can buy, then dings it for having no mounting point. That means a keychain case is an extra purchase. The [Moto Tag 2](https://www.amazon.com/s?k=Moto+Tag+2&tag=techtreck02-20) matches it on features for less money right now, so the Pixel Tag wins only if its shape suits where you'll carry it.
+The Pixel Tag is the first tracker Google has built for its own Find Hub network. It's a thin stainless steel tag with UWB for arrow-and-distance finding, a loud speaker, and a replaceable battery. How-To Geek's review calls it the best Android tracker you can buy, then dings it for having no mounting point. That means a keychain case is an extra purchase. The Moto Tag 2 matches it on features for less money right now, so the Pixel Tag wins only if its shape suits where you'll carry it.
 
 ## What the Pixel Tag actually brings
 
@@ -27,9 +27,9 @@ Compatibility is wide: Android 9 or newer via Fast Pair. But the precise-finding
 - **US:** $29.99 for one tag, $99.99 for four (about $25 each). Colors are silver and a pale green called Fog.
 - **Where:** Google Store for both packs. Amazon carries the single tag at $30, per 9to5Google's deal roundups.
 - **Canada:** The Canadian Google Store lists it from $39.99 CAD, and it went on sale November 11 there too. The Canadian page listed a four-pack, but I couldn't confirm a live four-pack price. iPhone in Canada notes the single-tag price matches the AirTag's in Canada.
-- **Discounts:** None on the tag itself that I could confirm. The Google Store does offer $5 off a [Spigen Vault](https://www.amazon.com/s?k=Spigen+Vault&tag=techtreck02-20) keychain with a single tag, and $5 off a [Bellroy Lite Case Duo](https://www.amazon.com/s?k=Bellroy+Lite+Case+Duo&tag=techtreck02-20) with the four-pack. Given you'll probably need one of those, take it.
+- **Discounts:** None on the tag itself that I could confirm. The Google Store does offer $5 off a Spigen Vault keychain with a single tag, and $5 off a Bellroy Lite Case Duo with the four-pack. Given you'll probably need one of those, take it.
 
-The real Black Friday action is elsewhere. 9to5Google tracks the Moto Tag 2 at a record-low $19 on Amazon, or $17.50 each in a four-pack, and [Pixel Watch 5](https://www.amazon.com/s?k=Pixel+Watch+5&tag=techtreck02-20) at $100 off.
+The real Black Friday action is elsewhere. 9to5Google tracks the Moto Tag 2 at a record-low $19 on Amazon, or $17.50 each in a four-pack, and Pixel Watch 5 at $100 off.
 
 ## Who should buy it, and who should skip it
 
@@ -40,16 +40,16 @@ The real Black Friday action is elsewhere. 9to5Google tracks the Moto Tag 2 at a
 
 **Skip it if:**
 - You want a tag for keys and bags with loops. Without a built-in mount, you're adding a case, which pushes the real cost up.
-- You're on an iPhone. This only works with Android's Find Hub. Apple's [AirTag 2](https://www.amazon.com/s?k=AirTag+2&tag=techtreck02-20) is the iPhone pick, and the two list at the same $29.99 in the US.
+- You're on an iPhone. This only works with Android's Find Hub. Apple's AirTag 2 is the iPhone pick, and the two list at the same $29.99 in the US.
 - You'd rather split one tracker between Apple and Google networks. See Pebblebee below.
 
 ## Cheaper or better alternatives
 
 **Moto Tag 2, $19.99 on Amazon right now.** Android Authority says it's a circular tag with UWB, a speaker and a CR2032 battery. It's rated IP68 against the Pixel Tag's IP67, and its battery is rated over 600 days. It's also smaller and lighter, and round tags fit existing key-ring accessories. Usually it runs $20 for one, though some listings put it at $29.99, so check the price before you pay. The four-pack has been listed at $69.99 versus the Pixel Tag's $99.99. It also costs less than the Pixel Tag in nearly every comparison I found.
 
-**[Pebblebee Clip 5](https://www.amazon.com/s?k=Pebblebee+Clip+5&tag=techtreck02-20), $34.99.** It's rechargeable over USB-C and can be set up on either Find Hub or Apple's Find My, one at a time. The catch: no UWB, so no arrow guidance up close. Pick it for a mixed iPhone and Android household.
+**Pebblebee Clip 5, $34.99.** It's rechargeable over USB-C and can be set up on either Find Hub or Apple's Find My, one at a time. The catch: no UWB, so no arrow guidance up close. Pick it for a mixed iPhone and Android household.
 
-**Samsung's [Galaxy SmartTag3](https://www.amazon.com/s?k=Galaxy+SmartTag3&tag=techtreck02-20).** 9to5Google says it also launched at $30 each or $25 apiece in a $100 four-pack. Android Authority notes Samsung's tracker is more restrictive about which phones it works with, while the Pixel Tag works across Android.
+**Samsung's Galaxy SmartTag3.** 9to5Google says it also launched at $30 each or $25 apiece in a $100 four-pack. Android Authority notes Samsung's tracker is more restrictive about which phones it works with, while the Pixel Tag works across Android.
 
 **Apple AirTag 2.** iPhone only, and the answer if you're on iOS.
 
@@ -76,5 +76,3 @@ If you're buying this week, check the Moto Tag 2's $19 price before you add the 
 [[ADD YOUR TAKE: 2-3 sentences on what you think, who should buy or skip, and anything you have actually tried. A photo or screenshot of your own helps the post get on Google. Delete this whole line when done.]]
 
 **Sources:** [TechCrunch](https://techcrunch.com/2026/11/10/pixel-tag-googles-30-android-ready-answer-to-apples-airtag-is-now-available/), [How-To Geek](https://www.howtogeek.com/google-pixel-tag-review/), [TechBriefly](https://techbriefly.com/2026/11/11/googles-30-pixel-tag-tracker-goes-on-sale-for-android-users/), [The Verge](https://news.google.com/read/CBMimgFBVV95cUxQZzVVSlBZZUhtT1J6d3ZnR1RQdFZBR2l0VVpqQnF2ZXozYVhsSXRQd05PQ2UxdjVPalRtd0xtTHY5TGtyOUlmVFI0bFF6VE9XNDBJQWFhRFZrd1JVT0V5ZjVMQmk3cjZMQVFfY0hMNU1zaHdzaUNCOW1hMVNJUldyWjNSZDltcGR6X2p1UXdaQm9PNXRoV1B3MmVR?hl=en-US&gl=US&ceid=US%3Aen), [iPhone in Canada](https://www.iphoneincanada.ca/2026/11/10/googles-november-pixel-drop-pixel-tag-canada/), [Google Store Canada](https://store.google.com/ca/product/pixel_tag?hl=en-GB), [9to5Google](https://9to5google.com/2026/11/20/black-friday-deals-moto-tag-2-pixel-watch-galaxy-watch/), [9to5Google](https://9to5google.com/2026/08/13/google-pixel-tag-airtag-moto-tag/), [Google Store US offers](https://store.google.com/us/collection/offers?hl=en-US), [Android Authority](https://www.androidauthority.com/pixel-tag-alternatives-3701823/), [Android Authority](https://www.androidauthority.com/samsung-smarttag-3-alternatives-3729346/), [How-To Geek](https://www.howtogeek.com/reasons-the-pixel-tag-wont-be-the-airtag-killer-it-could-be/), [The Gadgeteer](https://the-gadgeteer.com/2026/11/11/googles-first-tracker-fits-in-a-wallet-and-rings-the-phone-you-lost-too/)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

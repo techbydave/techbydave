@@ -24,7 +24,7 @@ It goes on sale in January 2027 at £1,299, or €1,499. I couldn't find a US pr
 
 ## How it compares
 
-For a rough yardstick, Technics' US store lists the [Technics SL-1200MK7](https://www.amazon.com/s?k=Technics+SL-1200MK7&tag=techtreck02-20) at $1,299.99. A retailer listing for that model describes pitch faders at ±8% and ±16%. That's a different currency and a different market, so don't read the numbers as a like-for-like price comparison. Still, the UK price of the MKX looks like it's in the same ballpark as the MK7's US sticker. Technics hasn't said what the heavier chassis weighs, so I can't tell you how much bulkier it is than the MK7's listed 9.6 kg.
+For a rough yardstick, Technics' US store lists the Technics SL-1200MK7 at $1,299.99. A retailer listing for that model describes pitch faders at ±8% and ±16%. That's a different currency and a different market, so don't read the numbers as a like-for-like price comparison. Still, the UK price of the MKX looks like it's in the same ballpark as the MK7's US sticker. Technics hasn't said what the heavier chassis weighs, so I can't tell you how much bulkier it is than the MK7's listed 9.6 kg.
 
 ## Who should care
 
@@ -41,5 +41,3 @@ Don't pre-order anything yet. There's no US pricing, and a deck that costs this 
 This would be a good purchase for anyone interested in getting this device , i think vinyl have come a long way . but i don't see them dying off , because of the quality and the feeling of sound and music it produces , which also goes for this device 
 
 **Sources:** [MusicTech](https://musictech.com/news/gear/technics-sl-1210mkx/), [Technics US](https://us.technics.com/products/direct-drive-turntable-system-sl-1200mk7), [Turntable Lab](https://www.turntablelab.com/products/technics-sl-1200-mk7-turntable-black), [Gear Patrol](https://www.gearpatrol.com/tech/)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

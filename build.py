@@ -60,7 +60,6 @@ KIT_FORM_ACTION = f"https://app.kit.com/forms/{KIT_FORM_ID}/subscriptions"
 AUTHOR_NAME = "Dave"
 AUTHOR_EMAIL = "dave@techbydave.com"
 DEFAULT_SHARE_IMAGE = "share-default.jpg"  # link-preview picture (in images/) for pages without their own photo
-AMAZON_STOREFRONT = "https://www.amazon.com/shop/influencer-d02827d8"  # Dave's Amazon Influencer page
 ABOUT_PHOTO = "dave-portrait.jpg"   # your photo on the About page, in images/
 INFO_EMAIL = "info@techbydave.com"
 
@@ -1192,13 +1191,7 @@ Every post on {SITE_TITLE} goes out with my own take, and hands-on reviews are w
 
 Want it without checking back constantly? Subscribe to TechByDave Weekly: one email every Sunday morning with the week's biggest stories and my verdict on each.
 
-## Affiliate links
-
-Some posts link to products through the Amazon Associates program. When they do, it's always disclosed in the post, never disguised as a regular link. Using those links supports the site at no extra cost to you.
-
 ## Work with {SITE_TITLE}
-
-Want to see the gadgets I'd actually recommend? Browse my picks on [my Amazon storefront]({AMAZON_STOREFRONT}): gadgets worth the money, cheaper tech that does the job, and my iPhone filming setup.
 
 Are you a brand or PR team? See the [media kit](media-kit.html) for product reviews, launch coverage, newsletter sponsorships and how to send review units.
 
@@ -1215,10 +1208,6 @@ This site uses Google AdSense to display ads. Google and its partners may use co
 ## Analytics
 
 This site uses Cloudflare Web Analytics to understand overall traffic (page views, referring sites). It does not use cookies and does not track individual visitors — it's built specifically to be privacy-friendly.
-
-## Affiliate links
-
-Some posts contain Amazon Associates affiliate links. If you click one and make a purchase, {SITE_TITLE} may earn a small commission at no extra cost to you. This is always disclosed within the post itself.
 
 ## Newsletter
 
@@ -1246,9 +1235,9 @@ Every post lists the pages its facts came from in a Sources line at the bottom. 
 
 Our news posts are researched and drafted with the help of AI tools. The tools search the web and write from the sources they find. These posts are not hands-on reviews: we haven't tested a product unless a post explicitly says so, and we don't invent quotes or personal experiences. Hands-on reviews carry a "Hands-on review" badge and are written by Dave from his own use of the product.
 
-## Affiliate links and ads
+## Ads
 
-Some posts contain Amazon Associates affiliate links, and we may earn a small commission if you buy through them, at no extra cost to you. This is disclosed in the post. Some pages may also show ads through Google AdSense. Affiliate links and ads don't decide which stories we cover.
+Some pages may show ads through Google AdSense. Ads don't decide which stories we cover, and {SITE_TITLE} doesn't use affiliate links: no one pays us when you buy something we write about.
 
 ## Corrections
 
@@ -1294,7 +1283,7 @@ Our readers are people about to buy something. They come to {SITE_TITLE} to find
 
 ## Our review promise
 
-We tell readers what we really think. Sending a product doesn't buy a positive review, and brands don't see or approve coverage before it goes live. Sponsored content and affiliate links are always disclosed. We think that honesty is exactly what makes our coverage worth having. Read our [editorial policy](editorial-policy.html).
+We tell readers what we really think. Sending a product doesn't buy a positive review, and brands don't see or approve coverage before it goes live. Sponsored content is always labeled. We think that honesty is exactly what makes our coverage worth having. Read our [editorial policy](editorial-policy.html).
 
 ## Sending products
 
@@ -1323,7 +1312,6 @@ SUN_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 def footer_links(prefix):
     pages = [("all posts", "archive.html"), ("privacy", "privacy.html"), ("editorial", "editorial-policy.html"),
              ("contact", "contact.html"), ("media kit", "media-kit.html"),
-             ("shop my picks", AMAZON_STOREFRONT),
              ("websites for businesses", "https://webcreator.techbydave.com/")]
     return "".join(_link(prefix, href, label) for label, href in pages)
 
@@ -1417,20 +1405,19 @@ def render_social_icons():
 
 
 def _link(prefix, href, label, cls=""):
-    """Internal pages get the relative prefix; outside links (like the Amazon
-    storefront) open in a new tab and are marked as sponsored for Google."""
+    """Internal pages get the relative prefix; outside links open in a new tab."""
     c = f' class="{cls}"' if cls else ""
     if href.startswith("https://webcreator.techbydave.com"):  # our own studio: a normal link Google can follow
         return f'<a{c} href="{href}">{label}</a>'
     if href.startswith("http"):
-        return f'<a{c} href="{href}" target="_blank" rel="sponsored noopener">{label}</a>'
+        return f'<a{c} href="{href}" target="_blank" rel="noopener">{label}</a>'
     return f'<a{c} href="{prefix}{href}">{label}</a>'
 
 
 def render_drawer(prefix):
     big = [("Latest", "index.html"), ("All posts", "archive.html"), ("About", "about.html"),
            ("Editorial policy", "editorial-policy.html"), ("Contact", "contact.html"),
-           ("Media kit", "media-kit.html"), ("Shop my picks", AMAZON_STOREFRONT)]
+           ("Media kit", "media-kit.html")]
     small = [("Privacy policy", "privacy.html"), ("RSS feed", "feed.xml")]
     big_html = "".join(_link(prefix, href, label, "item").replace('class="item"', f'class="item" style="--i:{i}"', 1)
                        for i, (label, href) in enumerate(big))
@@ -1938,7 +1925,6 @@ def speed_up_all_pages():
 
 
 VERDICT_WORDS = {"BUY": "buy", "WAIT": "wait", "SKIP": "skip"}
-_AMAZON_LINK_RE = re.compile(r'<a href="(https://www\.amazon\.com/[^"]+)">(.*?)</a>')
 _H2_RE = re.compile(r'<h2 id="([^"]+)">(.*?)</h2>')
 
 
@@ -1948,9 +1934,8 @@ def reading_minutes(body_md):
 
 
 def amazon_pick(meta):
-    """First Amazon product link in the post: (url, product name) or None."""
-    m = _AMAZON_LINK_RE.search(meta["body_html"])
-    return (m.group(1), _strip_tags(m.group(2))) if m else None
+    """No affiliate links any more, so posts never get a "Check price" button."""
+    return None
 
 
 def render_price_button(pick, small=False):
@@ -2212,10 +2197,10 @@ def build():
              "description": "Honest buy, wait or skip verdicts on new gadgets, by Dave in Toronto.",
              "logo": {"@type": "ImageObject", "url": f"{base}/icon-512.png", "width": 512, "height": 512},
              "founder": {"@id": base + "/about.html#dave"},
-             "sameAs": [u for _, u in SOCIAL_LINKS] + [AMAZON_STOREFRONT]},
+             "sameAs": [u for _, u in SOCIAL_LINKS]},
             {"@type": "Person", "@id": base + "/about.html#dave", "name": AUTHOR_NAME,
              "url": base + "/about.html", "jobTitle": "Tech reviewer", "worksFor": {"@id": base + "/#org"},
-             "sameAs": [u for _, u in SOCIAL_LINKS] + [AMAZON_STOREFRONT]},
+             "sameAs": [u for _, u in SOCIAL_LINKS]},
         ],
     }, ensure_ascii=False).replace("</", "<\\/")
     index = render_page(
@@ -2237,11 +2222,11 @@ def build():
          f"Meet {AUTHOR_NAME}, founder of {SITE_TITLE}: what the site covers, the mission to make the best tech content, "
          f"and the vision of a foundation that helps people in need.", ABOUT_MARKDOWN),
         ("privacy.html", "Privacy Policy",
-         f"How {SITE_TITLE} handles your data: ads and cookies, privacy-friendly analytics, Amazon affiliate links, "
+         f"How {SITE_TITLE} handles your data: ads and cookies, privacy-friendly analytics, "
          f"and what happens to your newsletter email.", PRIVACY_MARKDOWN),
         ("editorial-policy.html", "Editorial Policy",
-         f"How {SITE_TITLE} picks stories, sources every fact, uses AI-assisted drafts, discloses affiliate links "
-         f"and ads, and corrects mistakes.", EDITORIAL_MARKDOWN),
+         f"How {SITE_TITLE} picks stories, sources every fact, uses AI-assisted drafts, handles ads "
+         f"and corrects mistakes.", EDITORIAL_MARKDOWN),
         ("contact.html", "Contact",
          f"Contact {SITE_TITLE}: email {AUTHOR_NAME} with news tips, product review requests, corrections, "
          f"or advertising and partnership questions.", CONTACT_MARKDOWN),
@@ -2280,7 +2265,7 @@ def build():
                                "worksFor": {"@type": "Organization", "@id": base + "/#org",
                                             "name": SITE_TITLE, "url": base + "/"},
                                "image": f"{base}/images/{ABOUT_PHOTO}",
-                               "sameAs": [u for _, u in SOCIAL_LINKS] + [AMAZON_STOREFRONT]},
+                               "sameAs": [u for _, u in SOCIAL_LINKS]},
             }, ensure_ascii=False).replace("</", "<\\/") + "</script>"
         simple = render_page(
             title=html.escape(SIMPLE_PAGE_TITLES.get(filename, f"{page_title} \u00b7 {SITE_TITLE}")),

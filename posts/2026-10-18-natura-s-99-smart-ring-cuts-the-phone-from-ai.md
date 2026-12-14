@@ -7,7 +7,7 @@ snippet: A startup launches a screenless finger interface for personal AI agents
 image: images(1).jpg
 ---
 
-[Natura Interface](https://www.amazon.com/s?k=Natura+Interface&tag=techtreck02-20) launches October 8 at $99—a price that undercuts Samsung's Galaxy Ring by four-to-one. The play is straightforward: ship a screenless interface for AI agents when everyone else is bundling another screen into the wearable stack.
+Natura Interface launches October 8 at $99—a price that undercuts Samsung's Galaxy Ring by four-to-one. The play is straightforward: ship a screenless interface for AI agents when everyone else is bundling another screen into the wearable stack.
 
 You press a button on the ring, speak, and release. The Interface sends your request to an AI agent of your choosing—Claude, ChatGPT, Meta's Muse, Grok—and returns the result. No phone required. The stainless steel ring sits on your index finger and connects to more than 140 agents through NatureOS, Natura's software ecosystem.
 
@@ -26,5 +26,3 @@ No independent reviews exist yet. Natura has not announced a broader retail roll
 This feature i would say is not made on many wearable devices , with a quarter of the price of the galaxy ring , the natura smart ring should really be consider one of the best smart ring devices out there with an affordable price , a company like apple can be behind the scenes of this company , either learning new technologies or actually investing in them in the near future 
 
 **Sources:** [GamesBeat](https://gamesbeat.com/natura-launches-interface-a-smart-ring-for-voice-requests-that-connect-to-your-personal-ai-agents/), [Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/naturas-99-ai-smart-ring-220700689.html), [Gadget Review](https://www.gadgetreview.com/naturas-interface-smart-ring-puts-ai-agents-on-your-finger-for-99), [News Source](https://news.lavx.hu/article/natura-launches-99-smart-ring-for-ai-agents-and-health-tracking), [Agentic Ready](https://www.getreadyforagents.com/news/natura-interface-smart-ring-ai-agents-99-dollars/), [Tech Buzz](https://www.techbuzz.ai/articles/natura-s-99-smart-ring-brings-ai-agents-to-your-finger), [Superintelligence News](https://superintelligencenews.com/applications/ai-smart-ring-natura-interface/), [SolidAI Tech](https://www.solidaitech.com/2026/10/natura-interface-99-ai-smart-ring-agents.html), [Newsy Today](https://www.newsy-today.com/natura-debuts-interface-smart-ring-for-voice-controlled-ai-agents/)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

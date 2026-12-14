@@ -70,9 +70,6 @@ Facts you can use:
 ## My take
 
 [[ADD YOUR TAKE: 2-3 sentences. Is it worth it or a waste, and who should buy, wait or skip? Change the verdict at the top of this file if you disagree with it. Delete this whole line when done.]]
-
-**Check today's price:** [Insta360 Ace Pro 3](https://www.amazon.com/s?k=Insta360+Ace+Pro+3&tag=techtreck02-20), [Insta360 Ace Pro 2](https://www.amazon.com/s?k=Insta360+Ace+Pro+2&tag=techtreck02-20), [DJI Osmo Action 6](https://www.amazon.com/s?k=DJI+Osmo+Action+6&tag=techtreck02-20)
-
 ## Sources
 
 - [Phototrend](https://phototrend.fr/en/2026/12/insta360-ace-pro-3/)
@@ -81,5 +78,3 @@ Facts you can use:
 - [DCLee](https://www.dclee.net/blog/insta360-ace-pro-3/)
 - [Gagadget](https://gagadget.com/en/736222-insta360-ace-pro-3-launches-dec-1-but-only-in-china/)
 - [World Today Journal](https://world-today-journal.com/insta360-launches-ace-pro-3-with-interchangeable-lenses/)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

@@ -77,9 +77,6 @@ Facts you can use:
 ## My take
 
 [[ADD YOUR TAKE: 2-3 sentences. Is it worth it or a waste, and who should buy, wait or skip? Change the verdict at the top of this file if you disagree with it. Delete this whole line when done.]]
-
-**Check today's price:** [Nothing Ear (note)](https://www.amazon.com/s?k=Nothing+Ear+%28note%29&tag=techtreck02-20), [Nothing Ear (3)](https://www.amazon.com/s?k=Nothing+Ear+%283%29&tag=techtreck02-20)
-
 ## Sources
 
 - [TechCrunch](https://techcrunch.com/2026/12/08/nothings-199-notetaking-earbuds-are-the-companys-first-bet-at-ai-productivity/)
@@ -91,5 +88,3 @@ Facts you can use:
 - [GeekBlog](https://geekblog.net/ai-software/nothing-ear-note-price-transcription-plans-vs-plaud/)
 - [BigGo Finance](https://finance.biggo.com/news/be53c4c8-a03f-496b-8f71-b31a0ad7fe4d)
 - [Gizmochina](https://www.gizmochina.com/2026/12/01/upcoming-launches-december-2026/)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

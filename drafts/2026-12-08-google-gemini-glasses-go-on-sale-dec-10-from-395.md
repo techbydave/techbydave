@@ -81,9 +81,6 @@ Facts you can use:
 ## My take
 
 [[ADD YOUR TAKE: 2-3 sentences. Is it worth it or a waste, and who should buy, wait or skip? Change the verdict at the top of this file if you disagree with it. Delete this whole line when done.]]
-
-**Check today's price:** [Google Intelligent Eyewear](https://www.amazon.com/s?k=Google+Intelligent+Eyewear&tag=techtreck02-20), [Warby Parker Intelligent Eyewear](https://www.amazon.com/s?k=Warby+Parker+Intelligent+Eyewear&tag=techtreck02-20), [Gentle Monster Intelligent Eyewear](https://www.amazon.com/s?k=Gentle+Monster+Intelligent+Eyewear&tag=techtreck02-20)
-
 ## Sources
 
 - [VR.org](https://vr.org/articles/google-intelligent-eyewear-395-preorders-december-10-compatible-phones-2026)
@@ -95,5 +92,3 @@ Facts you can use:
 - [FourWeekMBA](https://fourweekmba.com/ai-google-ai-glasses-ship-dec-10-from-395-with-warby-samsung/)
 - [Agentpedia](https://agentpedia.codes/blog/google-intelligent-eyewear-android-xr-glasses)
 - [Digitbin](https://www.digitbin.com/google-intelligent-eyewear-price-release/)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

@@ -75,14 +75,20 @@ fix this exactly instead of guessing.
 
 | Day | 4:07am | 5:03am | 9:03am |
 |-----|--------|--------|--------|
-| Mon, Wed, Fri | Buying-guide draft (`generate_posts.py`) | | Publish edited drafts |
+| Mon, Wed, Fri | Question-and-answer buying draft, 1 product (`generate_posts.py`) | | Publish edited drafts |
 | Tue, Thu | | 2 question-and-answer news drafts (`generate_news_drafts.py`, workflow "Tuesday and Thursday news drafts") | Publish edited drafts |
 
-The Tuesday/Thursday drafts cover the week's biggest tech news. The headline,
+Every weekday draft is now a question-and-answer draft that you write yourself.
+Monday/Wednesday/Friday drafts are buying questions about one product people are
+searching for (is it worth it, X vs Y, should I upgrade); Tuesday/Thursday drafts
+cover the week's two biggest tech news stories. The headline,
 tags, verdict and sources are filled in; every section is a question with the
 researched facts under it in an `[[ADD YOUR ANSWER: ...]]` line. Replace each of
 those lines with your own answer (and the hook, photo and take lines), and the
 draft goes live at the next 9:00am run. To get two news drafts on any other day,
-open Actions → "Tuesday and Thursday news drafts" → Run workflow.
+open Actions → "Tuesday and Thursday news drafts" → Run workflow. For a buying
+draft on any day, open Actions → "Daily post, build and deploy" → Run workflow.
+
+There are no Amazon or affiliate links any more, and posts have no "Check price" button.
 
 Tweets are no longer generated. Video ideas with full scripts live in `video-ideas/`.

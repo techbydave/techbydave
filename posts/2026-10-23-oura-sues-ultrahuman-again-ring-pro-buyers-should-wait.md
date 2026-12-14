@@ -10,7 +10,7 @@ verdict: WAIT
 verdict_line: No ban yet, but on the fence? Lean toward the safer ring, and buy only with a generous return window.
 ---
 
-Oura has filed a new lawsuit to get the [Ultrahuman Ring Pro](https://www.amazon.com/s?k=Ultrahuman+Ring+Pro&tag=techtreck02-20) pulled from US stores. The ring is still on sale, and no court has ordered anything. If you're choosing between the Ring Pro and an [Oura Ring](https://www.amazon.com/s?k=Oura+Ring+4&tag=techtreck02-20) right now, here's what the lawsuit means for you and how the prices really compare.
+Oura has filed a new lawsuit to get the Ultrahuman Ring Pro pulled from US stores. The ring is still on sale, and no court has ordered anything. If you're choosing between the Ring Pro and an Oura Ring right now, here's what the lawsuit means for you and how the prices really compare.
 
 *Updated November 16, 2026.*
 
@@ -86,5 +86,3 @@ this is really not a surprise to me because side by side , this looks like the s
 The Ring Pro is still on sale, and the lawsuit is a risk, not a ban. If you want no subscription, buy it with a return window you can use. If you'd rather avoid any risk, the Oura Ring 4 Silver is the cheapest way in, as long as you're fine paying for the membership.
 
 **Sources:** [TechCrunch](https://techcrunch.com/2026/10/22/oura-sues-rival-ultrahuman-again-threatening-its-u-s-smart-ring-comeback/), [Wareable](https://www.wareable.com/wearable-tech/oura-ultrahuman-smart-ring-pro-lawsuit-alleged-patent-infringement), [The 5K Runner](https://the5krunner.com/2026/10/27/4-legal-files-week-ending-27-october-2026/), [Android Authority](https://androidauthority.com/oura-ultrahuman-ring-pro-lawsuit-response-3728047), [Android Headlines](https://www.androidheadlines.com/?p=1320500), [Engadget](https://www.engadget.com/2295042/oura-sues-ultrahuman-yet-again-ring-pro/), [Dupple (price comparison)](https://dupple.com/blog/ultrahuman-vs-oura-2026), [Tom's Guide](https://www.tomsguide.com/wellness/smart-rings/the-ultrahuman-ring-pro-is-a-flagship-oura-ring-4-competitor-but-not-everyone-will-be-able-to-buy-it), [iDevice](https://idevice.com/smart-rings/ultrahuman/roadmap?view=price), [9to5Google](https://9to5google.com/2026/05/28/oura-ring-5-price-increases-gets-thinner/), [Trending Topics](https://www.trendingtopics.eu/oura-ring-5-smaller-and-more-powerful-but-also-more-expensive-than-its-predecessor/), [Digit](https://www.digit.in/news/wearable-devices/oura-ring-5-launched-in-india-price-features-and-pre-order-details.html)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

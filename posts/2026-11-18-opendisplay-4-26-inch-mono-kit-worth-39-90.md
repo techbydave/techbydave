@@ -10,7 +10,7 @@ image: content_img_1.jpg
 published: 2026-11-20T22:04:52-05:00
 ---
 
-The [Seeed Studio OpenDisplay 4.26-inch Mono Kit](https://www.amazon.com/s?k=Seeed+Studio+OpenDisplay+4.26-inch+Mono+Kit&tag=techtreck02-20) costs $39.90, and it is worth that if you already run Home Assistant or like to tinker. It's a small battery-powered e-paper screen that Seeed says can last up to two years between charges, but that number comes with a condition, and so does the kit's setup.
+The Seeed Studio OpenDisplay 4.26-inch Mono Kit costs $39.90, and it is worth that if you already run Home Assistant or like to tinker. It's a small battery-powered e-paper screen that Seeed says can last up to two years between charges, but that number comes with a condition, and so does the kit's setup.
 
 ## The quick verdict: buy it for Home Assistant, skip it for everything else
 
@@ -35,7 +35,7 @@ The catch is connectivity. Buyers will also need a Bluetooth Low Energy-compatib
 
 Seeed lists the 4.26-inch Mono Kit at $39.90, available in the official store and on AliExpress. Hackster notes that price is before volume discounts. I found no active discount or coupon, so $39.90 is the number to beat.
 
-The larger model, the [OpenDisplay 7.3-inch Color Kit](https://www.amazon.com/s?k=OpenDisplay+7.3-inch+Color+Kit&tag=techtreck02-20), is $75.90 at Seeed. It uses a Spectra 6 panel that shows six colors (black, white, yellow, red, blue and green), and images are dithered into that palette. Seeed's battery estimate drops to up to one year with updates every two hours.
+The larger model, the OpenDisplay 7.3-inch Color Kit, is $75.90 at Seeed. It uses a Spectra 6 panel that shows six colors (black, white, yellow, red, blue and green), and images are dithered into that palette. Seeed's battery estimate drops to up to one year with updates every two hours.
 
 Be careful with third-party sellers. One US reseller listing for the color kit showed $102.95 and was marked out of stock, and a European shop showed 136.45 € for the same kit. If you're buying, go direct. A Canadian price was not confirmed in anything I found, so check the checkout total for shipping and duties.
 
@@ -57,9 +57,9 @@ The color kit is the riskier buy. Six dithered colors and a one-year estimate at
 
 ## Alternatives: TRMNL for polish, a bare board for tinkerers
 
-**[TRMNL (OG)](https://www.amazon.com/s?k=TRMNL+%28OG%29&tag=techtreck02-20)** is the easier option. It's a 7.5-inch, 800x480 e-ink display with Wi-Fi, and it sells for about $139 direct from TRMNL. Its 1800 mAh battery is quoted at 2 to 6 months, far short of Seeed's two-year claim. The upside is that it's completely subscription free and has a hosted plugin ecosystem. You pay about $100 more for less battery life but a far less fiddly setup.
+**TRMNL (OG)** is the easier option. It's a 7.5-inch, 800x480 e-ink display with Wi-Fi, and it sells for about $139 direct from TRMNL. Its 1800 mAh battery is quoted at 2 to 6 months, far short of Seeed's two-year claim. The upside is that it's completely subscription free and has a hosted plugin ecosystem. You pay about $100 more for less battery life but a far less fiddly setup.
 
-**[Seeed XIAO 7.5-inch ePaper Panel](https://www.amazon.com/s?k=Seeed+XIAO+7.5-inch+ePaper+Panel&tag=techtreck02-20)** is the cheaper route to a TRMNL-style screen. One roundup puts it at about $75 to $80 on Amazon, with a 2000 mAh battery quoted at up to three months. The same roundup warns that running TRMNL software on it needs a $50 BYOD licence unless you self-host. TRMNL's store listed that licence as sold out on October 31, 2026, so that "cheap TRMNL" plan may not stay cheap or available.
+**Seeed XIAO 7.5-inch ePaper Panel** is the cheaper route to a TRMNL-style screen. One roundup puts it at about $75 to $80 on Amazon, with a 2000 mAh battery quoted at up to three months. The same roundup warns that running TRMNL software on it needs a $50 BYOD licence unless you self-host. TRMNL's store listed that licence as sold out on October 31, 2026, so that "cheap TRMNL" plan may not stay cheap or available.
 
 The smarter spend: if you only need a few numbers on a wall, the $39.90 OpenDisplay 4.26-inch Mono Kit is the cheapest route here to a working, battery-powered screen with no soldering. If you want zero setup, pay for TRMNL.
 
@@ -84,5 +84,3 @@ If you're ordering, buy the mono kit from Seeed directly, make sure you have a B
 This would definitely a good purchase , and i do think with the prices and everything it offers , and the fact that is an e - paper screen makes a really good home device and its portable , so you take it around the house , which overall is a good thing 
 
 **Sources:** [Seeed Studio](https://www.seeedstudio.com/blog/2026/11/03/meet-the-opendisplay-4-26%E2%80%B3-mono-7-3%E2%80%B3-color-kits-ultra-low-power-epaper-dashboards-for-home-assistant/), [MakeUseOf](https://www.makeuseof.com/smart-home-display-promises-two-years-battery-life/), [Hackster.io](https://www.hackster.io/news/seeed-studio-partners-with-opendisplay-on-smart-home-dashboard-epaper-display-kits-3368726ad2a9), [Electronics For You](https://www.electronicsforu.com/news/seeed-studio-launches-opendisplay-e-paper-kits), [Open Source For You](https://www.opensourceforu.com/2026/11/seeed-studio-brings-open-source-firmware-to-e-paper-displays/), [Ameridroid](https://ameridroid.com/products/opendisplay-7-3-color-kit), [OpenELAB](https://openelab.io/products/seeed-studio-opendisplay-7-3-color-kit), [Computing for Geeks](https://computingforgeeks.com/best-e-ink-display-home-assistant/), [Lewis Lovelock](https://lewislovelock.com/blog/trmnl-review-e-ink-display-respects-attention)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

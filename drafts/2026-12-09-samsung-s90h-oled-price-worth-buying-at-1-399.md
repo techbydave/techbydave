@@ -8,11 +8,11 @@ verdict: BUY
 verdict_line: Buy the Samsung S90H if you watch in a bright room and game, and only near $1,400 for 55 inches. Dolby Vision fans should look at the LG C6.
 ---
 
-The [Samsung S90H](https://www.amazon.com/s?k=Samsung+S90H&tag=techtreck02-20) is a good OLED, and it's now priced like one. TechRadar just named the Samsung S90H the standout of its December 2026 batch of tested gadgets, calling it a mid-range OLED that delivers a fantastic overall experience. The catch is that its launch pricing was steep, so the right price to pay is the discounted one, not the sticker.
+The Samsung S90H is a good OLED, and it's now priced like one. TechRadar just named the Samsung S90H the standout of its December 2026 batch of tested gadgets, calling it a mid-range OLED that delivers a fantastic overall experience. The catch is that its launch pricing was steep, so the right price to pay is the discounted one, not the sticker.
 
 ## Quick verdict: buy the S90H, but only at the sale price
 
-Buy it if your room has windows or lamps and you game on a console or PC. Pay roughly $1,400 for the 55-inch in the US. If you're stuck paying list, or you care about Dolby Vision, skip it and look at the [LG C6](https://www.amazon.com/s?k=LG+C6&tag=techtreck02-20) below. The S90H still doesn't support Dolby Vision, according to RTINGS.
+Buy it if your room has windows or lamps and you game on a console or PC. Pay roughly $1,400 for the 55-inch in the US. If you're stuck paying list, or you care about Dolby Vision, skip it and look at the LG C6 below. The S90H still doesn't support Dolby Vision, according to RTINGS.
 
 ## What the S90H changes this year
 
@@ -48,11 +48,11 @@ List prices depend on who you ask, so ignore them. ecoustics says launch prices 
 
 **LG C6.** Yahoo Tech calls it the S90H's closest competitor, and it has seen prices as low as $1,499 on Amazon at the time of that review. The 65-inch C6 was listed at $1,269.99 in a recent comparison table, cheaper than the S90H's $1,397.99 in the same table. It runs webOS 26 and, unlike the S90H, supports Dolby Vision. ecoustics also noted both 77-inch sets had dropped to $1,999.
 
-**[Samsung S90F](https://www.amazon.com/s?k=Samsung+S90F&tag=techtreck02-20) (last year's model).** It uses a QD-OLED panel with 144Hz gaming. Sales have been strong: the 65-inch hit $1,197.91 at Best Buy earlier this year and $1,297.99 at Amazon more recently. Those reports are months old, so treat them as a price target, not a current quote. A Slickdeals post notes that QD-OLED blacks can rise in ambient light, so it suits dimmer rooms better than the S90H. It also lacks Dolby Vision.
+**Samsung S90F (last year's model).** It uses a QD-OLED panel with 144Hz gaming. Sales have been strong: the 65-inch hit $1,197.91 at Best Buy earlier this year and $1,297.99 at Amazon more recently. Those reports are months old, so treat them as a price target, not a current quote. A Slickdeals post notes that QD-OLED blacks can rise in ambient light, so it suits dimmer rooms better than the S90H. It also lacks Dolby Vision.
 
-**[Samsung S85H](https://www.amazon.com/s?k=Samsung+S85H&tag=techtreck02-20).** Listed at $1,081.75 for 65 inches in the same table, if you want a cheaper Samsung. I couldn't confirm what you give up compared with the S90H from my sources, so check the spec sheet.
+**Samsung S85H.** Listed at $1,081.75 for 65 inches in the same table, if you want a cheaper Samsung. I couldn't confirm what you give up compared with the S90H from my sources, so check the spec sheet.
 
-**[Sony Bravia 8 II](https://www.amazon.com/s?k=Sony+Bravia+8+II&tag=techtreck02-20).** It's $2,398 for 65 inches, so it only makes sense if you want Sony's picture processing and will pay for it.
+**Sony Bravia 8 II.** It's $2,398 for 65 inches, so it only makes sense if you want Sony's picture processing and will pay for it.
 
 ## Questions people ask
 
@@ -72,5 +72,3 @@ Before you order, compare the 65-inch S90H against the LG C6 at the same retaile
 [[ADD YOUR TAKE: 2-3 sentences on what you think, who should buy or skip, and anything you have actually tried. A photo or screenshot of your own helps the post get on Google. Delete this whole line when done.]]
 
 **Sources:** [TechRadar](https://techradar.com/tech/top-tech-of-the-month-the-best-new-gadgets-weve-tested-for-december-2026), [Top Trusted Products](https://toptrustedproducts.com/review/samsung-s90h-oled-tv-review/), [ecoustics](https://www.ecoustics.com/reviews/samsung-s90h-oled-tv/), [Yahoo Tech](https://tech.yahoo.com/home-entertainment/tvs/articles/samsung-s90h-oled-tv-review-155441238.html), [RTINGS](https://www.rtings.com/tv/reviews/samsung/s90h-oled), [Techaeris](https://techaeris.com/2026/04/02/samsung-s90h-oled-review/), [TelevisionCafe](https://televisioncafe.com/samsung-s90h-review/), [HomeGadgets.ca](https://www.homegadgets.ca/tvs/samsung-qn65s90haexzc-65-oled-s90h-4k-samsung-vision-ai-smart-tv), [Costco Canada (Instacart)](https://sameday.costco.ca/store/costco-canada/products/113492552-samsung-s90h-series-smart-4k-uhd-oled-tv-65-in), [Best Buy Canada](https://www.bestbuy.ca/en-ca/product/samsung-48-s90h-series-4k-uhd-oled-hdr-120hz-vision-ai-tizen-os-smart-tv-qn48s90haexzc-2026-great-for-movies-gaming/19790339), [Visions](https://www.visions.ca/samsung-2026-qn65s90haexzc), [SammyGuru](https://sammyguru.com/samsung-65-inch-s90f-oled-tv-deal-under-usd-1200-best-buy/), [Notebookcheck](https://www.notebookcheck.net/Heavily-discounted-65-inch-Samsung-S90F-OLED-TV-enhances-gaming-and-movies-in-Amazon-deal.1231078.0.html), [Slickdeals](https://slickdeals.net/f/19024618-samsung-oled-s90f-4k-smart-tv-vision-ai-144hz-2025-77-1600-tax-included-free-shipping), [Tom's Guide](https://www.tomsguide.com/tvs/oled-tvs/samsung-s90h-oled-tv-review)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

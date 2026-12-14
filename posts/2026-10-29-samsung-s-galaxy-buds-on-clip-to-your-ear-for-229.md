@@ -9,7 +9,7 @@ verdict: WAIT
 verdict_line: Don't pre-order. Wait for reviews on fit and wind noise. On an iPhone? Skip these.
 ---
 
-Each [Samsung Galaxy Buds On](https://www.amazon.com/s?k=Samsung+Galaxy+Buds+On&tag=techtreck02-20) earbud weighs 6.65 grams and sits outside your ear canal. There are no silicone tips and no seal. Samsung's first clip-on, open-ear design is its answer to Bose, Shokz and Sony, who have sold this style for a while.
+Each Samsung Galaxy Buds On earbud weighs 6.65 grams and sits outside your ear canal. There are no silicone tips and no seal. Samsung's first clip-on, open-ear design is its answer to Bose, Shokz and Sony, who have sold this style for a while.
 
 ## The numbers
 
@@ -43,5 +43,3 @@ If you run or ride and own a Galaxy phone, put these on a watch list. Don't pre-
 Clip on open ear buds are taking over the earbuds market and there are some good designs from other companies but i think would kill it if it came to the sound quality , now this releases in 2027 and i think this would be a really good thing to wait for , but  the prices of $299 makes me question the added features  and if anything special about this device 
 
 **Sources:** [Stuff](https://www.stuff.tv/news/galaxy-buds-on-clip-on-earbuds/), [Notebookcheck](https://www.notebookcheck.net/Samsung-quietly-launches-Galaxy-Buds-On-with-open-ear-design-and-9-5-hour-battery.1413550.0.html), [TechSpot](https://www.techspot.com/news/114367-samsung-introduces-galaxy-buds-distinctive-clip-design.html), [Fone Arena](https://www.fonearena.com/blog/495946/samsung-galaxy-buds-on-price-features.html), [Basic Tutorials](https://basic-tutorials.com/news/galaxy-buds-on-review-samsungs-first-open-ear-clip-on-earbuds-price-and-german-launch/), [JAM Online](https://jamonline.ph/tech-news/samsung-galaxy-buds-on-open-ear-specs-price/)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

@@ -70,8 +70,6 @@ jobs:
         continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          AMAZON_TAG: ${{ vars.AMAZON_TAG }}
-          AMAZON_DOMAIN: ${{ vars.AMAZON_DOMAIN }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' }}
         run: |
           pip install anthropic

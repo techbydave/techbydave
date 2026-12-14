@@ -9,7 +9,7 @@ verdict: BUY
 verdict_line: A cheap, sensible first phono stage. Already own a Mani 2? Skip it.
 ---
 
-The best change on the new [Schiit Mani 3](https://www.amazon.com/s?k=Schiit+Mani+3&tag=techtreck02-20) is a button. On the Mani 2, gain and MM/MC loading lived on the underside, so changing them meant flipping the box over once it was cabled into your system. The Mani 3 puts a milled aluminium button on the front. Short presses step through 30, 40, 50 and 60dB of gain. A long press switches between MM and MC.
+The best change on the new Schiit Mani 3 is a button. On the Mani 2, gain and MM/MC loading lived on the underside, so changing them meant flipping the box over once it was cabled into your system. The Mani 3 puts a milled aluminium button on the front. Short presses step through 30, 40, 50 and 60dB of gain. A long press switches between MM and MC.
 
 That's a small fix for a real annoyance, and Schiit didn't raise the price to make it. The Mani 3 costs $149, the same as the Mani 2 it replaces.
 
@@ -37,6 +37,4 @@ Check your cartridge's output type first. Then match it to a gain step: 40dB is 
 
 With my take , i think its a fair price and should be something worth buying with someone with some interest in these gadgets 
 
-**Sources:** [Darko.Audio](https://darko.audio/2026/10/schiits-mani-3-more-phono-pre-amplifier-for-the-same-149/), [Schiit Audio](https://www.schiit.com/products/mani-3), [Gear Patrol](https://www.gearpatrol.com/audio/schiit-mani-3-phono-preamp/), [eCoustics](https://www.ecoustics.com/products/schiit-mani-3-phono-preamp/), [AudioHead](https://audio-head.com/schiit-mani-3-is-the-new-pre/amp/), [Amazon](https://www.amazon.com/Schiit-Mani-Phono-Preamp-Cartridges/dp/B0HNM36KCC)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*
+**Sources:** [Darko.Audio](https://darko.audio/2026/10/schiits-mani-3-more-phono-pre-amplifier-for-the-same-149/), [Schiit Audio](https://www.schiit.com/products/mani-3), [Gear Patrol](https://www.gearpatrol.com/audio/schiit-mani-3-phono-preamp/), [eCoustics](https://www.ecoustics.com/products/schiit-mani-3-phono-preamp/), [AudioHead](https://audio-head.com/schiit-mani-3-is-the-new-pre/amp/), Amazon

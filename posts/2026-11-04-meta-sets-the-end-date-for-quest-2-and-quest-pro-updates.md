@@ -16,7 +16,7 @@ Your headset won't stop working. Meta is ending feature work and, eventually, pa
 
 ## What changes
 
-New OS features, platform capabilities and APIs released after v213 will only come to the [Meta Quest 3](https://www.amazon.com/s?k=Meta+Quest+3&tag=techtreck02-20), the [Meta Quest 3S](https://www.amazon.com/s?k=Meta+Quest+3S&tag=techtreck02-20) and newer devices. Meta also says it won't test new OS and SDK releases against the older headsets. App submissions that support them are accepted through December 2027, and new titles can still launch on newer hardware without being offered on the old ones.
+New OS features, platform capabilities and APIs released after v213 will only come to the Meta Quest 3, the Meta Quest 3S and newer devices. Meta also says it won't test new OS and SDK releases against the older headsets. App submissions that support them are accepted through December 2027, and new titles can still launch on newer hardware without being offered on the old ones.
 
 Developers can keep updating existing games for Quest 2 and Quest Pro. If they drop support in a way that would cost you content or services, they're supposed to give you at least 180 days' notice. That's the thing to watch for in your library.
 
@@ -41,5 +41,3 @@ Meanwhile, an old Quest 2 still makes a decent spare headset for guests, as long
 The Meta Quest is a way better device than Apple’s Vision Pro. It mixes a bit of everything into one headset. I think waiting is worth it, especially for the AI features that might come with Meta’s next release. 
 
 **Sources:** [Road to VR](https://roadtovr.com/meta-quest-2-pro-end-of-life-update/), [UploadVR](https://www.uploadvr.com/meta-is-winding-down-quest-2-quest-pro-support-next-year/), [Android Authority](https://www.androidauthority.com/meta-quest-2-software-support-ending-3730955/), [TechRadar](https://www.techradar.com/computing/virtual-reality-augmented-reality/meta-is-ending-support-for-the-quest-2-and-quest-2-pro-vr-headsets-as-it-promises-its-vr-glasses-will-be-another-leap-forward-for-users), [Social Media Today](https://www.socialmediatoday.com/news/meta-ends-support-for-quest-2-and-quest-pro/873674/), [Wikipedia](https://en.wikipedia.org/wiki/Meta_Quest)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

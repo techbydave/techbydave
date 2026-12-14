@@ -11,7 +11,7 @@ verdict: WAIT
 verdict_line: Worth it refurbished or used, well below its old $799 price. Not at full price.
 ---
 
-Apple discontinued the [iPhone 16 Plus](https://www.amazon.com/s?k=iPhone+16+Plus&tag=techtreck02-20) on September 9, 2026, the same day it introduced the iPhone 18 Pro, iPhone 18 Pro Max and iPhone Duo. Apple never gave a reason, but the picture is clear: the iPhone Air had already replaced the Plus line a year earlier, Plus models were Apple's weakest sellers, and the 16 Plus had become a poor deal next to newer iPhones at the same price.
+Apple discontinued the iPhone 16 Plus on September 9, 2026, the same day it introduced the iPhone 18 Pro, iPhone 18 Pro Max and iPhone Duo. Apple never gave a reason, but the picture is clear: the iPhone Air had already replaced the Plus line a year earlier, Plus models were Apple's weakest sellers, and the 16 Plus had become a poor deal next to newer iPhones at the same price.
 
 *Updated November 7, 2026.*
 
@@ -65,5 +65,3 @@ As an iPhone 15 Plus owner, I think the iPhone 16 Plus was a solid phone. It got
 The iPhone 16 Plus wasn't a bad phone. It was a phone Apple had already moved on from. If you want a big iPhone today, your new options are the iPhone Air or the iPhone 18 Pro Max. If price matters most, a refurbished or used 16 Plus is still worth a look.
 
 **Sources:** [The Mac Observer](https://www.macobserver.com/?p=476783), [Appleosophy](https://www.appleosophy.com/2026/09/19/apple-quietly-discontinued-the-very-last-iphone-plus-model/), [9to5Mac](https://9to5mac.com/guides/iphone-16-plus/), [MacRumors](https://www.macrumors.com/2025/12/24/apple-discontinued-25-products-this-year/), [MacRumors (CIRP)](https://www.macrumors.com/2024/05/02/cirp-iphone-15-vs-14-sales-q1), [GSMArena](https://www.gsmarena.com/iphone_16_and_16_plus_get_price_cuts_the_16_pro_is_axed-news-69427.php), [GB News](https://www.gbnews.com/tech/iphone-17-plus-not-available), [iGeeksBlog](https://www.igeeksblog.com/iphone-17-air-vs-16-plus-did-it-do-justice/), [Android Headlines](https://www.androidheadlines.com/2024/10/iphone-16-series-initial-sales-were-below-iphone-15s-in-the-us.html)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

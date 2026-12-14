@@ -10,7 +10,7 @@ verdict: SKIP
 verdict_line: Skip it unless you want a souvenir. The HTC U24 Pro is the same phone without the markup.
 ---
 
-iFixit swapped the mainboard from an [HTC U24 Pro](https://www.amazon.com/s?k=HTC+U24+Pro&tag=techtreck02-20) into a [Trump Mobile T1](https://www.amazon.com/s?k=Trump+Mobile+T1&tag=techtreck02-20), and the phone booted up with an HTC logo. That's about as clear as a teardown verdict gets.
+iFixit swapped the mainboard from an HTC U24 Pro into a Trump Mobile T1, and the phone booted up with an HTC logo. That's about as clear as a teardown verdict gets.
 
 The Trump Mobile T1 was announced in June 2025 at $499. Per iFixit's teardown, coverage of it, and a report published today, it's a near-exact match for HTC's 2024 midrange phone. The layout of the motherboard, cameras and cooling closely matches. The specs line up too: a 6.78-inch AMOLED screen at 120Hz and a Snapdragon 7 Gen 3 chip.
 
@@ -35,5 +35,3 @@ If you've already preordered, read the refund terms and confirm the final price 
 This one surprised me. Last year Trump threatened a 25% tariff on Apple, Samsung and any company selling smartphones in the US that weren’t built here, and his administration has taken a hard line on China the whole time. So seeing this discovery  is not what I expected. I’ll be watching whether it lasts, and whether it changes what phones end up costing us.
 
 **Sources:** [ProPakistani](https://propakistani.pk/2026/10/30/the-truth-behind-trumps-749-smartphone/), [The Next Web](https://thenextweb.com/news/trump-phone-t1-htc-rebrand-review), [Notebookcheck](https://www.notebookcheck.net/Trump-T1-Phone-shows-surprising-differences-to-HTC-U24-Pro-in-first-teardown.1320007.0.html), [Wccftech](https://wccftech.com/trump-mobiles-t1-phone-powered-up-with-an-htc-logo-after-ifixit-swapped-its-mainboard-into-a-u24-pro-exposing-the-phone-as-a-clone/), [Memeburn](https://memeburn.com/trump-phone-teardown-499-and-you-get-cheap-chinese-phone/), [TechRadar](https://www.techradar.com/)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

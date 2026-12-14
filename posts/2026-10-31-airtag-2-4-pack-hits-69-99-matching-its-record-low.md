@@ -10,7 +10,7 @@ verdict: BUY
 verdict_line: Have an iPhone and things that go missing? Four tags for $69.99 is the one to get.
 ---
 
-Seventeen dollars and fifty cents. That's what each tag costs in the [AirTag 2](https://www.amazon.com/s?k=AirTag+2&tag=techtreck02-20) four-pack right now, after Amazon cut it to $69.99 from Apple's $99 list price. That's $29 off, or roughly 29 percent.
+Seventeen dollars and fifty cents. That's what each tag costs in the AirTag 2 four-pack right now, after Amazon cut it to $69.99 from Apple's $99 list price. That's $29 off, or roughly 29 percent.
 
 The same price is showing up at Best Buy and Walmart, so you aren't locked into one store. Amazon's single AirTag 2 is also down, to $23 from $29. One report says no coupon or Prime membership is needed for the four-pack price.
 
@@ -41,5 +41,3 @@ Check the price at all three stores before you buy, since they're matching right
 This is a genuinely good deal. The original AirTag four-pack launched at $99 back in 2021, and the second generation came in at that same price with real upgrades: Precision Finding works from up to 50% farther away, the speaker is 50% louder, and you can now track from an Apple Watch
 
 **Sources:** [AppleInsider](https://appleinsider.com/articles/26/10/30/amazons-airtag-2-deal-drops-the-4-pack-to-record-low-6999), [MacRumors](https://www.macrumors.com/2026/10/30/airtag-2-new-low-price-of-69-99/), [iClarified](https://www.iclarified.com/103203/airtag-2-4-pack-drops-to-6999), [9to5Toys](https://9to5toys.com/2026/10/30/apple-airtag-2-lowest-price-ever/), [MacPrices](https://www.macprices.net/2026/10/31/%F0%9F%94%A5-amazon-drops-airtag-2-four-pack-back-to-record-low-69-99-save-29/), [Doctor of Credit](https://www.doctorofcredit.com/lowest-ever-apple-airtags-4-pack-2nd-gen-for-69-99-amazon-walmart-best-buy/), [Neowin](https://www.neowin.net/deals/apple-airtag-4-pack-drops-to-a-new-record-low-price-on-amazon/)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

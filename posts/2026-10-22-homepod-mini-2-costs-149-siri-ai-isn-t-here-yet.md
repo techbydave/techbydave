@@ -10,7 +10,7 @@ verdict: WAIT
 verdict_line: Buy now only as a Mac desk or kitchen speaker. Buying it for Siri AI? Wait until that ships.
 ---
 
-The [HomePod mini 2](https://www.amazon.com/s?k=HomePod+mini+2&tag=techtreck02-20) is a good small speaker that costs more than it used to, and the feature Apple built its launch around isn't on it yet. Buy it now if you want a compact Apple speaker for a desk, kitchen or Mac. If Siri AI is the reason you're buying, wait until it actually ships.
+The HomePod mini 2 is a good small speaker that costs more than it used to, and the feature Apple built its launch around isn't on it yet. Buy it now if you want a compact Apple speaker for a desk, kitchen or Mac. If Siri AI is the reason you're buying, wait until it actually ships.
 
 *Updated November 16, 2026.*
 
@@ -40,7 +40,7 @@ The HomePod mini 2 costs **$149** in the U.S. and £129 in the UK. That's up fro
 - **Costco** had it for **$145** in October, according to Gear Patrol. That's only $5 off, but it's the best price reported so far.
 - **Black Friday** is November 27. Apple speakers rarely get big discounts, so don't expect much more than a few dollars off a brand-new model.
 
-If you're building surround sound, the cost adds up fast. Four HomePod mini 2 speakers come to $596 before you add an [Apple TV 4K](https://www.amazon.com/s?k=Apple+TV+4K&tag=techtreck02-20).
+If you're building surround sound, the cost adds up fast. Four HomePod mini 2 speakers come to $596 before you add an Apple TV 4K.
 
 ## Who should buy it, and who should skip it
 
@@ -59,7 +59,7 @@ If you're building surround sound, the cost adds up fast. Four HomePod mini 2 sp
 
 ## HomePod mini 2 alternatives
 
-- **[HomePod (2nd generation)](https://www.amazon.com/s?k=HomePod+2nd+generation&tag=techtreck02-20), $349:** the better pick for a living room. It's much fuller and louder, and Apple has sold certified refurbished units for **$299**.
+- **HomePod (2nd generation), $349:** the better pick for a living room. It's much fuller and louder, and Apple has sold certified refurbished units for **$299**.
 - **Original HomePod mini:** if you find one discounted, it's still fine for music and smart home control. It will never get Siri AI, though, so don't pay close to $149 for it.
 - **Two minis vs one HomePod:** a stereo pair of minis costs $298, close to a refurbished HomePod 2. For one room, the bigger HomePod sounds better. Two minis make more sense split across two rooms.
 
@@ -86,5 +86,3 @@ The new Siri ? , the home pod mini was released for this assistant , but the ass
 The HomePod mini 2 is a solid small speaker at a higher price, sold on a promise Apple hasn't delivered yet. Buy it today for your desk or kitchen. If you want it for Siri AI, wait for the update and the first reviews of how it actually works.
 
 **Sources:** [Apple Newsroom](https://apple.com/newsroom/2026/10/apple-announces-the-next-generation-of-homepod-mini), [Macworld](https://www.macworld.com/article/673049/homepod-mini-2-release-date-price-specs.html), [TidBITS](https://tidbits.com/2026/10/14/homepod-mini-2-adds-siri-ai-s10-chip-and-sound-glow/), [9to5Mac](https://9to5mac.com/2026/10/14/homepod-mini-2-vs-homepod-mini-heres-everything-new/), [iThinkDiff](https://www.ithinkdiff.com/homepod-mini-2-ships-without-siri-ai/), [SoundGuys](https://www.soundguys.com/apples-new-homepod-mini-2-review-165941/), [MacRumors deals](https://www.macrumors.com/guide/homepod-deals), [9to5Toys](https://9to5mac.com/2026/10/15/deals-homeview-discount-homepod-mini-2-airpods-pro-3/), [Gear Patrol](https://www.gearpatrol.com/?p=1046933), [MacRumors](https://www.macrumors.com/2026/10/13/apple-homepod-mini-2/), [The Apple Post](https://www.theapplepost.com/2026/10/13/73189/homepod-mini-2-pre-orders-are-open-now-price-colors-and-release-date/), [Mac Myths (refurbished HomePod)](https://macmyths.com/best-apple-homepod-deals-certified-refurbished-homepod-at-299/)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

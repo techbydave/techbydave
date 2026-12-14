@@ -14,9 +14,9 @@ Apple has confirmed exactly one thing about tomorrow: the date. It invited press
 
 ## What's reportedly coming
 
-Bloomberg's Mark Gurman says three machines are on deck. The headline act is a redesigned 14-inch and 16-inch [MacBook Pro](https://www.amazon.com/s?k=MacBook+Pro&tag=techtreck02-20) with an OLED touchscreen. One report says it swaps the notch for a Dynamic Island. Oddly, those are expected to run the M5 Pro and M5 Max, the same chips Apple shipped in March. So the display and the chip generation are on separate schedules this time.
+Bloomberg's Mark Gurman says three machines are on deck. The headline act is a redesigned 14-inch and 16-inch MacBook Pro with an OLED touchscreen. One report says it swaps the notch for a Dynamic Island. Oddly, those are expected to run the M5 Pro and M5 Max, the same chips Apple shipped in March. So the display and the chip generation are on separate schedules this time.
 
-Then there's the boring-but-useful pair. An entry 14-inch MacBook Pro gets the M6 chip, which debuted in the Mac mini in August, and so does the 24-inch [iMac](https://www.amazon.com/s?k=iMac&tag=techtreck02-20). MacRumors says no design changes have been rumored for either. The iMac would jump from the M4 straight to the M6, and reports mention new colors, Wi-Fi 7 and Bluetooth 6.
+Then there's the boring-but-useful pair. An entry 14-inch MacBook Pro gets the M6 chip, which debuted in the Mac mini in August, and so does the 24-inch iMac. MacRumors says no design changes have been rumored for either. The iMac would jump from the M4 straight to the M6, and reports mention new colors, Wi-Fi 7 and Bluetooth 6.
 
 ## The price question
 
@@ -39,5 +39,3 @@ Wait for the actual price sheet and the first hands-on reviews before you order 
 Even with this news, the iPad Pro may still be useful, but I think a touchscreen MacBook Pro is a big deal. If the rumors are accurate, a maxed-out MacBook Pro with a touchscreen could be a great deal for creators who currently use both a MacBook and an iPad, because they wouldn't have to carry two devices anymore. The catch is price, and Apple hasn't confirmed any details yet.
 
 **Sources:** [AppleScoop](https://applescoop.org/story/touchscreen-oled-macbook-pro-m6-lineup-prices-october-28), [Macworld](https://www.macworld.com/article/3203946/m6-macbook-pro-rumors-release-date-specs.html), [Northeast Times](https://northeasttimes.com/2026/10/26/apple-s-new-macbook-pro-debuts-oct-28-with-5g-still-unconfirmed/), [Basic Tutorials](https://basic-tutorials.com/news/macbook-pro-with-oled-touchscreen-apple-is-expected-to-unveil-new-mac-products-on-october-28/), [byteiota](https://byteiota.com/apple-touchscreen-macbook-pro-developer-guide/), [9to5Mac](https://9to5mac.com/2026/10/25/macbook-pro-redesign-oled-touch-launching-this-week/), [Tech Insider](https://tech-insider.org/ca/m6-macbook-pro-imac-pro-and-tell-canada-2026/)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

@@ -42,7 +42,7 @@ verdict_line: [[ADD YOUR VERDICT LINE: one sentence on who should buy it in 2026
 
 ## Should you buy one in 2026?
 
-[[ADD YOUR PRICE CHECK: what a new or refurbished 15 Plus costs today where you'd buy it, and how that compares with a newer model. Link where you checked, for example the [iPhone 15 Plus on Amazon](https://www.amazon.com/s?k=iPhone+15+Plus&tag=techtreck02-20).]]
+[[ADD YOUR PRICE CHECK: what a new or refurbished 15 Plus costs today where you'd buy it, and how that compares with a newer model. Link the store where you checked.]]
 
 - **Buy it if** [[ADD YOUR BUY IF: who it's perfect for.]]
 - **Wait if** [[ADD YOUR WAIT IF: who should hold off and why.]]
@@ -51,5 +51,3 @@ verdict_line: [[ADD YOUR VERDICT LINE: one sentence on who should buy it in 2026
 ## My take
 
 [[ADD YOUR TAKE: your final verdict in 2-3 sentences, in your own words. Delete this whole line when done.]]
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

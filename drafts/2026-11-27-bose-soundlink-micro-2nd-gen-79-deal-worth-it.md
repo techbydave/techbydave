@@ -10,7 +10,7 @@ verdict_line: Buy at $79 if you want a pocketable, tough Bose speaker; skip it a
 
 ## Quick verdict: buy it at $79, not a dollar more
 
-The [Bose SoundLink Micro (2nd Gen)](https://www.amazon.com/s?k=Bose+SoundLink+Micro+%282nd+Gen%29&tag=techtreck02-20) is $79 at Amazon for Black Friday, down $50 (39%) from its $129 list price. That matches the lowest price it has sold for, so this is a good deal on a speaker that was hard to justify at full price. Buy it at $79 if you want something tiny and tough. If you care more about volume or taking calls, there are better ways to spend the money.
+The Bose SoundLink Micro (2nd Gen) is $79 at Amazon for Black Friday, down $50 (39%) from its $129 list price. That matches the lowest price it has sold for, so this is a good deal on a speaker that was hard to justify at full price. Buy it at $79 if you want something tiny and tough. If you care more about volume or taking calls, there are better ways to spend the money.
 
 ## What the Micro is, and what changed from the first one
 
@@ -39,7 +39,7 @@ One catch is the microphone. Bose's Canadian spec table lists no microphone for 
 - You're buying a small gift. At this price, two for stereo is also an option.
 
 **Skip it if:**
-- You want the loudest speaker for the money. GymCaddy's hands-on comparison says the [JBL Clip 5](https://www.amazon.com/s?k=JBL+Clip+5&tag=techtreck02-20) is simply going to get louder than the Bose.
+- You want the loudest speaker for the money. GymCaddy's hands-on comparison says the JBL Clip 5 is simply going to get louder than the Bose.
 - You want calls or a speaker that floats.
 - You'd be paying the $129 list price. TechRadar's review scored value at 2.5/5 and said rivals offer far better bang for your buck. That score was for the $129 price, not for $79.
 - Bass distortion bothers you. One ranking site says the Bose's bass can overdrive and distort at higher volumes. That's another reason to use the EQ.
@@ -48,9 +48,9 @@ One catch is the microphone. Bose's Canadian spec table lists no microphone for 
 
 **JBL Clip 5, about $79.95 list.** It costs $79.95 at retail, which is about what the Bose costs on sale. It has a built-in carabiner, IP67, USB-C charging, Auracast multi-speaker pairing, and the loudness edge. The Bose has aptX and AAC, which the Clip 5 lacks. If JBL discounts it this week, it's the better value. I didn't check its current deal price.
 
-**[Ultimate Ears Wonderboom 4](https://www.amazon.com/s?k=Ultimate+Ears+Wonderboom+4&tag=techtreck02-20), $99.99.** TechRadar calls it bass-heavy. A comparison table says it floats and is rated for up to 14 hours, but it's also heavier than the Micro.
+**Ultimate Ears Wonderboom 4, $99.99.** TechRadar calls it bass-heavy. A comparison table says it floats and is rated for up to 14 hours, but it's also heavier than the Micro.
 
-**[Bose SoundLink Flex (2nd Gen)](https://www.amazon.com/s?k=Bose+SoundLink+Flex+%282nd+Gen%29&tag=techtreck02-20), $99 at Amazon.** It's $99, down from $159, with IP67 and up to 12 hours of battery, and it floats. The Flex also has a microphone. It's a bigger speaker, so it won't pocket as well. If you're not set on the smallest size, it's the better all-rounder for $20 more.
+**Bose SoundLink Flex (2nd Gen), $99 at Amazon.** It's $99, down from $159, with IP67 and up to 12 hours of battery, and it floats. The Flex also has a microphone. It's a bigger speaker, so it won't pocket as well. If you're not set on the smallest size, it's the better all-rounder for $20 more.
 
 ## Questions people ask
 
@@ -70,5 +70,3 @@ Before you check out, look at the Amazon listing for your color's price. If it s
 [[ADD YOUR TAKE: 2-3 sentences on what you think, who should buy or skip, and anything you have actually tried. A photo or screenshot of your own helps the post get on Google. Delete this whole line when done.]]
 
 **Sources:** [Android Authority](https://www.androidauthority.com/bose-soundlink-micro-2nd-gen-amazon-deal-3736856/), [Bose](https://www.bose.com/home), [PopSci](https://www.popsci.com/gear/amazon-black-friday-deals-2026/), [Gizmodo](https://gizmodo.com/amazon-goes-big-on-boses-tiniest-speaker-ip67-12-hour-battery-pocket-size-now-39-off-2000844164), [DealNews](https://www.dealnews.com/Bose-Black-Friday-Deals-at-Amazon-Up-to-53-off-free-shipping-w-Prime/22430882.html), [TechRadar](https://www.techradar.com/audio/wireless-bluetooth-speakers/bose-soundlink-micro-gen-2-review), [RTINGS](https://www.rtings.com/speaker/tools/compare/jbl-clip-5-vs-bose-soundlink-micro-2nd-gen/49708/103245), [Speaker Ranking](https://www.speakerranking.com/compare/bose-soundlink-micro-2-vs-jbl-clip-5/), [GymCaddy](https://www.gymcaddy.net/fitness-product-review/2025/11/11/jbl-clip-5-vs-bose-soundlink-micro-2), [Focused Insight](https://focusedinsight.net/bose-soundlink-micro-2/), [Bose Canada](https://www.bose.ca/en/p/speakers/bose-soundlink-micro-portable-speaker-2nd-gen/SLMC2-SPEAKERWIRELESS.html), [Bose Canada speakers](https://www.bose.ca/en/c/speakers), [Best Buy Canada](https://www.bestbuy.ca/en-ca/product/bose-soundlink-micro-bluetooth-wireless-speaker-2nd-gen-petal-pink/19396533), [PhoneArena](https://www.phonearena.com/news/bose-soundlink-micro-2nd-gen-amazon-deal_id178736), [Frieve Audio Review](https://audioreview.frieve.com/products/en/bose-soundlink-micro-2nd-gen/)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

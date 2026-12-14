@@ -9,7 +9,7 @@ verdict: BUY
 verdict_line: Buy it for 4K 240Hz OLED at a sane price, not for the 480Hz mode.
 ---
 
-ASUS just dropped a gaming monitor so loaded with contradictions it barely knows what it wants to be. The [ASUS ROG Strix OLED XG32UQWMS](https://www.amazon.com/s?k=ASUS+ROG+Strix+OLED+XG32UQWMS&tag=techtreck02-20) launched October 16 in Japan with a headline feature that sounds clever until you actually think about it: a 32-inch panel that runs at 4K/240Hz or Full HD/480Hz, flippable by hotkey.
+ASUS just dropped a gaming monitor so loaded with contradictions it barely knows what it wants to be. The ASUS ROG Strix OLED XG32UQWMS launched October 16 in Japan with a headline feature that sounds clever until you actually think about it: a 32-inch panel that runs at 4K/240Hz or Full HD/480Hz, flippable by hotkey.
 
 The spec sheet looks like overkill. A Tandem WOLED panel with 0.03ms response time, 99.5% DCI-P3 color gamut, and DisplayHDR 500 True Black. ASUS claims this newer Tandem WOLED tech delivers 15% higher peak brightness, 25% wider color volume, and a 60% longer lifespan versus previous-generation WOLED monitors. The brightness is striking: 330 nits typical, spiking to 1,500 nits for peak HDR.
 
@@ -29,5 +29,3 @@ As new tech  develops , there would be a market of people who would love to use 
 
  
  **Sources:** [Tom's Hardware](https://www.tomshardware.com/monitors/gaming-monitors/asus-rog-strix-xg32uqwms-32-inch-4k-oled-gaming-monitor-review), [The PC Enthusiast](https://thepcenthusiast.com/asus-rog-strix-oled-xg32uqwms/), [Windows Central](https://www.windowscentral.com/accessories/monitors/asus-rog-strix-oled-xg32uqwms-review), [Micro Center](https://www.microcenter.com/product/714114/asus-rog-strix-oled-xg32uqwms-315-4k-uhd-(3840-x-2160)-240hz-gaming-monitor), [BigGo Finance](https://finance.biggo.com/news/5cb79423-8cd6-4c9c-99e4-91693e09aa91), [Neoteo](https://www.neoteo.com/en/asus-rog-strix-xg32uqwms-review-4k-speed-with-a-480hz-twist)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

@@ -8,7 +8,7 @@ verdict: WAIT
 verdict_line: Wait: it's China-only with no US or Canadian price, and the upscaler is untested. Buy the LG GM9 now if you can't wait.
 ---
 
-The [TCL Thunderbird 32U8B](https://www.amazon.com/s?k=TCL+Thunderbird+32U8B&tag=techtreck02-20) is a 31.5-inch gaming monitor that costs about $499 in China and can't be bought in the US yet. TCL hasn't announced a US price or date, so the short answer is wait, and don't import it on faith.
+The TCL Thunderbird 32U8B is a 31.5-inch gaming monitor that costs about $499 in China and can't be bought in the US yet. TCL hasn't announced a US price or date, so the short answer is wait, and don't import it on faith.
 
 ## Verdict: wait, because nobody has tested the part that matters
 
@@ -48,8 +48,8 @@ One more caution. A "sharpened" 1080p image is still a guess about missing detai
 
 LG's UltraGear evo line does the same trick and is on sale in the US today.
 
-- **[LG UltraGear evo AI GM9](https://www.amazon.com/s?k=LG+UltraGear+evo+AI+GM9&tag=techtreck02-20) (27GM950B-B):** a 27-inch 5K mini-LED IPS panel at 165Hz that switches to 1440p at 330Hz. It launched at a $1,200 MSRP. One price tracker listed it at $799.99 in November 2026 at Amazon, Walmart and Newegg, so check the current price before you buy. It costs more than the TCL's reported China price, but it exists, you can return it, and PCWorld reviewed it.
-- **[LG UltraGear evo 39GX950B](https://www.amazon.com/s?k=LG+UltraGear+evo+39GX950B&tag=techtreck02-20):** a 39-inch 5K2K OLED with AI upscaling. As of Dec. 9 it was $1,199 at Amazon, down from a $1,799.99 list price. That's a different class of monitor and budget, but it's a real discount if you want OLED.
+- **LG UltraGear evo AI GM9 (27GM950B-B):** a 27-inch 5K mini-LED IPS panel at 165Hz that switches to 1440p at 330Hz. It launched at a $1,200 MSRP. One price tracker listed it at $799.99 in November 2026 at Amazon, Walmart and Newegg, so check the current price before you buy. It costs more than the TCL's reported China price, but it exists, you can return it, and PCWorld reviewed it.
+- **LG UltraGear evo 39GX950B:** a 39-inch 5K2K OLED with AI upscaling. As of Dec. 9 it was $1,199 at Amazon, down from a $1,799.99 list price. That's a different class of monitor and budget, but it's a real discount if you want OLED.
 
 If you want to pay less than either, the sensible move is to hold off. You'd get either a Western TCL launch with reviews, or a price cut on LG's older evo models. The GM9 already fell hundreds from its launch price.
 
@@ -72,5 +72,3 @@ Not fully. It lowers the load on your graphics card, since the PC only renders 1
 [[ADD YOUR TAKE: 2-3 sentences on what you think, who should buy or skip, and anything you have actually tried. A photo or screenshot of your own helps the post get on Google. Delete this whole line when done.]]
 
 **Sources:** [The Gadgeteer](https://the-gadgeteer.com/2026/12/06/tcl-thunderbird-32u8b-qd-mini-led-monitor-ai-upscaling/), [VideoCardz](https://videocardz.com/newz/tcl-says-you-no-longer-need-a-high-end-gpu-for-4k-gaming-its-new-monitor-handles-ai-upscaling-on-its-own), [Notebookcheck](https://www.notebookcheck.net/TCL-launches-new-QD-Mini-LED-monitor-with-built-in-AI-upscaling-chip.1469882.0.html), [World Today Journal](https://world-today-journal.com/tcl-opens-pre-orders-for-32u8b-qd-mini-led-monitor-with-dual-mode-4k-160hz-fhd-320hz/), [News Minimalist](https://www.newsminimalist.com/articles/tcls-ai-upscaling-monitor-takes-the-load-off-your-gpu-38f1cd55), [Geekiki](https://geekiki.com/blog/monitor-gamer-tcl-thunderbird-32u8b-faz-upscaling-com-ia-propria-sem-sobrecarregar-a-gpu?lang=en), [PCWorld](https://www.pcworld.com/article/3215049/lg-ultragear-evo-ai-gm9-review.html), [Smartprix](https://us.smartprix.com/monitors/lg-ultragear-evo-ai-27gm950b-b-27-inch-5k-ppd139gg4cn6), [Hortolândia News](https://www.hortolandianews.com.br/science-and-technology/best-lg-deal-get-33-off-the-lg-ultragear-evo-5k2k-wuhd-oled-39-inch-curved-gaming-monitor/4564/)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

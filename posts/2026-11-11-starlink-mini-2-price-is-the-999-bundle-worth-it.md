@@ -10,7 +10,7 @@ image: 618d6304596d9b001118855b.webp
 published: 2026-11-19T23:42:23-05:00
 ---
 
-The [Starlink Mini 2](https://www.amazon.com/s?k=Starlink+Mini+2&tag=techtreck02-20) costs $999 right now, but only if SpaceX invites you. That price is for select US customers and includes a full year of Roam Unlimited service, so it isn't really a hardware price. For most people, the smart move is to wait.
+The Starlink Mini 2 costs $999 right now, but only if SpaceX invites you. That price is for select US customers and includes a full year of Roam Unlimited service, so it isn't really a hardware price. For most people, the smart move is to wait.
 
 ## What's new
 
@@ -50,5 +50,3 @@ If you need a dish this month, buy the original Mini while it's cheap. If you ca
 Now with my take , i tell you , skip and get the older model , because first off all , this model is invite only and it comes with usb-c which i like , but another fact is , it weighs more than the previous generation and also cost $1,000
 
 **Sources:** [Techloy](https://www.techloy.com/starlink-mini-2-price-battery-release/), [TBreak](https://tbreak.com/starlink-mini-2-swappable-battery/), [Notebookcheck](https://www.notebookcheck.net/Starlink-launches-rugged-Mini-2-dish-with-50-battery-add-on.1447103.0.html), [Gadget Review](https://www.gadgetreview.com/starlink-mini-2-adds-a-swappable-battery-but-the-price-comes-with-strings), [The Next Web](https://thenextweb.com/news/starlink-mini-2-swappable-battery-wifi-6), [Fonearena](https://www.fonearena.com/blog/496797/spacex-starlink-mini-2-features.html), [Drive Tesla Canada](https://driveteslacanada.ca/news/starlink-mini-price-canada-199/)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*

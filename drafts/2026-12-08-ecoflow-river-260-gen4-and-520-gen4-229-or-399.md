@@ -77,9 +77,6 @@ Facts you can use:
 ## My take
 
 [[ADD YOUR TAKE: 2-3 sentences. Is it worth it or a waste, and who should buy, wait or skip? Change the verdict at the top of this file if you disagree with it. Delete this whole line when done.]]
-
-**Check today's price:** [EcoFlow River 260 Gen4](https://www.amazon.com/s?k=EcoFlow+River+260+Gen4&tag=techtreck02-20), [EcoFlow River 520 Gen4](https://www.amazon.com/s?k=EcoFlow+River+520+Gen4&tag=techtreck02-20), [EcoFlow River 3](https://www.amazon.com/s?k=EcoFlow+River+3&tag=techtreck02-20)
-
 ## Sources
 
 - [Notebookcheck](https://www.notebookcheck.net/EcoFlow-launches-two-new-compact-portable-power-stations-with-launch-discounts.1466579.0.html)
@@ -91,5 +88,3 @@ Facts you can use:
 - [EcoFlow](https://www.ecoflow.com/us/river-gen4-series)
 - [Giznewsdaily](https://giznewsdaily.com/ecoflow-launches-two-compact-portable-power-stations-with-discounts)
 - [SolarGenAdvisor](https://www.solargenadvisor.com/ecoflow-power-station-guide/)
-
-*As an Amazon Associate I earn from qualifying purchases. TechByDave is a participant in the Amazon Services LLC Associates Program. Some links in this post may be affiliate links; if you buy something through them, we may earn a small commission at no extra cost to you.*
