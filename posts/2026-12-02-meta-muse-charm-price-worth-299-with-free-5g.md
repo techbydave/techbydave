@@ -7,6 +7,7 @@ snippet: Meta's Muse Charm costs $299 in the US with a year of Verizon 5G, but t
 verdict: WAIT
 verdict_line: Wait unless you already live in Meta's Muse app; a year of 5G is free, but the price after that isn't listed and it's US-only.
 image: ElevenLabs_image_seedream-5-pro_Wide landscape _2026-12-14T21_25_28.png
+published: 2026-12-14T16:27:29-05:00
 ---
 
 The [Meta Muse Charm](https://www.amazon.com/s?k=Meta+Muse+Charm&tag=techtreck02-20) costs $299, orders opened December 1, and it reaches Meta's stores on Thursday, December 3. That includes 12 months of Verizon 5G at no charge. It's a fair price for a first-generation experiment. It's not a price that makes the experiment your problem to fund.
