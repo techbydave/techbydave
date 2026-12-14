@@ -1,6 +1,6 @@
 ---
 title: Meta Muse Charm Price: Worth $299 With Free 5G?
-date: 2026-12-02
+date: 2026-12-14
 slug: meta-muse-charm-price-worth-299-with-free-5g
 tags: meta, muse charm, ai gadgets, wearables
 snippet: Meta's Muse Charm costs $299 in the US with a year of Verizon 5G, but the data bill after that is unlisted and Canada is out. Wait.
