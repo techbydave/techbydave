@@ -1,11 +1,12 @@
 ---
 title: Samsung S90H OLED Price: Worth Buying at $1,399?
-date: 2026-12-09
+date: 2026-12-15
 slug: samsung-s90h-oled-price-worth-buying-at-1-399
 tags: samsung, oled tv, tv deals, s90h
 snippet: The Samsung S90H OLED has fallen well below launch price. Here's what it costs in the US and Canada, who should buy it, and when the LG C6 is smarter.
 verdict: BUY
 verdict_line: Buy the Samsung S90H if you watch in a bright room and game, and only near $1,400 for 55 inches. Dolby Vision fans should look at the LG C6.
+image: 05bc298d78bacd6958aef913fed3e3123e64807e-3840x2160.avif
 ---
 
 The Samsung S90H is a good OLED, and it's now priced like one. TechRadar just named the Samsung S90H the standout of its December 2026 batch of tested gadgets, calling it a mid-range OLED that delivers a fantastic overall experience. The catch is that its launch pricing was steep, so the right price to pay is the discounted one, not the sticker.
@@ -69,6 +70,6 @@ Before you order, compare the 65-inch S90H against the LG C6 at the same retaile
 
 ## My take
 
-[[ADD YOUR TAKE: 2-3 sentences on what you think, who should buy or skip, and anything you have actually tried. A photo or screenshot of your own helps the post get on Google. Delete this whole line when done.]]
+Samsung is known to create a cool devices and over the years have taken half the market of mobile or cell phones , their innovation and technology on television has taken over the its market and leads the market with LG and SONY , the Samsung S90H OLED was release to take over the market with the technology and innovation improved and also a price that can't be rejected or ignored. 
 
 **Sources:** [TechRadar](https://techradar.com/tech/top-tech-of-the-month-the-best-new-gadgets-weve-tested-for-december-2026), [Top Trusted Products](https://toptrustedproducts.com/review/samsung-s90h-oled-tv-review/), [ecoustics](https://www.ecoustics.com/reviews/samsung-s90h-oled-tv/), [Yahoo Tech](https://tech.yahoo.com/home-entertainment/tvs/articles/samsung-s90h-oled-tv-review-155441238.html), [RTINGS](https://www.rtings.com/tv/reviews/samsung/s90h-oled), [Techaeris](https://techaeris.com/2026/04/02/samsung-s90h-oled-review/), [TelevisionCafe](https://televisioncafe.com/samsung-s90h-review/), [HomeGadgets.ca](https://www.homegadgets.ca/tvs/samsung-qn65s90haexzc-65-oled-s90h-4k-samsung-vision-ai-smart-tv), [Costco Canada (Instacart)](https://sameday.costco.ca/store/costco-canada/products/113492552-samsung-s90h-series-smart-4k-uhd-oled-tv-65-in), [Best Buy Canada](https://www.bestbuy.ca/en-ca/product/samsung-48-s90h-series-4k-uhd-oled-hdr-120hz-vision-ai-tizen-os-smart-tv-qn48s90haexzc-2026-great-for-movies-gaming/19790339), [Visions](https://www.visions.ca/samsung-2026-qn65s90haexzc), [SammyGuru](https://sammyguru.com/samsung-65-inch-s90f-oled-tv-deal-under-usd-1200-best-buy/), [Notebookcheck](https://www.notebookcheck.net/Heavily-discounted-65-inch-Samsung-S90F-OLED-TV-enhances-gaming-and-movies-in-Amazon-deal.1231078.0.html), [Slickdeals](https://slickdeals.net/f/19024618-samsung-oled-s90f-4k-smart-tv-vision-ai-144hz-2025-77-1600-tax-included-free-shipping), [Tom's Guide](https://www.tomsguide.com/tvs/oled-tvs/samsung-s90h-oled-tv-review)
