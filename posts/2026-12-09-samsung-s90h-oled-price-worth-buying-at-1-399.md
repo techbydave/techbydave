@@ -6,7 +6,7 @@ tags: samsung, oled tv, tv deals, s90h
 snippet: The Samsung S90H OLED has fallen well below launch price. Here's what it costs in the US and Canada, who should buy it, and when the LG C6 is smarter.
 verdict: BUY
 verdict_line: Buy the Samsung S90H if you watch in a bright room and game, and only near $1,400 for 55 inches. Dolby Vision fans should look at the LG C6.
-image: 05bc298d78bacd6958aef913fed3e3123e64807e-3840x2160.avif
+image: ca-oled-s90h-586125-qn42s90haexzc-551856880.avif
 published: 2026-12-15T13:17:11-05:00
 ---
 
