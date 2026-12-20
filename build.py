@@ -1313,7 +1313,7 @@ SUN_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 def footer_links(prefix):
     pages = [("all posts", "archive.html"), ("privacy", "privacy.html"), ("editorial", "editorial-policy.html"),
              ("contact", "contact.html"), ("media kit", "media-kit.html"),
-             ("websites for businesses", "https://webcreator.techbydave.com/")]
+             ("websites for businesses", "https://brassawning.com/")]
     return "".join(_link(prefix, href, label) for label, href in pages)
 
 
@@ -1408,7 +1408,7 @@ def render_social_icons():
 def _link(prefix, href, label, cls=""):
     """Internal pages get the relative prefix; outside links open in a new tab."""
     c = f' class="{cls}"' if cls else ""
-    if href.startswith("https://webcreator.techbydave.com"):  # our own studio: a normal link Google can follow
+    if href.startswith("https://brassawning.com"):  # our own studio: a normal link Google can follow
         return f'<a{c} href="{href}">{label}</a>'
     if href.startswith("http"):
         return f'<a{c} href="{href}" target="_blank" rel="noopener">{label}</a>'
