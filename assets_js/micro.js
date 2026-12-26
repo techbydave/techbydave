@@ -147,7 +147,7 @@
       return { pre, suf, to: parseFloat(raw.replace(/,/g, "")), dec: (raw.split(".")[1] || "").length, comma: raw.includes(",") || Math.abs(parseFloat(raw.replace(/,/g, ""))) >= 10000 };
     };
     const run = (from, p) => {
-      if (from === p.to || reduce) return;
+      if (from === p.to || reduce || document.hidden) return;
       const fmt = (v) => p.pre + (p.comma ? v.toLocaleString("en-US", { minimumFractionDigits: p.dec, maximumFractionDigits: p.dec }) : v.toFixed(p.dec)) + p.suf;
       const final = el.textContent;
       const id = (el._miRun = (el._miRun || 0) + 1);

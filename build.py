@@ -1596,7 +1596,7 @@ def render_page(*, title, description, canonical, prefix="", body, hero="", main
   </div>
 </div>
 <script>window.MI_OPTS={{tabs:".vt-filter",count:".vt-stat b",magnet:".newsletter-form button[type=submit]",spot:".item, .vt-stat"}};{js}</script>
-<script defer src="/micro.js?v=3"></script>
+<script defer src="/micro.js?v=4"></script>
 {POPUP_HTML}
 </body>
 </html>
