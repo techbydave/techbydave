@@ -23,7 +23,7 @@
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const EASE = "cubic-bezier(.16,1,.3,1)";
   const dur = (ms) => (reduce ? 0 : ms);
-  const opts = { press: "button:not([disabled]), .btn, [data-press], [role=button]", magnet: "", spot: "", count: "", tabs: "" };
+  const opts = { press: "button:not([disabled]), .btn, [data-press], [role=button]", magnet: "", spot: "", count: "", tabs: "", roll: "" };
   Object.assign(opts, window.MI_OPTS || {});
 
   const css = `
@@ -464,6 +464,7 @@
     if (!root.querySelectorAll) return;
     const q = (s) => (s ? [...(root.matches?.(s) ? [root] : []), ...root.querySelectorAll(s)] : []);
     q("[data-mi-tabs]" + (opts.tabs ? "," + opts.tabs : "")).forEach(setupTabs);
+    if (opts.roll) q(opts.roll).forEach((el) => el.setAttribute("data-mi-roll", ""));
     if (opts.count) q(opts.count).forEach((el) => { if (!el.dataset.miCount) el.dataset.miCount = "auto" + [...document.querySelectorAll(opts.count)].indexOf(el); });
     q("[data-mi-count]").forEach(setupCount);
     q("[data-mi-magnet]" + (opts.magnet ? "," + opts.magnet : "")).forEach(setupMagnet);
