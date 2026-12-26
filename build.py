@@ -551,6 +551,8 @@ nav.site-nav a{color:var(--mute);transition:color .2s}
 nav.site-nav a:hover{color:var(--ink)}
 #theme-toggle{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 .85rem var(--display);min-height:44px;padding:.45rem .95rem;border-radius:99px;cursor:pointer;display:flex;gap:.45rem;align-items:center}
 #theme-toggle svg{width:15px;height:15px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+#theme-toggle .mi-morph svg{display:block}
+:root{--mi-glow:rgba(127,214,255,.07);--mi-toast-bg:#0e1324;--mi-toast-ink:#e9edfa}
 #theme-toggle:hover svg{transform:rotate(90deg)}
 
 /* ---- About page photo card ---- */
@@ -933,8 +935,8 @@ COMMON_JS = """
     n.addEventListener('click',function(){ navigator.share({title:n.dataset.title,url:n.dataset.url}).catch(function(){}); }); }
   var c=document.querySelector('.share-copy');
   if(c){ c.addEventListener('click',function(){
-    var done=function(){ var s=c.querySelector('span'); s.textContent='Copied!'; c.classList.add('copied');
-      setTimeout(function(){ s.textContent='Copy link'; c.classList.remove('copied'); },1800); };
+    var done=function(){ var s=c.querySelector(':scope > span:not(.mi-morph)'), m=c.querySelector('.mi-morph'); s.textContent='Copied!'; c.classList.add('copied'); if(m) m.classList.add('mi-on');
+      setTimeout(function(){ s.textContent='Copy link'; c.classList.remove('copied'); if(m) m.classList.remove('mi-on'); },1800); };
     if(navigator.clipboard){ navigator.clipboard.writeText(c.dataset.url).then(done,function(){ prompt('Copy this link:',c.dataset.url); }); }
     else { prompt('Copy this link:',c.dataset.url); }
   }); }
@@ -947,6 +949,7 @@ COMMON_JS = """
     var cs=getComputedStyle(root), c=window.__tt.colors;
     c.bg=cs.getPropertyValue('--bg').trim(); c.trail=cs.getPropertyValue('--trail').trim(); c.beacon=cs.getPropertyValue('--beacon').trim();
     if(label) label.textContent=root.getAttribute('data-theme');
+    var ic=document.getElementById('theme-ic'); if(ic) ic.classList.toggle('mi-on', root.getAttribute('data-theme')==='light');
   }
   readColors();
   function setTheme(){
@@ -1345,6 +1348,12 @@ FONTS_URL = ("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,
 
 SUN_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'
             '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>')
+MOON_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+             '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>')
+# The theme button's icon morphs: moon in dark mode, sun in light mode (micro.js styles .mi-morph).
+THEME_ICON = f'<span class="mi-morph" id="theme-ic" aria-hidden="true"><span class="mi-a">{MOON_ICON}</span><span class="mi-b">{SUN_ICON}</span></span>'
+COPY_CHECK = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
+              '<path d="M5 12.5l4.5 4.5L19 7.5"/></svg>')
 
 
 def footer_links(prefix):
@@ -1423,7 +1432,7 @@ def render_share_bar(url, title, image=""):
             f'<div class="share-label">Enjoyed this? Share it</div><div class="share-row">'
             f'<button type="button" class="share-btn share-native" hidden {data}>{svg(SHARE_ICONS["share"])}<span>Share</span></button>'
             f'{a}'
-            f'<button type="button" class="share-btn share-copy" {data}>{svg(SHARE_ICONS["link"])}<span>Copy link</span></button>'
+            f'<button type="button" class="share-btn share-copy" {data}><span class="mi-morph" aria-hidden="true"><span class="mi-a">{svg(SHARE_ICONS["link"])}</span><span class="mi-b">{COPY_CHECK}</span></span><span>Copy link</span></button>'
             f'</div></section>')
 
 
@@ -1563,7 +1572,7 @@ def render_page(*, title, description, canonical, prefix="", body, hero="", main
       <div class="soc soc-head">{render_social_icons()}</div>
       <button class="search-btn" type="button" aria-label="Search" data-search-open data-base="{prefix}">{SEARCH_ICON}</button>
       <a class="nl-btn" href="#newsletter" data-nl-open>{MAIL_ICON}<span class="lbl">Newsletter</span></a>
-      <button id="theme-toggle" type="button" aria-label="Switch theme">{SUN_ICON}<span id="theme-label">dark</span></button>
+      <button id="theme-toggle" type="button" aria-label="Switch theme">{THEME_ICON}<span id="theme-label">dark</span></button>
     </div>
   </div>
 </header>
@@ -1586,7 +1595,8 @@ def render_page(*, title, description, canonical, prefix="", body, hero="", main
     <ul class="search-res" id="search-res" aria-live="polite"></ul>
   </div>
 </div>
-<script>{js}</script>
+<script>window.MI_OPTS={{tabs:".vt-filter",count:".vt-stat b",magnet:".newsletter-form button[type=submit]",spot:".item, .vt-stat"}};{js}</script>
+<script defer src="/micro.js?v=1"></script>
 {POPUP_HTML}
 </body>
 </html>
@@ -2063,7 +2073,8 @@ def render_check_note(meta):
 
 TRACKER_JS = """(function(){var b=document.querySelectorAll('.vt-filter button'),r=document.querySelectorAll('.vt-row'),e=document.querySelector('.vt-empty');
 b.forEach(function(x){x.addEventListener('click',function(){var f=x.dataset.f,n=0;b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});
-r.forEach(function(row){var on=f==='all'||row.dataset.v===f||row.dataset.s===f;row.hidden=!on;if(on)n++});if(e)e.hidden=n>0;});});})();"""
+var go=function(){r.forEach(function(row){var on=f==='all'||row.dataset.v===f||row.dataset.s===f;row.hidden=!on;if(on)n++});if(e)e.hidden=n>0;};
+window.MI?MI.flip(document.querySelector('.vt-list'),go):go();});});})();"""
 
 
 def render_verdict_tracker(posts, base):
@@ -2211,6 +2222,10 @@ def build():
     if os.path.isdir(IMAGES_DIR):
         shutil.copytree(IMAGES_DIR, os.path.join(DIST_DIR, "images"))
         make_resized_images()
+
+    # Motion kit (button press, tab pill, number roll, icon morph, card glow...), served at /micro.js
+    if os.path.isfile(os.path.join("assets_js", "micro.js")):
+        shutil.copy2(os.path.join("assets_js", "micro.js"), os.path.join(DIST_DIR, "micro.js"))
 
     # Favicon files go at the top level of the site (browsers look for /favicon.ico)
     if os.path.isdir(FAVICON_DIR):
