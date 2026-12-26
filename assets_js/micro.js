@@ -474,7 +474,7 @@
   let queued = new Set(), raf = 0;
   new MutationObserver((ms) => {
     ms.forEach((m) => m.addedNodes.forEach((n) => n.nodeType === 1 && queued.add(n)));
-    if (!raf) raf = requestAnimationFrame(() => { raf = 0; const list = [...queued]; queued.clear(); list.forEach((n) => n.isConnected && scan(n)); tabsets.forEach((b) => placeTabs(b)); });
+    if (!raf) raf = setTimeout(() => { raf = 0; const list = [...queued]; queued.clear(); list.forEach((n) => n.isConnected && scan(n)); tabsets.forEach((b) => placeTabs(b)); }, 16);
   }).observe(document.documentElement, { childList: true, subtree: true });
   const start = () => { scan(); document.fonts?.ready.then(() => tabsets.forEach((b) => placeTabs(b, true))); };
   document.readyState === "loading" ? addEventListener("DOMContentLoaded", start) : start();
