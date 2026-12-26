@@ -92,3 +92,18 @@ draft on any day, open Actions → "Daily post, build and deploy" → Run workfl
 There are no Amazon or affiliate links any more, and posts have no "Check price" button.
 
 Tweets are no longer generated. Video ideas with full scripts live in `video-ideas/`.
+
+## Verdict tracker and Sunday newsletter (Dec 2026)
+
+**Re-check a verdict.** About a month after a post goes up, look at it again and add one line to its
+front matter:
+
+    check: 2027-01-05 | BUY | The bundle is now $749 for everyone, so it's a buy.
+
+That's the date, what the verdict is now (BUY, WAIT or SKIP) and one sentence on why. It shows on
+techbydave.com/verdicts.html, under the post's verdict box, and in that Sunday's newsletter as the
+"Verdict check". If the price in the title isn't the one you judged, add `price: $999` too.
+
+**Sunday extras.** Copy `newsletter/TEMPLATE.md` to `newsletter/<Sunday's date>.md` (for example
+`newsletter/2027-01-03.md`) and fill in any of: From Dave's desk, a reader question, a deal. Blank
+sections are left out. The email sends if the week has at least one new post or one re-check.

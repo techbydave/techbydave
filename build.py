@@ -370,7 +370,7 @@ def generate_sitemap(posts):
     entries = [(f"{base}/", newest)]
     entries += [(f"{base}/{page}", "") for page in
                 ("about.html", "editorial-policy.html", "contact.html", "privacy.html", "media-kit.html")]
-    entries += [(f"{base}/archive.html", newest), (f"{base}/newsletter.html", "")]
+    entries += [(f"{base}/archive.html", newest), (f"{base}/verdicts.html", newest), (f"{base}/newsletter.html", "")]
     for _, slug, _ in TOPICS:
         in_topic = [post_date(m) for m in posts if slug in {t for _, t in topics_for(m)}]
         if in_topic:
@@ -759,6 +759,43 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .archive-list a{font:600 1.05rem/1.35 var(--display);color:var(--ink)}
 .archive-list a:hover{color:var(--trail)}
 .archive-list .vtag{position:static}
+/* verdict tracker */
+.vt-head p{max-width:62ch}
+.vt-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin:0 0 1.4rem}
+.vt-stat{padding:1rem 1.1rem;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.vt-stat b{display:block;font:800 2rem/1 var(--display);letter-spacing:-.03em;color:var(--ink)}
+.vt-stat span{display:block;margin-top:.35rem;font:500 .82rem/1.2 var(--display);color:var(--mute)}
+.vt-stat:nth-child(6) b{color:var(--beacon)}
+.vt-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.vt-filter button{min-height:40px;padding:.4rem 1rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 .88rem var(--display);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.vt-filter button:hover{color:var(--ink);border-color:var(--mute)}
+.vt-filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.vt-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.vt-row{display:grid;grid-template-columns:6.8rem 1fr 9.5rem 12rem;gap:1.2rem;align-items:start;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.vt-row[hidden]{display:none}
+.vt-row time{font:500 .85rem/1.5 var(--display);color:var(--mute);padding-top:.15rem}
+.vt-main a{font:700 1.08rem/1.35 var(--display);color:var(--ink)}
+.vt-main a:hover{color:var(--trail)}
+.vt-line{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;color:var(--mute)}
+.vt-note{margin:.6rem 0 0;padding:.6rem .8rem;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:.95rem;line-height:1.5;color:var(--ink-soft)}
+.vt-k{display:block;font:600 .72rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:.45rem}
+.vt-v{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem}
+.vt-chip{font:800 .8rem/1 var(--display);letter-spacing:.07em;padding:.4rem .6rem;border-radius:99px;background:var(--vc);color:#0b0f1a}
+.vt-price{font:500 .85rem var(--display);color:var(--ink-soft)}
+.vt-state{font:600 .85rem/1.3 var(--display);color:var(--mute)}
+.vt-holds{color:#2fbf71}.vt-changed{color:var(--beacon)}.vt-due{color:var(--ink-soft)}
+.vt-when{flex-basis:100%;font:500 .78rem var(--display);color:var(--mute)}
+.vt-empty{padding:2rem 0;color:var(--mute)}
+.vt-how{margin:2.4rem 0 1rem;max-width:68ch}
+.vt-how h2{font:800 1.4rem/1.2 var(--display);letter-spacing:-.02em;margin-bottom:.6rem}
+.vt-how p{color:var(--ink-soft);font-size:1rem;line-height:1.65}
+.vt-how a{color:var(--trail)}
+.v-check{margin:-1.2rem 0 1.8rem;padding:.75rem 1rem;border-radius:12px;background:var(--panel);border:1px dashed var(--line);font-size:.98rem;line-height:1.5;color:var(--ink-soft)}
+.v-check b{color:var(--vc)}
+.v-check a{color:var(--trail);white-space:nowrap}
+@media(max-width:900px){.vt-row{grid-template-columns:1fr 1fr;gap:.7rem 1rem}
+  .vt-row time{grid-column:1/-1;padding:0}.vt-main{grid-column:1/-1}}
+@media(max-width:420px){.vt-stat{padding:.8rem}.vt-stat b{font-size:1.6rem}}
 @media (max-width:560px){.archive-list li{grid-template-columns:1fr auto}.archive-list time{grid-column:1/-1}}
 .search-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
 .search-btn svg,.search-row svg{width:18px;height:18px}
@@ -1311,7 +1348,7 @@ SUN_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 
 
 def footer_links(prefix):
-    pages = [("all posts", "archive.html"), ("privacy", "privacy.html"), ("editorial", "editorial-policy.html"),
+    pages = [("all posts", "archive.html"), ("verdict tracker", "verdicts.html"), ("privacy", "privacy.html"), ("editorial", "editorial-policy.html"),
              ("contact", "contact.html"), ("media kit", "media-kit.html"),
              ("websites for businesses", "https://brassawning.com/")]
     return "".join(_link(prefix, href, label) for label, href in pages)
@@ -1416,7 +1453,7 @@ def _link(prefix, href, label, cls=""):
 
 
 def render_drawer(prefix):
-    big = [("Latest", "index.html"), ("All posts", "archive.html"), ("About", "about.html"),
+    big = [("Latest", "index.html"), ("All posts", "archive.html"), ("Verdict tracker", "verdicts.html"), ("About", "about.html"),
            ("Editorial policy", "editorial-policy.html"), ("Contact", "contact.html"),
            ("Media kit", "media-kit.html")]
     small = [("Privacy policy", "privacy.html"), ("RSS feed", "feed.xml")]
@@ -1959,6 +1996,143 @@ def render_verdict(meta, pick):
             f'<p class="v-line">{line}</p>{render_price_button(pick)}</aside>')
 
 
+
+# ---------------------------------------------------------------------------
+# Verdict tracker (verdicts.html): every call, and how it held up.
+# To re-check a post, add one line to its front matter:
+#   check: 2027-01-05 | BUY | The bundle is now $749 for everyone, so it's a buy.
+# (date | what the verdict is now | one sentence on why). The newest check wins.
+# ---------------------------------------------------------------------------
+CHECK_DUE_DAYS = 30
+_PRICE_RE = re.compile(r"(?:C?\$|US\$)\s?\d[\d,]*(?:\.\d{2})?")
+
+
+def parse_check(meta):
+    raw = (meta.get("check") or "").strip()
+    if not raw:
+        return None
+    parts = [p.strip() for p in raw.split("|", 2)]
+    if len(parts) < 2:
+        print(f"WARNING: check line on '{meta.get('slug')}' should be 'YYYY-MM-DD | BUY | note'")
+        return None
+    try:
+        d = datetime.strptime(parts[0], "%Y-%m-%d")
+    except ValueError:
+        print(f"WARNING: check date '{parts[0]}' on '{meta.get('slug')}' isn't YYYY-MM-DD")
+        return None
+    word = parts[1].upper()
+    if word not in VERDICT_WORDS:
+        print(f"WARNING: check verdict '{parts[1]}' on '{meta.get('slug')}' should be BUY, WAIT or SKIP")
+        return None
+    return {"date": d, "word": word, "note": parts[2] if len(parts) > 2 else ""}
+
+
+def price_then(meta):
+    if meta.get("price", "").strip():
+        return meta["price"].strip()
+    m = _PRICE_RE.search(meta.get("title", ""))
+    return m.group(0).replace(" ", "") if m else ""
+
+
+def verdict_status(meta, today=None):
+    """('holds'|'changed'|'due'|'soon', label, check or None)"""
+    today = today or datetime.now(TIMEZONE).replace(tzinfo=None)
+    first = meta.get("verdict", "").strip().upper()
+    chk = parse_check(meta)
+    if chk:
+        if chk["word"] == first:
+            return "holds", "Still holds", chk
+        return "changed", f"Now {chk['word'].title()}", chk
+    if (today - meta["_date_obj"]).days >= CHECK_DUE_DAYS:
+        return "due", "Re-check coming", None
+    return "soon", "Too soon to tell", None
+
+
+def render_check_note(meta):
+    """Small line under a post's verdict box once it has been re-checked."""
+    st, label, chk = verdict_status(meta)
+    if not chk:
+        return ""
+    when = fmt_date_human(chk["date"])
+    head = (f"Re-checked {when}: still a {chk['word']}." if st == "holds"
+            else f"Re-checked {when}: now a {chk['word']}.")
+    note = f" {html.escape(chk['note'])}" if chk["note"] else ""
+    return (f'<p class="v-check v-{VERDICT_WORDS[chk["word"]]}"><b>{head}</b>{note} '
+            f'<a href="../verdicts.html">See every call</a></p>')
+
+
+TRACKER_JS = """(function(){var b=document.querySelectorAll('.vt-filter button'),r=document.querySelectorAll('.vt-row'),e=document.querySelector('.vt-empty');
+b.forEach(function(x){x.addEventListener('click',function(){var f=x.dataset.f,n=0;b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});
+r.forEach(function(row){var on=f==='all'||row.dataset.v===f||row.dataset.s===f;row.hidden=!on;if(on)n++});if(e)e.hidden=n>0;});});})();"""
+
+
+def render_verdict_tracker(posts, base):
+    calls = [m for m in posts if m.get("verdict", "").strip().upper() in VERDICT_WORDS]
+    calls.sort(key=lambda m: m["_published"], reverse=True)
+    rows, counts = [], {"holds": 0, "changed": 0, "due": 0, "soon": 0}
+    words = {w: 0 for w in VERDICT_WORDS}
+    for m in calls:
+        first = m["verdict"].strip().upper()
+        words[first] += 1
+        st, label, chk = verdict_status(m)
+        counts[st] += 1
+        price = price_then(m)
+        then = (f'<span class="vt-chip v-{VERDICT_WORDS[first]}">{first}</span>'
+                + (f'<span class="vt-price">at {html.escape(price)}</span>' if price else ""))
+        if chk:
+            now = (f'<span class="vt-chip v-{VERDICT_WORDS[chk["word"]]}">{chk["word"]}</span>'
+                   f'<span class="vt-state vt-{st}">{label}</span>'
+                   f'<span class="vt-when">{fmt_date_human(chk["date"])}</span>')
+            note = f'<p class="vt-note">{html.escape(chk["note"])}</p>' if chk["note"] else ""
+        else:
+            now = f'<span class="vt-state vt-{st}">{label}</span>'
+            note = ""
+        rows.append(
+            f'<li class="vt-row" data-v="{VERDICT_WORDS[first]}" data-s="{st}">'
+            f'<time datetime="{m["_date_obj"]:%Y-%m-%d}">{m["_date_obj"]:%b %-d, %Y}</time>'
+            f'<div class="vt-main"><a href="posts/{m["slug"]}.html">{html.escape(m["title"])}</a>'
+            f'<p class="vt-line">{html.escape(m.get("verdict_line", "").strip())}</p>{note}</div>'
+            f'<div class="vt-col"><span class="vt-k">Then</span><div class="vt-v">{then}</div></div>'
+            f'<div class="vt-col"><span class="vt-k">Now</span><div class="vt-v">{now}</div></div></li>')
+    checked = counts["holds"] + counts["changed"]
+    stats = [(len(calls), "calls made"), (words["BUY"], "said buy"), (words["WAIT"], "said wait"),
+             (words["SKIP"], "said skip")]
+    if checked:  # the re-check numbers show up once the first re-check is in
+        stats += [(checked, "re-checked"), (counts["changed"], "changed my mind")]
+    stats_html = "".join(f'<div class="vt-stat"><b>{n}</b><span>{lbl}</span></div>' for n, lbl in stats)
+    filters = [("all", "All"), ("buy", "Buy"), ("wait", "Wait"), ("skip", "Skip")]
+    filters += [(k, lbl) for k, lbl in (("holds", "Still holds"), ("changed", "Changed")) if counts[k]]
+    filt_html = "".join(f'<button type="button" data-f="{f}" aria-pressed="{str(f == "all").lower()}">{lbl}</button>'
+                        for f, lbl in filters)
+    body = f"""
+    <header class="page-head vt-head">
+      <h1>Verdict tracker</h1>
+      <p>Every buy, wait or skip call I've made, and how it held up. About a month after a verdict goes up,
+      I look at it again: did the price drop, did reviews change the story, was I wrong? If the call changes,
+      it changes here, in public, with the reason.</p>
+    </header>
+    <div class="vt-stats">{stats_html}</div>
+    <div class="vt-filter" role="group" aria-label="Filter verdicts">{filt_html}</div>
+    <ol class="vt-list">{"".join(rows)}</ol>
+    <p class="vt-empty" hidden>Nothing here yet. Check back after the next round of re-checks.</p>
+    <section class="vt-how">
+      <h2>How the re-checks work</h2>
+      <p><b>Still holds</b> means the call I made is still the one I'd make today.
+      <b>Now Buy / Wait / Skip</b> means something changed, usually the price, the release or what reviewers found,
+      and I've changed the call. <b>Re-check coming</b> means the verdict is old enough to look at again and I haven't yet.
+      Every re-check also lands in <a href="newsletter.html">TechByDave Weekly</a> on Sunday.</p>
+    </section>
+    <script>{TRACKER_JS}</script>"""
+    return render_page(
+        title=html.escape(f"Verdict Tracker: Every Buy, Wait or Skip Call, Re-checked \u00b7 {SITE_TITLE}"),
+        description=html.escape(f"Every {SITE_TITLE} verdict and how it held up: which buy, wait and skip calls still "
+                                f"stand, and which changed after price drops and reviews."),
+        canonical=f"{base}/verdicts.html",
+        body=body,
+        main_class="vt-page",
+    )
+
+
 def render_toc(body_html, cls):
     heads = [(i, _strip_tags(t)) for i, t in _H2_RE.findall(body_html)]
     heads = [(i, t) for i, t in heads if t.lower() not in ("sources", "the bottom line")]
@@ -2152,6 +2326,7 @@ def build():
         &middot; <span class="read-time">{mins} min read</span></p>
       <h1 class="post-title">{html.escape(meta['title'])}</h1>
       {verdict_html}
+      {render_check_note(meta)}
       {hero_html}
       {render_toc(meta['body_html'], 'toc-inline')}
       <div class="post-body">
@@ -2304,15 +2479,17 @@ def build():
       <p class="nl-status"></p>
       <p class="nl-page__fine">Free. One email a week. Unsubscribe anytime.</p>
       <ul class="nl-page__perks">
-        <li><b>The week in tech</b><span>The stories that actually matter, each in a few lines, with a link if you want the full story.</span></li>
-        <li><b>A verdict on every one</b><span>Worth it, wait or skip, so you know what to do with your money.</span></li>
-        <li><b>Written by me</b><span>No hype and no press-release fluff. If something's a waste, I'll say so.</span></li>
+        <li><b>The big call</b><span>The week's most important gadget, and whether it's worth your money.</span></li>
+        <li><b>Verdict check</b><span>I go back to an old call and tell you if it still holds. If I was wrong, I say so. Every call lives on the <a href="verdicts.html">verdict tracker</a>.</span></li>
+        <li><b>60-second verdicts</b><span>The rest of the week: buy, wait or skip, one line each.</span></li>
+        <li><b>A deal that's actually good</b><span>One deal, only when the price really is low.</span></li>
+        <li><b>Ask Dave</b><span>Hit reply with something you're thinking of buying. I answer one question every Sunday.</span></li>
       </ul>
       <div class="nl-note">
         <p>Hey, I'm Dave. I test gadgets and follow tech news so you don't have to. Every Sunday I send one short email with the week's biggest stories and whether they're worth your money. It's the same "worth it or a waste?" you know from my videos, just all in one place.</p>
         <p class="nl-note__sig">Dave, TechByDave</p>
       </div>
-      {f'<div class="nl-page__recent"><h2>Recent verdicts</h2><ul>{recent}</ul></div>' if recent else ""}
+      {f'<div class="nl-page__recent"><h2>Recent verdicts</h2><ul>{recent}</ul><p><a href="verdicts.html">See every call and how it held up &rarr;</a></p></div>' if recent else ""}
     </section>"""
     with open(os.path.join(DIST_DIR, "newsletter.html"), "w", encoding="utf-8") as f:
         f.write(render_page(
@@ -2391,6 +2568,10 @@ def build():
     )
     with open(os.path.join(DIST_DIR, "archive.html"), "w", encoding="utf-8") as f:
         f.write(archive)
+
+    # ---- verdict tracker ----
+    with open(os.path.join(DIST_DIR, "verdicts.html"), "w", encoding="utf-8") as f:
+        f.write(render_verdict_tracker(posts, base))
 
     # ---- 404 page (GitHub Pages shows this for any address that doesn't exist) ----
     # Links start with "/" so they work no matter how deep the bad address was.
