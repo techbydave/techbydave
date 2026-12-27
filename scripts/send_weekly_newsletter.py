@@ -202,12 +202,15 @@ SOCIALS = [
     ("Pinterest", "https://ca.pinterest.com/techby_dave/"),
 ]
 
-BG, PANEL, LINE = "#070a14", "#0e1324", "#1d2543"
-INK, INK_SOFT, MUTE = "#e9edfa", "#c3cae3", "#8b95b6"
-TRAIL, BEACON, ON_BEACON = "#7fd6ff", "#ffb347", "#1a1100"
+# Brass Awning look: lunar silver page, white card, midnight navy header and footer bands.
+BG, PANEL, LINE = "#eceef2", "#ffffff", "#dfe2e8"
+INK, INK_SOFT, MUTE = "#0a1124", "#4a5266", "#8a93a4"
+TRAIL, BEACON, ON_BEACON = "#2a3a68", "#0a1124", "#ffffff"
+NAVY, SILVER = "#0a1124", "#c6ccd6"
+LUNAR = "linear-gradient(135deg,#ffffff 0%,#d9dee6 28%,#f4f6f9 46%,#b3bac7 72%,#eef1f5 100%)"
 # No quotes in these lists: they sit inside style='...' attributes.
-DISPLAY = "Bricolage Grotesque,Segoe UI,Helvetica,Arial,sans-serif"
-TEXT = "Newsreader,Georgia,Times New Roman,serif"
+DISPLAY = "Inter,Segoe UI,Helvetica,Arial,sans-serif"
+TEXT = "Inter,Segoe UI,Helvetica,Arial,sans-serif"
 
 
 def esc(s):
@@ -248,7 +251,7 @@ def picture(p, radius=14):
             f"border-radius:{radius}px;margin:0 0 18px'></a>")
 
 
-VERDICTS = {"BUY": ("Worth it", "#3ddc97"), "WAIT": ("Wait", BEACON), "SKIP": ("Skip", "#ff7a7a")}
+VERDICTS = {"BUY": ("Worth it", "#12825a"), "WAIT": ("Wait", "#2a3a68"), "SKIP": ("Skip", "#c43d3d")}
 
 
 def verdict(p):
@@ -268,7 +271,7 @@ def lead_story(p, label=""):
         + picture(p)
         + kicker(label or p["tag"])
         + f"<a href='{esc(p['url'])}' style='text-decoration:none;color:{INK}'>"
-          f"<h1 style='margin:0 0 12px;font:800 30px/1.1 {DISPLAY};letter-spacing:-0.5px;color:{INK}'>"
+          f"<h1 style='margin:0 0 12px;font:700 30px/1.1 {DISPLAY};letter-spacing:-0.5px;color:{INK}'>"
           f"{esc(p['title'])}</h1></a>"
         + (f"<p style='margin:0 0 22px;font:400 18px/1.55 {TEXT};color:{INK_SOFT}'>{esc(p['excerpt'])}</p>"
            if p["excerpt"] else "")
@@ -288,7 +291,7 @@ def more_story(p):
         + picture(p, 12)
         + kicker(p["tag"])
         + f"<a href='{esc(p['url'])}' style='text-decoration:none;color:{INK}'>"
-          f"<h2 style='margin:0 0 8px;font:800 22px/1.2 {DISPLAY};letter-spacing:-0.3px;color:{INK}'>"
+          f"<h2 style='margin:0 0 8px;font:700 22px/1.2 {DISPLAY};letter-spacing:-0.3px;color:{INK}'>"
           f"{esc(p['title'])}</h2></a>"
         + (f"<p style='margin:0 0 10px;font:400 16px/1.55 {TEXT};color:{INK_SOFT}'>{esc(p['excerpt'])}</p>"
            if p["excerpt"] else "")
@@ -301,7 +304,7 @@ def more_story(p):
 def section_head(label, title=""):
     return (f"<tr><td style='padding:0 32px'><div style='border-top:1px solid {LINE};height:1px;line-height:1px'>&nbsp;</div></td></tr>"
             f"<tr><td style='padding:26px 32px 4px'>" + kicker(label)
-            + (f"<h2 style='margin:0 0 6px;font:800 22px/1.2 {DISPLAY};letter-spacing:-0.3px;color:{INK}'>{esc(title)}</h2>" if title else "")
+            + (f"<h2 style='margin:0 0 6px;font:700 22px/1.2 {DISPLAY};letter-spacing:-0.3px;color:{INK}'>{esc(title)}</h2>" if title else "")
             + "</td></tr>")
 
 
@@ -309,7 +312,7 @@ def chip(word):
     if word not in VERDICTS:
         return ""
     label, color = VERDICTS[word]
-    return (f"<span style='display:inline-block;font:800 12px/1 {DISPLAY};letter-spacing:1px;color:{ON_BEACON};"
+    return (f"<span style='display:inline-block;font:700 12px/1 {DISPLAY};letter-spacing:1px;color:#ffffff;"
             f"background:{color};border-radius:99px;padding:5px 9px'>{esc(label.upper())}</span>")
 
 
@@ -351,7 +354,7 @@ def deal_block(d):
     return (
         section_head("A deal that's actually good", d["item"])
         + f"<tr><td style='padding:6px 32px 24px'>"
-        + (f"<p style='margin:0 0 10px;font:800 20px/1.2 {DISPLAY};color:{BEACON}'>{esc(d.get('price', ''))}</p>" if d.get("price") else "")
+        + (f"<p style='margin:0 0 10px;font:700 20px/1.2 {DISPLAY};color:{BEACON}'>{esc(d.get('price', ''))}</p>" if d.get("price") else "")
         + (f"<p style='margin:0 0 16px;font:400 16px/1.55 {TEXT};color:{INK_SOFT}'>{esc(d.get('why', ''))}</p>" if d.get("why") else "")
         + f"<a href='{esc(d['link'])}' style='display:inline-block;padding:11px 20px;border:1px solid {BEACON};border-radius:99px;"
           f"font:700 14px/1 {DISPLAY};color:{BEACON};text-decoration:none'>See the deal &rarr;</a></td></tr>"
@@ -391,7 +394,7 @@ def week_label():
 
 def build_html(posts, checks=None, issue=None):
     socials = " &nbsp;&middot;&nbsp; ".join(
-        f"<a href='{esc(u)}' style='color:{MUTE};text-decoration:none'>{esc(n)}</a>" for n, u in SOCIALS)
+        f"<a href='{esc(u)}' style='color:#c6ccd6;text-decoration:none'>{esc(n)}</a>" for n, u in SOCIALS)
     checks, issue = checks or [], issue or {}
     parts = []
     if posts:
@@ -415,23 +418,24 @@ def build_html(posts, checks=None, issue=None):
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{BG}">
 <tr><td align="center" style="padding:0 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"
-       style="width:100%;max-width:600px;background:{PANEL};border:1px solid {LINE};border-radius:18px;overflow:hidden">
-  <tr><td style="padding:30px 32px 6px">
-    <div style="font:600 13px/1 {DISPLAY};color:{TRAIL};margin:0 0 12px">{esc(week_label())}</div>
+       style="width:100%;max-width:600px;background:{PANEL};border-radius:28px;overflow:hidden">
+  <tr><td style="padding:28px 32px 26px;background:{NAVY}">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td style="vertical-align:middle;padding-right:12px"><a href="{esc(SITE_URL)}/newsletter.html"><img src="{esc(SITE_URL)}/email-logo.png" width="40" height="40" alt="TechByDave" style="display:block;width:40px;height:40px;border:0"></a></td>
+      <td style="vertical-align:middle;font:600 13px/1.3 {DISPLAY};color:{SILVER}">{esc(week_label())}</td>
+    </tr></table>
     <a href="{esc(SITE_URL)}/newsletter.html" style="text-decoration:none">
-      <div style="font:800 34px/1.05 {DISPLAY};letter-spacing:-0.8px;color:{INK}">
-        <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:{BEACON};margin-right:10px;vertical-align:middle"></span>TechByDave Weekly</div>
+      <div style="margin:22px 0 0;font:700 36px/1.02 {DISPLAY};letter-spacing:-1.2px;color:#ffffff">TechByDave <span style="color:#8a93a4">Weekly</span></div>
     </a>
-    <p style="margin:14px 0 0;font:400 17px/1.55 {TEXT};color:{INK_SOFT}">{esc(intro)}</p>
+    <p style="margin:12px 0 0;font:400 16px/1.55 {TEXT};color:{SILVER}">{esc(intro)}</p>
   </td></tr>
   {sections}
-  <tr><td style="padding:28px 32px 0"><div style="border-top:1px solid {LINE};height:1px;line-height:1px">&nbsp;</div></td></tr>
-  <tr><td style="padding:22px 32px 30px;font:500 14px/1.6 {DISPLAY};color:{MUTE}">
-    <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:{BEACON};margin-right:8px"></span>
-    <a href="{esc(SITE_URL)}/" style="color:{INK};text-decoration:none;font-weight:800">{SITE_NAME}</a>
-    &nbsp;&middot;&nbsp; <a href="{esc(SITE_URL)}/" style="color:{TRAIL};text-decoration:none">{esc(SITE_URL.split('//')[-1])}</a><br>
+  <tr><td style="height:24px;line-height:24px">&nbsp;</td></tr>
+  <tr><td style="padding:24px 32px 28px;background:{NAVY};font:500 14px/1.7 {DISPLAY};color:#a8b0bd">
+    <a href="{esc(SITE_URL)}/" style="color:#ffffff;text-decoration:none;font-weight:700">{SITE_NAME}</a>
+    &nbsp;&middot;&nbsp; <a href="{esc(SITE_URL)}/" style="color:{SILVER};text-decoration:none">{esc(SITE_URL.split('//')[-1])}</a><br>
     {socials}<br>
-    <span style="font-size:13px">You're getting TechByDave Weekly because you subscribed at {esc(SITE_URL.split('//')[-1])}. See you next Sunday.</span>
+    <span style="font-size:13px;color:#8a93a4">You're getting TechByDave Weekly because you subscribed at {esc(SITE_URL.split('//')[-1])}. See you next Sunday.</span>
   </td></tr>
 </table>
 </td></tr>
