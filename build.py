@@ -519,13 +519,16 @@ def generate_anf(meta):
 
 CSS = """
 :root{
-  --bg:#070a14; --panel:#0e1324; --line:#1d2543; --ink:#e9edfa; --ink-soft:#c3cae3; --mute:#8b95b6;
-  --trail:#7fd6ff; --beacon:#ffb347; --on-beacon:#1a1100; --code:#131a30; color-scheme:dark;
-  --display:"Bricolage Grotesque",system-ui,sans-serif; --text:"Newsreader",Georgia,serif;
+  --bg:#0a1124; --panel:#131d3b; --line:#1f2c55; --ink:#eceef2; --ink-soft:#c6ccd6; --mute:#8a93a4;
+  --trail:#c6ccd6; --beacon:#eef1f5; --on-beacon:#0a1124; --code:#0e1630; color-scheme:dark;
+  --display:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; --text:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --disp:"Archivo Cond",Inter,sans-serif;
+  --lunar:linear-gradient(135deg,#ffffff 0%,#d9dee6 28%,#f4f6f9 46%,#b3bac7 72%,#eef1f5 100%);
+  --ease:cubic-bezier(.16,1,.3,1);
 }
 html[data-theme="light"]{
-  --bg:#f3f5fb; --panel:#ffffff; --line:#d6dcf0; --ink:#12172b; --ink-soft:#343c5c; --mute:#566087;
-  --trail:#1b6fd1; --beacon:#d9780b; --on-beacon:#ffffff; --code:#e9edf8; color-scheme:light;
+  --bg:#eceef2; --panel:#ffffff; --line:#dfe2e8; --ink:#0a1124; --ink-soft:#2a3a68; --mute:#4a5266;
+  --trail:#1c2a52; --beacon:#0a1124; --on-beacon:#ffffff; --code:#f6f7f9; color-scheme:light;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -552,7 +555,7 @@ nav.site-nav a:hover{color:var(--ink)}
 #theme-toggle{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 .85rem var(--display);min-height:44px;padding:.45rem .95rem;border-radius:99px;cursor:pointer;display:flex;gap:.45rem;align-items:center}
 #theme-toggle svg{width:15px;height:15px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 #theme-toggle .mi-morph svg{display:block}
-:root{--mi-glow:rgba(127,214,255,.07);--mi-toast-bg:#0e1324;--mi-toast-ink:#e9edfa}
+:root{--mi-glow:rgba(198,204,214,.10);--mi-toast-bg:#0a1124;--mi-toast-ink:#eceef2}
 #theme-toggle:hover svg{transform:rotate(90deg)}
 
 /* ---- About page photo card ---- */
@@ -923,9 +926,67 @@ footer.site-foot .sp{flex:1}
 }
 """
 
+# Brass Awning look (Dec 2026): midnight navy + lunar silver, Inter + Archivo Condensed.
+CSS = CSS.replace("font:800 ", "font:600 ").replace("font-weight:800", "font-weight:600")
+CSS += """
+@font-face{font-family:"Archivo Cond";src:url("/fonts/archivo-cond.woff") format("woff");font-weight:700 900;font-stretch:62% 100%;font-display:swap}
+body{font-size:1.0625rem;line-height:1.65;letter-spacing:-.005em}
+.post-body{font-size:1.0625rem;line-height:1.75}
+.post-body p,.post-body li{color:var(--ink-soft)}
+html[data-theme="light"] .post-body p,html[data-theme="light"] .post-body li{color:#1c2337}
+:focus-visible{outline-color:var(--trail)}
+
+/* floating navy pill header, same in both themes */
+header.site-head{--ink:#eceef2;--mute:#a8b0bd;--panel:rgba(255,255,255,.06);--line:rgba(255,255,255,.08);--trail:#dfe2e8;
+  top:12px;width:min(1240px,calc(100% - 24px));margin:12px auto 0;border:0;border-radius:999px;color:var(--ink);
+  background:rgba(10,17,36,.9);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+  box-shadow:0 18px 40px rgba(6,11,25,.28),inset 0 0 0 1px rgba(255,255,255,.07)}
+header.site-head .bar{padding:6px 8px 6px 10px;max-width:none}
+.brand{font:600 1.05rem/1 var(--display);letter-spacing:-.02em;gap:.55rem;color:#fff}
+.brand .mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.brand .meter{width:24px;height:24px}
+.brand .meter .needle{transform-origin:20px 26px;transition:transform .6s var(--ease)}
+.brand:hover .meter .needle{transform:rotate(-70deg)}
+.brand .bn i{font-style:normal;color:#8a93a4}
+#theme-toggle,.nl-btn{border:0;background:rgba(255,255,255,.06);color:#dfe2e8;border-radius:999px}
+.nl-btn{background:var(--lunar);color:#0a1124;font-weight:600;padding:.55rem 1rem}
+.nl-btn:hover{color:#0a1124;filter:brightness(1.04)}
+.search-btn{color:#c6ccd6}
+.burger[aria-expanded="true"]{color:#fff}
+
+/* navy hero band with rounded bottom, like brassawning.com */
+.hero{color-scheme:dark;--bg:#0a1124;--panel:#131d3b;--line:#1f2c55;--ink:#fff;--ink-soft:#c6ccd6;--mute:#a8b0bd;--trail:#c6ccd6;--beacon:#eef1f5;
+  background:#0a1124;color:#fff;border:0;margin:-74px 12px 0;padding-top:74px;border-radius:0 0 32px 32px}
+.hero h1{font:800 clamp(3.2rem,11vw,8.4rem)/.86 var(--disp);font-stretch:68%;text-transform:uppercase;letter-spacing:.005em;max-width:12ch;
+  background:var(--lunar);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .c{color:transparent}
+.hero p.sub{color:#a8b0bd;font-size:1.1rem}
+.hero-tag{color:#c6ccd6}
+
+/* cards and pills */
+.thumb{border-radius:22px;border:0;box-shadow:0 1px 0 var(--line)}
+.pill{border:0;background:rgba(10,17,36,.82);color:#eceef2;backdrop-filter:blur(8px)}
+.sec-title,.page-head h1,.post-title,.nl-page__title{letter-spacing:-.04em;font-weight:600}
+.post-title{font-size:clamp(2.2rem,5.2vw,3.5rem);line-height:1.02}
+.price-btn,.newsletter-form button[type="submit"],.share-btn:hover{border-radius:999px;background:var(--lunar);color:#0a1124;box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(10,17,36,.12)}
+html[data-theme="light"] .price-btn,html[data-theme="light"] .newsletter-form button[type="submit"],html[data-theme="light"] .share-btn:hover{background:#0a1124;color:#fff;box-shadow:0 10px 24px rgba(10,17,36,.22)}
+.newsletter-form input[type="email"]{border-radius:999px;padding:.85rem 1.2rem}
+.topic-strip a,.tags-row a,.vt-filter button{border-radius:999px}
+.progress i{background:linear-gradient(90deg,transparent,#c6ccd6)}
+.progress b{background:#fff;box-shadow:0 0 14px 3px rgba(223,226,232,.8)}
+html[data-theme="light"] .progress i{background:linear-gradient(90deg,transparent,#1c2a52)}
+html[data-theme="light"] .progress b{background:#0a1124;box-shadow:0 0 10px 2px rgba(10,17,36,.35)}
+
+/* navy footer band */
+footer.site-foot{--ink:#eceef2;--mute:#a8b0bd;max-width:none;width:calc(100% - 24px);margin:3rem 12px 12px;padding:2.2rem 2rem;border-radius:32px;background:#0a1124;color:#a8b0bd}
+footer.site-foot a:hover{color:#fff}
+.drawer{--panel:#0a1124;--ink:#eceef2;--mute:#a8b0bd;--line:#1f2c55;--trail:#dfe2e8;color:#eceef2}
+@media(max-width:560px){header.site-head{top:8px;width:calc(100% - 16px);margin-top:8px}.hero{margin:-70px 8px 0}footer.site-foot{width:calc(100% - 16px);margin:2rem 8px 8px;padding:1.6rem 1.3rem}}
+"""
+
 # Runs in <head> so the right theme paints on the first frame. Dark is the default.
 THEME_BOOT = ("try{var t=localStorage.getItem('theme');"
-              "document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}"
+              "document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}"
               "catch(e){}")
 
 COMMON_JS = """
@@ -946,7 +1007,7 @@ COMMON_JS = """
   var btn=document.getElementById('theme-toggle'), label=document.getElementById('theme-label');
   window.__tt={colors:{},redraw:function(){}};
   function readColors(){
-    var cs=getComputedStyle(root), c=window.__tt.colors;
+    var cs=getComputedStyle(document.querySelector('.hero')||root), c=window.__tt.colors;
     c.bg=cs.getPropertyValue('--bg').trim(); c.trail=cs.getPropertyValue('--trail').trim(); c.beacon=cs.getPropertyValue('--beacon').trim();
     if(label) label.textContent=root.getAttribute('data-theme');
     var ic=document.getElementById('theme-ic'); if(ic) ic.classList.toggle('mi-on', root.getAttribute('data-theme')==='light');
@@ -1343,8 +1404,7 @@ Email {AUTHOR_NAME} at [{AUTHOR_EMAIL}](mailto:{AUTHOR_EMAIL}) with your product
 # Page assembly
 # ---------------------------------------------------------------------------
 
-FONTS_URL = ("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,800"
-             "&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap")
+FONTS_URL = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
 
 SUN_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'
             '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>')
@@ -1520,7 +1580,7 @@ def render_page(*, title, description, canonical, prefix="", body, hero="", main
     body = fix_images(body, prefix)
     hero = fix_images(hero, prefix)
     return f"""<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -1548,7 +1608,7 @@ def render_page(*, title, description, canonical, prefix="", body, hero="", main
 <link rel="icon" href="{prefix}favicon-32.png" type="image/png" sizes="32x32"/>
 <link rel="icon" href="{prefix}icon-192.png" type="image/png" sizes="192x192"/>
 <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png"/>
-<meta name="theme-color" content="#070a14"/>
+<meta name="theme-color" content="#0a1124"/>
 <link rel="manifest" href="{prefix}manifest.webmanifest"/>
 {head_extra}
 <script>{THEME_BOOT}</script>
@@ -1566,7 +1626,7 @@ def render_page(*, title, description, canonical, prefix="", body, hero="", main
   <div class="wrap bar">
     <div class="bar-left">
       <button id="burger" class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
-      <a class="brand" href="{prefix}index.html"><span class="dot"></span>{SITE_TITLE}</a>
+      <a class="brand" href="{prefix}index.html"><span class="mark"><svg class="meter" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tbdl" gradientUnits="userSpaceOnUse" x1="4" y1="6" x2="36" y2="34"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="#d9dee6"/><stop offset=".46" stop-color="#f4f6f9"/><stop offset=".72" stop-color="#b3bac7"/><stop offset="1" stop-color="#eef1f5"/></linearGradient></defs><path d="M7 26 A13 13 0 0 1 33 26" fill="none" stroke="url(#tbdl)" stroke-width="6" stroke-linecap="round"/><path class="needle" d="M20 26 L25.7 20.3" fill="none" stroke="url(#tbdl)" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="26" r="4.4" fill="url(#tbdl)"/></svg></span><span class="bn">Tech<i>By</i>Dave</span></a>
     </div>
     <div class="bar-right">
       <div class="soc soc-head">{render_social_icons()}</div>
@@ -2224,6 +2284,8 @@ def build():
         make_resized_images()
 
     # Motion kit (button press, tab pill, number roll, icon morph, card glow...), served at /micro.js
+    if os.path.isdir(os.path.join("assets_js", "fonts")):
+        shutil.copytree(os.path.join("assets_js", "fonts"), os.path.join(DIST_DIR, "fonts"), dirs_exist_ok=True)
     if os.path.isfile(os.path.join("assets_js", "micro.js")):
         shutil.copy2(os.path.join("assets_js", "micro.js"), os.path.join(DIST_DIR, "micro.js"))
 
