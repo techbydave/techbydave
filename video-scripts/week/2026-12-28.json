@@ -1,0 +1,535 @@
+{
+  "kind": "week",
+  "week_of": "2026-12-28",
+  "made": "2026-12-28T15:33:48-05:00",
+  "scripts": [
+    {
+      "title": "RAM Went From $120 to $684. Buy Now?",
+      "format": "On-camera Short",
+      "length_seconds": 50,
+      "topic": "RAM shortage and rising laptop, phone and console prices heading into 2027",
+      "verdict": "BUY",
+      "hook": "A 32 gig RAM kit went from $120 to $684.",
+      "lines": [
+        {
+          "time": "0-2s",
+          "say": "A 32 gig RAM kit went from $120 to $684.",
+          "on_screen": "$120 → $684",
+          "shot": "Talking head, holds up a RAM stick, big price text pops in"
+        },
+        {
+          "time": "2-6s",
+          "say": "That's the memory in a PC. AI data centres are buying so much that there's less left for phones and laptops.",
+          "on_screen": "AI is eating RAM",
+          "shot": "Cut to data-centre B-roll, then a screenshot of the RAM price chart"
+        },
+        {
+          "time": "6-11s",
+          "say": "Lenovo, Dell, HP, Acer and Asus have all confirmed price increases of 15 to 20 percent.",
+          "on_screen": "+15–20%",
+          "shot": "Five brand logos pop in one by one"
+        },
+        {
+          "time": "11-15s",
+          "say": "Samsung raised US prices on the Galaxy S26 by $100 on October 1.",
+          "on_screen": "S26: +$100",
+          "shot": "Screenshot of the Galaxy S26 headline, zoom on the number"
+        },
+        {
+          "time": "15-21s",
+          "say": "And IDC, as reported by Forbes on December 26, doesn't expect memory prices to settle before the second half of 2028.",
+          "on_screen": "Not before 2H 2028",
+          "shot": "Talking head, then text card with the IDC line"
+        },
+        {
+          "time": "21-26s",
+          "say": "TrendForce is a bit kinder. It expects the increases to slow through 2027, with prices falling in 2028.",
+          "on_screen": "Falling in 2028?",
+          "shot": "Simple line-graph graphic trending flat then down"
+        },
+        {
+          "time": "26-31s",
+          "say": "So waiting for prices to drop isn't a plan right now.",
+          "on_screen": "Waiting won't help",
+          "shot": "Talking head, deadpan look to camera"
+        },
+        {
+          "time": "31-38s",
+          "say": "Watch the spec sheet, too. TrendForce expects some cheaper laptops and phones to ship with less memory. Think 8 gigs on a laptop.",
+          "on_screen": "Check the RAM",
+          "shot": "Close-up of a laptop spec listing with RAM line highlighted"
+        },
+        {
+          "time": "38-43s",
+          "say": "So check how much memory you're actually getting before you pay.",
+          "on_screen": "8GB laptops return",
+          "shot": "Talking head, points at the spec screenshot"
+        },
+        {
+          "time": "43-47s",
+          "say": "Verdict: BUY, but only if your current one is dying. If it still works, skip the upgrade.",
+          "on_screen": "BUY if needed",
+          "shot": "Talking head, BUY stamp pops on screen"
+        },
+        {
+          "time": "47-50s",
+          "say": "What are you holding off on? Tell me below. Because that RAM kit used to cost $120.",
+          "on_screen": "What are you holding?",
+          "shot": "Talking head, quick zoom, loop back to the RAM stick"
+        }
+      ],
+      "caption_keywords": [
+        "$120",
+        "$684",
+        "15 to 20 percent",
+        "$100",
+        "2028",
+        "BUY",
+        "RAM"
+      ],
+      "title_options": [
+        "RAM Hit $684. Should You Buy Now?",
+        "Tech Won't Get Cheaper Until 2028",
+        "The RAM Shortage, Explained in 50 Seconds"
+      ],
+      "hashtags": [
+        "techbydave",
+        "ramshortage",
+        "techprices",
+        "laptops",
+        "buyorwait",
+        "techtok"
+      ],
+      "pinned_comment": "Prices in USD. The $120 and $684 figures are average 32GB DDR5-6000 kit prices (July 2025 vs mid-Dec 2026) from Wccftech's tracker. Forecasts can change. What are you holding off on?",
+      "description": "RAM prices are up several hundred percent and PC makers are raising prices 15 to 20 percent. Analysts don't expect relief before 2027 at best, and IDC says 2H 2028 at the earliest. Here's when to buy and when to skip the upgrade.",
+      "post_slug": "",
+      "sources": [
+        "Wccftech RAM shortage tracker (32GB DDR5-6000 kit: $120 July 2025 to $684 mid-Dec 2026) - https://wccftech.com/roundup/memory-crisis/",
+        "Geekiki, citing a Forbes report of Dec 26, 2026 (IDC: no stabilization before 2H 2028) - https://geekiki.com/blog/alta-de-memoria-ia-encarece-consoles-celulares-pcs-2026-idc-2028?lang=en",
+        "SoftTechHub (Lenovo, Dell, HP, Acer, ASUS confirm 15-20% increases) - https://softtechhub.us/2026/11/09/memory-shortage-device-prices-2026/",
+        "Droidfeats (Samsung raised Galaxy S26 US starting prices $100 on Oct 1, 2026) - https://droidfeats.com/galaxy-s27-prices-leak-as-rumors-point-to-four-model-lineup/",
+        "Medium summary of TrendForce Nov 27, 2026 forecast and Fast Company note on less memory - https://medium.com/@aiguru7/the-ram-shortage-is-changing-what-your-next-phone-or-laptop-costs-and-what-it-contains-c0ce22d584d2",
+        "Trusted Reviews CES 2027 explainer - https://www.trustedreviews.com/explainer/ces-2027-big-themes-what-to-expect"
+      ],
+      "day": "Monday"
+    },
+    {
+      "title": "Samsung S90H OLED at $1,399.99: Real Deal?",
+      "format": "Faceless Short",
+      "length_seconds": 52,
+      "topic": "Samsung S90H 65-inch OLED at $1,399.99 at Best Buy (US) vs LG C6",
+      "verdict": "BUY",
+      "hook": "A 65-inch OLED for $1,399.99.",
+      "lines": [
+        {
+          "time": "0-2s",
+          "say": "A 65-inch OLED for $1,399.99.",
+          "on_screen": "$1,399.99",
+          "shot": "Screenshot of the Best Buy S90H 65-inch listing with the price circled"
+        },
+        {
+          "time": "2-6s",
+          "say": "That's the Samsung S90H at Best Buy in the US. Launch price for this size was $2,699.99.",
+          "on_screen": "Launch: $2,699.99",
+          "shot": "Price tag graphic: $2,699.99 struck through"
+        },
+        {
+          "time": "6-11s",
+          "say": "Best Buy says you save 48 percent. Ignore that. It's measured against a comparison price, not the lowest this TV has been.",
+          "on_screen": "Ignore the 48%",
+          "shot": "Zoom on the 'Save 48%' badge, red X pops over it"
+        },
+        {
+          "time": "11-16s",
+          "say": "So what do you actually get? A matte Glare Free screen, and gaming up to 165Hz.",
+          "on_screen": "Glare Free + 165Hz",
+          "shot": "B-roll of an OLED TV in a bright living room"
+        },
+        {
+          "time": "16-21s",
+          "say": "TechRadar called it an excellent OLED and a worthy rival to the LG C6.",
+          "on_screen": "TechRadar: excellent",
+          "shot": "Screenshot of the TechRadar review headline"
+        },
+        {
+          "time": "21-26s",
+          "say": "What's missing? Dolby Vision. It does HDR10 Plus instead.",
+          "on_screen": "No Dolby Vision",
+          "shot": "Text card: Dolby Vision with a cross, HDR10+ with a tick"
+        },
+        {
+          "time": "26-32s",
+          "say": "And the LG C6? The 65-inch was also $1,399.99 at Best Buy when TechCity checked on December 26.",
+          "on_screen": "LG C6: $1,399.99",
+          "shot": "Split screen: S90H price vs C6 price"
+        },
+        {
+          "time": "32-38s",
+          "say": "Pick the Samsung if windows or lamps hit your screen, or you play PC games at high frame rates.",
+          "on_screen": "Bright room? Samsung",
+          "shot": "B-roll: sunlight on a screen, then PC gaming setup"
+        },
+        {
+          "time": "38-42s",
+          "say": "Pick the LG for a dim room and Dolby Vision.",
+          "on_screen": "Dark room? LG",
+          "shot": "B-roll: dark living-room movie scene"
+        },
+        {
+          "time": "42-47s",
+          "say": "Yes, CES will show newer TVs. But pricing usually shows up weeks after the show.",
+          "on_screen": "CES is coming",
+          "shot": "CES 2027 logo screenshot, then calendar graphic"
+        },
+        {
+          "time": "47-52s",
+          "say": "Verdict: BUY the S90H if your room is bright. Full breakdown on techbydave.com. Check today's price, because a 65-inch OLED at $1,399.99 is the one to beat.",
+          "on_screen": "BUY if bright room",
+          "shot": "BUY stamp over the TV listing, techbydave.com end card"
+        }
+      ],
+      "caption_keywords": [
+        "$1,399.99",
+        "$2,699.99",
+        "65-inch",
+        "Glare Free",
+        "165Hz",
+        "Dolby Vision",
+        "LG C6",
+        "BUY"
+      ],
+      "title_options": [
+        "Samsung S90H OLED: Buy at $1,399?",
+        "S90H vs LG C6: Same Price, Which One?",
+        "Is This 65-Inch OLED Deal Real?"
+      ],
+      "hashtags": [
+        "techbydave",
+        "samsungtv",
+        "oled",
+        "tvdeals",
+        "buyorwait",
+        "s90h"
+      ],
+      "pinned_comment": "US prices at Best Buy, last seen Dec 26-28 and they can change. Canadian pricing is different, so check before you buy. Bright room or dark room: which are you?",
+      "description": "Samsung's 65-inch S90H OLED is listed at $1,399.99 at Best Buy in the US. Here's why the '48% off' badge is misleading, how it compares to the LG C6 at the same price, and who should buy it.",
+      "post_slug": "samsung-s90h-oled-price-worth-buying-at-1-399",
+      "sources": [
+        "Best Buy 65-inch S90H listing ($1,399.99, comp value $2,699.99) - https://www.bestbuy.com/product/samsung-65-class-s90h-oled-4k-glare-free-tv-with-samsungvisionai-2026/JJGRF3QG5V",
+        "Mixed News (price is vs comparison value, not proof of lowest price) - https://mixed-news.com/en/samsung-65-s90h-oled-tv-1300-off-best-buy/",
+        "Techaeris (65-inch launch price $2,699.99) - https://techaeris.com/2026/04/02/samsung-s90h-oled-review/",
+        "TechRadar S90H review - https://www.techradar.com/televisions/samsung-s90h-review",
+        "TechCity After-Christmas deals (LG C6 65-inch $1,399.99 at Best Buy, checked Dec 26) - https://www.techcityng.com/after-christmas-tech-deals",
+        "LCD TV Buying Guide, LG C6 vs S90H - https://lcdtvbuyingguide.com/tv-comparisons/lg-oled65c6-vs-samsung-qn65s90h.html",
+        "Smarttvs.org (C6 has Dolby Vision; S90H does not) - https://smarttvs.org/samsung-s90h-vs-lg-c6/",
+        "TutorialsByNitin CES 2027 timeline (pricing and listings come weeks after the show) - https://tutorialsbynitin.com/ces-2027-preview/"
+      ],
+      "day": "Tuesday"
+    },
+    {
+      "title": "Meta Muse Charm: Free Year of 5G, Then What?",
+      "format": "On-camera Short",
+      "length_seconds": 47,
+      "topic": "Meta Muse Charm $299 AI device with 12 months of Verizon 5G",
+      "verdict": "WAIT",
+      "hook": "Meta's $299 gadget has a free year of 5G. Then it doesn't.",
+      "lines": [
+        {
+          "time": "0-2s",
+          "say": "Meta's $299 gadget has a free year of 5G. Then it doesn't.",
+          "on_screen": "$299 + 1 year 5G",
+          "shot": "Talking head, holding up a phone as a stand-in, Muse Charm product photo pops in"
+        },
+        {
+          "time": "2-7s",
+          "say": "It's the Muse Charm. A keychain-size device with a 2-inch screen and cameras that runs Meta's Muse AI agent.",
+          "on_screen": "Muse Charm",
+          "shot": "Product photos of the Charm clipped to a keyring"
+        },
+        {
+          "time": "7-12s",
+          "say": "It went on sale December 1. US only, 18 and up. So I can't even buy one here in Toronto.",
+          "on_screen": "US only",
+          "shot": "Talking head, shrugs, Canadian flag emoji sticker over US map"
+        },
+        {
+          "time": "12-17s",
+          "say": "The $299 includes 12 months of Verizon 5G. After that you need a paid plan, and Meta hasn't published the price.",
+          "on_screen": "Year 2 price: ???",
+          "shot": "Screenshot of Meta terms with the missing price circled"
+        },
+        {
+          "time": "17-23s",
+          "say": "Reviews are split. The Verge said even heavy Muse users should save the money and use the phone app.",
+          "on_screen": "Verge: save $300",
+          "shot": "Screenshot of The Verge review headline"
+        },
+        {
+          "time": "23-28s",
+          "say": "PCMag came away convinced. So it depends how much you'd use Muse.",
+          "on_screen": "PCMag: convinced",
+          "shot": "Split screen of the two review headlines"
+        },
+        {
+          "time": "28-34s",
+          "say": "What it can't do: regular phone calls or video chat. And you need your phone to set it up.",
+          "on_screen": "No calls. Needs phone.",
+          "shot": "Text list with crosses appearing line by line"
+        },
+        {
+          "time": "34-38s",
+          "say": "Meta says the battery lasts up to 24 hours. That's Meta's number.",
+          "on_screen": "24 hrs (Meta's claim)",
+          "shot": "Close-up of the spec sheet line"
+        },
+        {
+          "time": "38-44s",
+          "say": "Verdict: WAIT. Wait until Meta posts the year-two price and it does something your phone app can't. Only heavy daily Muse users should consider it now.",
+          "on_screen": "WAIT",
+          "shot": "Talking head, WAIT stamp pops on screen"
+        },
+        {
+          "time": "44-47s",
+          "say": "Full breakdown on techbydave.com. Until then, a free year is just a year.",
+          "on_screen": "Free year ≠ free",
+          "shot": "techbydave.com end card, loop to the product photo"
+        }
+      ],
+      "caption_keywords": [
+        "$299",
+        "12 months",
+        "Verizon 5G",
+        "US only",
+        "Muse Charm",
+        "WAIT",
+        "24 hours"
+      ],
+      "title_options": [
+        "Meta Muse Charm: Worth $299 With Free 5G?",
+        "Meta's $299 Gadget: Free 5G, Then What?",
+        "Muse Charm Reviews Are Split. Here's My Take"
+      ],
+      "hashtags": [
+        "techbydave",
+        "metamuse",
+        "musecharm",
+        "aigadgets",
+        "buyorwait",
+        "techtok"
+      ],
+      "pinned_comment": "US pricing only (not sold in Canada). Year-two plan price isn't public yet. Would you buy a second device just for an AI agent?",
+      "description": "Meta's Muse Charm costs $299 and includes 12 months of Verizon 5G, but year two has no published price and reviewers can't agree it's worth it. Here's who it's for and why I'd wait.",
+      "post_slug": "meta-muse-charm-price-worth-299-with-free-5g",
+      "sources": [
+        "TechCity: price, 5G terms and missing year-two cost - https://www.techcityng.com/meta-muse-charm/",
+        "Gadget Review (no standard calls or video chat; year-two price undisclosed; US only) - https://www.gadgetreview.com/meta-muse-charm-a-299-ai-gadget-with-5g-that-cannot-replace-your-phone",
+        "A Digital Boom (specs: 2-inch OLED, 24-hour battery claim) - https://adigitalboom.com/guides/muse-charm/",
+        "Yuhan Labs summary of The Verge's week-long review - https://yuhanlabs.com/blog/meta-muse-charm-299-ai-device-week-review-phone-app",
+        "The Outpost, PCMag vs CNET reviews - https://theoutpost.ai/news-story/meta-s-muse-charm-wows-one-reviewer-and-flops-for-another-36949/",
+        "eesel.ai review (needs a phone for setup; best for daily Muse users) - https://www.eesel.ai/blog/meta-muse-charm-review"
+      ],
+      "day": "Wednesday"
+    },
+    {
+      "title": "Galaxy S27 Leak: Base Price May Hold at $999",
+      "format": "Faceless Short",
+      "length_seconds": 45,
+      "topic": "Samsung Galaxy S27 price leaks and whether to wait",
+      "verdict": "WAIT",
+      "hook": "Galaxy S27 leak: the base model stays at $999.",
+      "lines": [
+        {
+          "time": "0-2s",
+          "say": "Galaxy S27 leak: the base model stays at $999.",
+          "on_screen": "S27: $999?",
+          "shot": "Leaked CAD render of the Galaxy S27 with price text"
+        },
+        {
+          "time": "2-6s",
+          "say": "Samsung hasn't confirmed anything. This is leaks only, so treat it as a rumour.",
+          "on_screen": "Unconfirmed",
+          "shot": "Big UNCONFIRMED stamp over a leak screenshot"
+        },
+        {
+          "time": "6-12s",
+          "say": "A Greek retailer leak lists €1,149 for the S27 and €1,650 for the Ultra. Outlets estimate $999 and about $1,449 in the US.",
+          "on_screen": "€1,149 / €1,650",
+          "shot": "Screenshot of the 9to5Google price table"
+        },
+        {
+          "time": "12-17s",
+          "say": "There's also a new Pro model rumoured. Estimates put it around $1,350.",
+          "on_screen": "New: S27 Pro",
+          "shot": "Four-phone lineup graphic: S27, S27+, Pro, Ultra"
+        },
+        {
+          "time": "17-23s",
+          "say": "Why would the base price hold? Samsung already raised the S26 range by $100 on October 1.",
+          "on_screen": "S26 already +$100",
+          "shot": "Screenshot of the S26 price increase headline"
+        },
+        {
+          "time": "23-29s",
+          "say": "A separate leak says Samsung wants minimal increases. The S27 and S27 Plus stay put, and Pro and Ultra go up a bit.",
+          "on_screen": "Pro/Ultra go up",
+          "shot": "Arrow graphic: base flat, Ultra arrow up"
+        },
+        {
+          "time": "29-34s",
+          "say": "Launch timing? Reports point to late January or February 2027.",
+          "on_screen": "Jan–Feb 2027",
+          "shot": "Calendar graphic with January and February highlighted"
+        },
+        {
+          "time": "34-40s",
+          "say": "Verdict: WAIT, if your phone still works. If the leak is right, waiting costs you nothing on the base price, and you get a newer chip.",
+          "on_screen": "WAIT",
+          "shot": "WAIT stamp over the S27 render"
+        },
+        {
+          "time": "40-45s",
+          "say": "Dying phone? Buy now. Otherwise, $999 is still just a leak until Samsung says it. All prices here are USD estimates.",
+          "on_screen": "$999 = leak",
+          "shot": "Loop back to the S27 render with $999 text"
+        }
+      ],
+      "caption_keywords": [
+        "Galaxy S27",
+        "$999",
+        "€1,149",
+        "$1,449",
+        "S27 Pro",
+        "WAIT",
+        "leak"
+      ],
+      "title_options": [
+        "Galaxy S27 Price Leak: Should You Wait?",
+        "Galaxy S27: Base Price May Hold at $999",
+        "Wait for the S27 or Buy the S26?"
+      ],
+      "hashtags": [
+        "techbydave",
+        "galaxys27",
+        "samsung",
+        "phoneleaks",
+        "buyorwait",
+        "techtok"
+      ],
+      "pinned_comment": "All S27 numbers are unconfirmed leaks. US figures are outlet estimates (converted from Greek prices or Korean leaks), not Samsung pricing. I haven't seen Canadian pricing. Are you waiting or buying?",
+      "description": "New Galaxy S27 price leaks suggest the base model holds at $999 while the Ultra creeps up. Samsung hasn't confirmed any of it, so here's what's rumoured and who should wait.",
+      "post_slug": "",
+      "sources": [
+        "9to5Google: Galaxy S27 prices allegedly leak (Dec 4) - https://9to5google.com/2026/12/04/samsung-galaxy-s27-price-leak/",
+        "9to5Google: softer price bump leak (Dec 7) - https://9to5google.com/2026/12/07/galaxy-s27-prices-might-increase-less-than-expected/",
+        "Digital Trends (€1,149 base, €1,650 Ultra, Greek leak) - https://www.digitaltrends.com/phones/galaxy-s27-prices-just-leaked-and-the-ultra-is-getting-a-lot-more-expensive/",
+        "Droidfeats (S26 +$100 on Oct 1; launch reports late Jan or Feb 2027) - https://droidfeats.com/galaxy-s27-prices-leak-as-rumors-point-to-four-model-lineup/",
+        "Zaibis (leak analysis, Ultra about $1,449) - https://zaibis.com/blogs/buying-guides/galaxy-s27-prices-leak-ultra-1449"
+      ],
+      "day": "Thursday"
+    },
+    {
+      "title": "CES 2027 Starts Monday: What's Worth Waiting For",
+      "format": "On-camera Short",
+      "length_seconds": 52,
+      "topic": "CES 2027 preview: laptops, TVs and what to wait for or ignore",
+      "verdict": "WAIT",
+      "hook": "Shopping for a laptop or TV? CES kicks off Monday.",
+      "lines": [
+        {
+          "time": "0-2s",
+          "say": "Shopping for a laptop or TV? CES kicks off Monday.",
+          "on_screen": "CES starts Monday",
+          "shot": "Talking head, CES 2027 logo pops in"
+        },
+        {
+          "time": "2-7s",
+          "say": "Press events start January 4, and the show floor opens January 6 in Las Vegas.",
+          "on_screen": "Jan 4 / Jan 6",
+          "shot": "Calendar graphic with the dates highlighted"
+        },
+        {
+          "time": "7-13s",
+          "say": "Laptops first. Intel and AMD are expected to show new laptop chips, Intel's Nova Lake and AMD's Zen 6.",
+          "on_screen": "Nova Lake + Zen 6",
+          "shot": "Chip logos, then laptop B-roll"
+        },
+        {
+          "time": "13-19s",
+          "say": "But the desktop versions? One leaker says Intel's won't launch at the show. They may not ship until late February.",
+          "on_screen": "Desktop: not yet",
+          "shot": "Text card: 'Late February' with a leak label"
+        },
+        {
+          "time": "19-25s",
+          "say": "TVs next. LG and Samsung usually reveal their lineups here. Both have talked up bigger, brighter OLEDs, and LG has announced new RGB Mini LED models.",
+          "on_screen": "New TVs",
+          "shot": "Photos of 2026 LG and Samsung OLEDs"
+        },
+        {
+          "time": "25-30s",
+          "say": "Samsung's event is Monday night. It's rumoured to show a humanoid robot. Rumoured.",
+          "on_screen": "Humanoid robot?",
+          "shot": "Robot B-roll with RUMOUR label"
+        },
+        {
+          "time": "30-36s",
+          "say": "Here's the catch. Analysts expect prices to rise again in 2027 because of the RAM shortage.",
+          "on_screen": "Prices still rising",
+          "shot": "RAM price chart screenshot"
+        },
+        {
+          "time": "36-41s",
+          "say": "And pricing and store listings usually arrive weeks after the show, not on the day.",
+          "on_screen": "Pricing comes later",
+          "shot": "Talking head, shrugs"
+        },
+        {
+          "time": "41-48s",
+          "say": "Verdict: WAIT, if you want a new Windows laptop or a 2027 TV and yours still works. Not if you've found a good deal on 2026 gear.",
+          "on_screen": "WAIT, mostly",
+          "shot": "Talking head, WAIT stamp pops on screen"
+        },
+        {
+          "time": "48-52s",
+          "say": "What are you hoping CES announces? Tell me below. Because if you're shopping, CES kicks off Monday.",
+          "on_screen": "Your CES wish?",
+          "shot": "Talking head, loop back to the CES logo"
+        }
+      ],
+      "caption_keywords": [
+        "CES 2027",
+        "January 4",
+        "Nova Lake",
+        "Zen 6",
+        "OLED",
+        "WAIT",
+        "RAM"
+      ],
+      "title_options": [
+        "CES 2027: Wait or Buy That Laptop?",
+        "CES Starts Monday: What to Wait For",
+        "Should You Wait for CES 2027?"
+      ],
+      "hashtags": [
+        "techbydave",
+        "ces2027",
+        "buyorwait",
+        "laptops",
+        "tvs",
+        "techtok"
+      ],
+      "pinned_comment": "Everything here is what's expected or rumoured ahead of CES, not confirmed. Pricing for most products usually comes weeks later. What are you hoping to see?",
+      "description": "CES 2027 starts with press events on January 4. Here's what's expected for laptops and TVs, what's just rumour, and who should wait before buying.",
+      "post_slug": "",
+      "sources": [
+        "The Shortcut: CES 2027 dates and keynote schedule - https://www.theshortcut.com/p/ces",
+        "TutorialsByNitin CES 2027 timeline (Jan 4-5 media days, Jan 6-9 floor; pricing weeks later) - https://tutorialsbynitin.com/ces-2027-preview/",
+        "BuySellRAM CES 2027 CPU preview (Nova Lake, Zen 6; desktop timing) - https://www.buysellram.com/blog/ces-2027-preview/",
+        "What Hi-Fi: CES 2027 TV preview - https://www.whathifi.com/av/bigger-oleds-improved-rgb-mini-leds-and-upgraded-dolby-atmos-soundbars-heres-what-to-expect-from-ces-2027",
+        "Yahoo Tech CES 2027 keynotes (Samsung First Look Jan 4, rumoured humanoid robot) - https://tech.yahoo.com/general/breaking-news/article/ces-2027-tech-trends-including-ai-and-robots-show-floor-dates-and-everything-else-we-expect-in-las-vegas-130038875.html",
+        "Trusted Reviews CES 2027 themes (analysts expect prices to rise again in 2027) - https://www.trustedreviews.com/explainer/ces-2027-big-themes-what-to-expect"
+      ],
+      "day": "Friday"
+    }
+  ]
+}
