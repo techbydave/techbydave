@@ -943,11 +943,13 @@ header.site-head{--ink:#eceef2;--mute:#a8b0bd;--panel:rgba(255,255,255,.06);--li
   box-shadow:0 18px 40px rgba(6,11,25,.28),inset 0 0 0 1px rgba(255,255,255,.07)}
 header.site-head .bar{padding:6px 8px 6px 10px;max-width:none}
 .brand{font:600 1.05rem/1 var(--display);letter-spacing:-.02em;gap:.55rem;color:#fff}
-.brand .mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06)}
-.brand .meter{width:24px;height:24px}
-.brand .meter .needle{transform-origin:20px 26px;transition:transform .6s var(--ease)}
-.brand:hover .meter .needle{transform:rotate(-70deg)}
+.brand{padding-left:4px}
+.brand .tbd-wm{height:26px;width:auto;display:block}
+.brand .tbd-wm circle{transition:transform .5s var(--ease)}
+.brand:hover .tbd-wm circle{transform:translateY(-14px)}
+.brand .bn{font-size:.9rem;font-weight:500;color:#a8b0bd;padding-left:.75rem;margin-left:.15rem;border-left:1px solid rgba(255,255,255,.14)}
 .brand .bn i{font-style:normal;color:#8a93a4}
+@media(max-width:560px){.brand .bn{display:none}}
 #theme-toggle,.nl-btn{border:0;background:rgba(255,255,255,.06);color:#dfe2e8;border-radius:999px}
 .nl-btn{background:var(--lunar);color:#0a1124;font-weight:600;padding:.55rem 1rem}
 .nl-btn:hover{color:#0a1124;filter:brightness(1.04)}
@@ -1626,7 +1628,7 @@ def render_page(*, title, description, canonical, prefix="", body, hero="", main
   <div class="wrap bar">
     <div class="bar-left">
       <button id="burger" class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
-      <a class="brand" href="{prefix}index.html"><span class="mark"><svg class="meter" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tbdl" gradientUnits="userSpaceOnUse" x1="4" y1="6" x2="36" y2="34"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="#d9dee6"/><stop offset=".46" stop-color="#f4f6f9"/><stop offset=".72" stop-color="#b3bac7"/><stop offset="1" stop-color="#eef1f5"/></linearGradient></defs><path d="M7 26 A13 13 0 0 1 33 26" fill="none" stroke="url(#tbdl)" stroke-width="6" stroke-linecap="round"/><path class="needle" d="M20 26 L25.7 20.3" fill="none" stroke="url(#tbdl)" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="26" r="4.4" fill="url(#tbdl)"/></svg></span><span class="bn">Tech<i>By</i>Dave</span></a>
+      <a class="brand" href="{prefix}index.html" aria-label="TechByDave home"><svg class="tbd-wm" role="img" aria-label="TechByDave" viewBox="0 0 166.68 73.25"><g transform="translate(-0.98 72.75)"><path d="M31.982421875 -54.58984375H21.435546875V-67.578125H8.740234375V-54.58984375H0.9765625V-44.62890625H8.740234375V-14.306640625C8.740234375 -4.638671875 14.55078125 0.732421875 25.0 0.732421875C27.685546875 0.732421875 30.712890625 0.390625 33.49609375 -0.439453125L31.494140625 -10.25390625C30.2734375 -9.9609375 28.02734375 -9.619140625 26.85546875 -9.619140625C22.998046875 -9.619140625 21.435546875 -11.42578125 21.435546875 -15.380859375V-44.62890625H31.982421875ZM64.849609375 0.9765625C77.7890625 0.9765625 87.408203125 -9.27734375 87.408203125 -27.197265625C87.408203125 -45.361328125 77.49609375 -55.2734375 64.8984375 -55.2734375C55.181640625 -55.2734375 51.177734375 -49.4140625 49.2734375 -45.556640625H48.736328125V-72.75390625H36.041015625V0.0H48.443359375V-8.642578125H49.2734375C51.2265625 -4.6875 55.474609375 0.9765625 64.849609375 0.9765625ZM61.431640625 -9.47265625C53.130859375 -9.47265625 48.4921875 -16.6015625 48.4921875 -27.24609375C48.4921875 -37.890625 53.033203125 -44.82421875 61.431640625 -44.82421875C70.025390625 -44.82421875 74.37109375 -37.40234375 74.37109375 -27.24609375C74.37109375 -16.9921875 69.927734375 -9.47265625 61.431640625 -9.47265625ZM112.560546875 0.9765625C121.984375 0.9765625 126.18359375 -4.6875 128.185546875 -8.642578125H128.966796875V0.0H141.41796875V-72.75390625H128.72265625V-45.556640625H128.185546875C126.232421875 -49.4140625 122.228515625 -55.2734375 112.51171875 -55.2734375C99.9140625 -55.2734375 90.05078125 -45.361328125 90.05078125 -27.197265625C90.05078125 -9.27734375 99.62109375 0.9765625 112.560546875 0.9765625ZM116.02734375 -9.47265625C107.53125 -9.47265625 103.0390625 -16.9921875 103.0390625 -27.24609375C103.0390625 -37.40234375 107.43359375 -44.82421875 116.02734375 -44.82421875C124.376953125 -44.82421875 128.966796875 -37.890625 128.966796875 -27.24609375C128.966796875 -16.6015625 124.279296875 -9.47265625 116.02734375 -9.47265625Z" fill="#eceef2"/><circle cx="157.81" cy="-9.85" r="9.85" fill="#a8b0bd"/></g></svg><span class="bn">Tech<i>By</i>Dave</span></a>
     </div>
     <div class="bar-right">
       <div class="soc soc-head">{render_social_icons()}</div>
