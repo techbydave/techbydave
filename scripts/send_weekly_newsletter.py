@@ -209,8 +209,11 @@ TRAIL, BEACON, ON_BEACON = "#2a3a68", "#0a1124", "#ffffff"
 NAVY, SILVER = "#0a1124", "#c6ccd6"
 LUNAR = "linear-gradient(135deg,#ffffff 0%,#d9dee6 28%,#f4f6f9 46%,#b3bac7 72%,#eef1f5 100%)"
 # No quotes in these lists: they sit inside style='...' attributes.
-DISPLAY = "Inter,Segoe UI,Helvetica,Arial,sans-serif"
-TEXT = "Inter,Segoe UI,Helvetica,Arial,sans-serif"
+DISPLAY = "Archivo Expanded,Archivo,Arial Black,Helvetica,Arial,sans-serif"
+TEXT = "Geist,Segoe UI,Helvetica,Arial,sans-serif"
+# Mail apps that load web fonts (Apple Mail, iOS) get the site's own fonts; others fall back.
+FONT_FACE = ("<style>@font-face{font-family:'Archivo Expanded';src:url(https://techbydave.com/fonts/archivo-expanded.woff) format('woff');font-weight:500 900}"
+             "@font-face{font-family:Geist;src:url(https://techbydave.com/fonts/geist.woff) format('woff');font-weight:100 900}</style>")
 
 
 def esc(s):
@@ -414,7 +417,7 @@ def build_html(posts, checks=None, issue=None):
     bits = (["the week's biggest call"] if posts else []) + (["a verdict I went back and checked"] if checks else []) \
         + (["the rest of the week in 60 seconds"] if len(posts) > 1 else [])
     intro = "Hey, it's Dave. Inside: " + (", ".join(bits[:-1]) + " and " + bits[-1] if len(bits) > 1 else bits[0]) + "."
-    return f"""<div style="margin:0;padding:24px 0;background:{BG}">
+    return f"""{FONT_FACE}<div style="margin:0;padding:24px 0;background:{BG}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{BG}">
 <tr><td align="center" style="padding:0 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"
@@ -425,7 +428,7 @@ def build_html(posts, checks=None, issue=None):
       <td style="vertical-align:middle;font:600 13px/1.3 {DISPLAY};color:{SILVER}">{esc(week_label())}</td>
     </tr></table>
     <a href="{esc(SITE_URL)}/newsletter.html" style="text-decoration:none">
-      <div style="margin:22px 0 0;font:700 36px/1.02 {DISPLAY};letter-spacing:-1.2px;color:#ffffff">TechByDave <span style="color:#8a93a4">Weekly</span></div>
+      <div style="margin:22px 0 0;font:800 32px/1.05 {DISPLAY};letter-spacing:-0.8px;color:#ffffff">TechByDave <span style="color:#8a93a4">Weekly</span></div>
     </a>
     <p style="margin:12px 0 0;font:400 16px/1.55 {TEXT};color:{SILVER}">{esc(intro)}</p>
   </td></tr>
