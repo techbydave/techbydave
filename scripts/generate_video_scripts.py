@@ -125,19 +125,39 @@ def posts():
     return out
 
 
+def _scripts_from(use):
+    raw = use.input.get("scripts") if isinstance(use.input, dict) else None
+    if isinstance(raw, str):  # sometimes the list arrives as JSON text
+        try:
+            raw = json.loads(raw)
+        except ValueError:
+            raw = []
+    if isinstance(raw, dict):
+        raw = [raw]
+    return [clean(s) for s in (raw or []) if isinstance(s, dict) and s.get("lines")]
+
+
 def call(prompt, n, searches=0):
     client = anthropic.Anthropic()
     tools = [submit_tool(n)]
     if searches:
         tools.insert(0, {"type": "web_search_20250305", "name": "web_search", "max_uses": searches})
-    r = client.messages.create(model=MODEL, max_tokens=16000, tools=tools, messages=[{"role": "user", "content": prompt}])
-    use = next((b for b in r.content if b.type == "tool_use" and b.name == "submit_scripts"), None)
-    if use is None:
-        raise RuntimeError(f"No scripts returned (stop_reason={r.stop_reason!r}).")
-    scripts = [clean(s) for s in (use.input.get("scripts") or [])][:n]
-    if len(scripts) < n:
-        raise RuntimeError(f"Expected {n} scripts, got {len(scripts)}.")
-    return scripts
+    messages = [{"role": "user", "content": prompt}]
+    for attempt in range(3):
+        r = client.messages.create(model=MODEL, max_tokens=32000, tools=tools, messages=messages)
+        use = next((b for b in r.content if b.type == "tool_use" and b.name == "submit_scripts"), None)
+        scripts = _scripts_from(use) if use else []
+        if len(scripts) >= n:
+            return scripts[:n]
+        print(f"Attempt {attempt + 1}: got {len(scripts)} of {n} scripts (stop_reason={r.stop_reason!r}).")
+        messages.append({"role": "assistant", "content": r.content})
+        if use:
+            messages.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": use.id, "is_error": True,
+                "content": f"That had {len(scripts)} complete scripts. Call submit_scripts again with exactly {n} complete scripts "
+                           "in the scripts array (a real JSON array of objects, each with its lines). No more searching."}]})
+        else:
+            messages.append({"role": "user", "content": f"Now call submit_scripts with exactly {n} complete scripts. No more searching."})
+    raise RuntimeError(f"Expected {n} scripts after 3 tries.")
 
 
 def save(path, data):
