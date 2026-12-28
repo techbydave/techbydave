@@ -248,6 +248,8 @@ def kicker(text):
 
 
 def picture(p, radius=14):
+    # Text-only newsletter (Dec 2026): no images in the email, Dave's call.
+    return ""
     if not p["image"]:
         return ""
     return (f"<a href='{esc(p['url'])}' style='text-decoration:none'>"
@@ -346,7 +348,7 @@ def verdict_check(c):
 
 def quick_verdicts(posts):
     rows = "".join(
-        f"<tr><td style='padding:14px 0;border-top:1px solid {LINE};vertical-align:top;width:86px'>{chip(p['verdict'])}</td>"
+        f"<tr><td style='padding:14px 0;border-top:1px solid {LINE};vertical-align:top;width:96px;padding-right:12px'>{chip(p['verdict'])}</td>"
         f"<td style='padding:14px 0;border-top:1px solid {LINE};vertical-align:top'>"
         f"<a href='{esc(p['url'])}' style='font:700 16px/1.35 {DISPLAY};color:{INK};text-decoration:none'>{esc(p['title'])}</a>"
         + (f"<div style='margin-top:5px;font:400 15px/1.5 {TEXT};color:{INK_SOFT}'>{esc(p['verdict_line'] or p['excerpt'])}</div>")
@@ -426,7 +428,6 @@ def build_html(posts, checks=None, issue=None):
        style="width:100%;max-width:600px;background:{PANEL};border-radius:28px;overflow:hidden">
   <tr><td style="padding:28px 32px 26px;background:{NAVY}">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-      <td style="vertical-align:middle;padding-right:12px"><a href="{esc(SITE_URL)}/newsletter.html"><img src="{esc(SITE_URL)}/email-logo.png" width="40" height="40" alt="TechByDave" style="display:block;width:40px;height:40px;border:0"></a></td>
       <td style="vertical-align:middle;font:600 13px/1.3 {UI};color:{SILVER}">{esc(week_label())}</td>
     </tr></table>
     <a href="{esc(SITE_URL)}/newsletter.html" style="text-decoration:none">
