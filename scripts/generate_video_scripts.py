@@ -144,7 +144,8 @@ def call(prompt, n, searches=0):
         tools.insert(0, {"type": "web_search_20250305", "name": "web_search", "max_uses": searches})
     messages = [{"role": "user", "content": prompt}]
     for attempt in range(3):
-        r = client.messages.create(model=MODEL, max_tokens=32000, tools=tools, messages=messages)
+        with client.messages.stream(model=MODEL, max_tokens=32000, tools=tools, messages=messages) as st:
+            r = st.get_final_message()
         use = next((b for b in r.content if b.type == "tool_use" and b.name == "submit_scripts"), None)
         scripts = _scripts_from(use) if use else []
         if len(scripts) >= n:
