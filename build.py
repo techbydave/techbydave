@@ -957,7 +957,7 @@ header.site-head .bar{padding:6px 8px 6px 10px;max-width:none}
 .brand .lens-d{height:30px;width:auto;display:block}
 .brand .lens-d circle{transition:transform .5s var(--ease);transform-origin:46px 50px}
 .brand:hover .lens-d circle{transform:scale(1.35)}
-.brand .bn{font-size:1.05rem;font-weight:600;color:#fff}
+.brand .bn{font:800 1.08rem/1 var(--display);letter-spacing:-.025em;color:#fff}
 .brand .bn i{font-style:normal;color:#8a93a4}
 #theme-toggle,.nl-btn{border:0;background:rgba(255,255,255,.06);color:#dfe2e8;border-radius:999px}
 .nl-btn{background:var(--lunar);color:#0a1124;font-weight:600;padding:.55rem 1rem}
@@ -1637,7 +1637,7 @@ def render_page(*, title, description, canonical, prefix="", body, hero="", main
   <div class="wrap bar">
     <div class="bar-left">
       <button id="burger" class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
-      <a class="brand" href="{prefix}index.html" aria-label="TechByDave home"><svg class="lens-d" aria-hidden="true" viewBox="13 13 67 74"><defs><linearGradient id="tbdl" gradientUnits="userSpaceOnUse" x1="16" y1="16" x2="78" y2="84"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#d9dee6"/><stop offset=".46" stop-color="#f4f6f9"/><stop offset=".72" stop-color="#b3bac7"/><stop offset="1" stop-color="#eef1f5"/></linearGradient></defs><path d="M16 32 L32 16 H36 V84 H22 A6 6 0 0 1 16 78 Z" fill="url(#tbdl)"/><path d="M43 16 A34 34 0 0 1 43 84 L43 66 A16 16 0 0 0 43 34 Z" fill="url(#tbdl)"/><circle cx="46" cy="50" r="7.5" fill="#a8b0bd"/></svg><span class="bn">Tech<i>By</i>Dave</span></a>
+      <a class="brand" href="{prefix}index.html" aria-label="TechByDave home"><span class="bn">Tech<i>By</i>Dave</span></a>
     </div>
     <div class="bar-right">
       <div class="soc soc-head">{render_social_icons()}</div>
