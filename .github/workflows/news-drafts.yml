@@ -1,16 +1,14 @@
-name: Tuesday and Thursday news drafts
+name: News drafts (run by hand)
 
 # Writes 2 question-and-answer drafts about the week's biggest tech news into
-# drafts/ at 5:00am Toronto time on Tuesdays and Thursdays. You answer the
-# questions; the 9:00am "Publish edited drafts" run puts finished ones live.
-# The Monday/Wednesday/Friday drafts come from "Daily post, build and deploy".
+# drafts/. Dave turned off the Tuesday/Thursday schedule on Dec 28, 2026: drafts now
+# only come Monday, Wednesday and Friday (from "Daily post, build and deploy").
+# To bring the Tuesday/Thursday drafts back, put this schedule back under "on:":
+#   schedule:
+#     - cron: "3 9 * * 2,4"    # 5:03am Toronto in summer time (EDT, UTC-4)
+#     - cron: "3 10 * * 2,4"   # 5:03am Toronto in winter time (EST, UTC-5)
 
 on:
-  schedule:
-    # Two crons because GitHub schedules in UTC and Toronto changes offset
-    # with daylight saving. The gate step lets only the matching one run.
-    - cron: "3 9 * * 2,4"    # 5:03am Toronto in summer time (EDT, UTC-4)
-    - cron: "3 10 * * 2,4"   # 5:03am Toronto in winter time (EST, UTC-5)
   workflow_dispatch: {}      # "Run workflow" = write 2 news drafts right now (any day)
 
 permissions:
