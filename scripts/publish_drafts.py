@@ -30,6 +30,9 @@ from zoneinfo import ZoneInfo
 DRAFTS_DIR = Path("drafts")
 POSTS_DIR = Path("posts")
 REQUIRE_EDIT = os.environ.get("REQUIRE_EDIT", "true").strip().lower() != "false"
+# The quarter-hour runs only publish drafts whose scheduled time has come; the 9:00am run publishes every ready draft.
+SCHEDULED_ONLY = os.environ.get("SCHEDULED_ONLY", "false").strip().lower() == "true"
+TORONTO = ZoneInfo("America/Toronto")
 
 # Any "[[ADD YOUR SOMETHING: ... ]]" placeholder the generator wrote.
 MARKER_RE = re.compile(r"\[\[ADD YOUR [A-Z ]+:.*?\]\]", re.DOTALL)
@@ -46,8 +49,29 @@ def stamp_published(text: str) -> str:
     m = re.match(r"^(---\s*\n)(.*?)(\n---\s*\n)", text, re.DOTALL)
     if not m or re.search(r"^published:", m.group(2), re.M):
         return text
-    now = datetime.now(ZoneInfo("America/Toronto")).replace(microsecond=0).isoformat()
+    now = datetime.now(TORONTO).replace(microsecond=0).isoformat()
     return m.group(1) + m.group(2) + f"\npublished: {now}" + m.group(3) + text[m.end():]
+
+
+def scheduled_for(text: str):
+    """The 'schedule:' time in the top section (set by the dashboard's Schedule button), or None."""
+    m = re.match(r"^---\s*\n(.*?)\n---\s*\n", text, re.DOTALL)
+    v = m and re.search(r"^schedule:\s*[\"']?([^\"'\n]+?)[\"']?\s*$", m.group(1), re.M)
+    if not v:
+        return None
+    try:
+        t = datetime.fromisoformat(v.group(1).strip())
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=TORONTO)
+
+
+def drop_schedule(text: str) -> str:
+    m = re.match(r"^(---\s*\n)(.*?)(\n---\s*\n)", text, re.DOTALL)
+    if not m:
+        return text
+    body = re.sub(r"^schedule:.*(\n|$)", "", m.group(2), flags=re.M).rstrip("\n")
+    return m.group(1) + body + m.group(3) + text[m.end():]
 
 
 def placeholder_names(text: str) -> list[str]:
@@ -73,6 +97,13 @@ def main():
     published = held = 0
     for f in drafts:
         text = f.read_text(encoding="utf-8", errors="ignore")
+        when = scheduled_for(text)
+        if when and when > datetime.now(TORONTO):
+            held += 1
+            print(f"[SCHEDULED] {f.name}: goes live {when.astimezone(TORONTO):%a %b %d at %I:%M %p} Toronto time.")
+            continue
+        if SCHEDULED_ONLY and not when:
+            continue  # not scheduled: waits for the 9:00am run or the Publish button
         names = placeholder_names(text)
         if REQUIRE_EDIT and names:
             held += 1
@@ -90,7 +121,7 @@ def main():
             continue
         if names:
             text = strip_placeholders(text)  # only reached when REQUIRE_EDIT is false
-        text = stamp_published(text)
+        text = stamp_published(drop_schedule(text))
         target.write_text(text, encoding="utf-8")
         f.unlink()
         published += 1

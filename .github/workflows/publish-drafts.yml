@@ -6,6 +6,7 @@ on:
     # changes offset with daylight saving; the gate step lets only the matching one run.
     - cron: "3 13 * * *"  # 9:03am Toronto in summer time (EDT, UTC-4)
     - cron: "3 14 * * *"  # 9:03am Toronto in winter time (EST, UTC-5)
+    - cron: "7,22,37,52 * * * *"  # every 15 minutes: publish drafts scheduled from the dashboard once their time comes
   workflow_dispatch: {}   # "Run workflow" = publish edited drafts right now
 
 permissions:
@@ -28,15 +29,20 @@ jobs:
         run: |
           OFFSET=$(TZ=America/Toronto date +%z)
           RUN=false
+          ONLY=false
           if [ "$EVENT" != "schedule" ]; then
             RUN=true   # manual runs always go ahead
           elif [ "$OFFSET" = "-0400" ] && [ "$SCHEDULE" = "3 13 * * *" ]; then
             RUN=true
           elif [ "$OFFSET" = "-0500" ] && [ "$SCHEDULE" = "3 14 * * *" ]; then
             RUN=true
+          elif [ "$SCHEDULE" = "7,22,37,52 * * * *" ]; then
+            RUN=true
+            ONLY=true
           fi
           echo "Toronto offset $OFFSET, event $EVENT, schedule '$SCHEDULE' -> run=$RUN"
           echo "run=$RUN" >> "$GITHUB_OUTPUT"
+          echo "only=$ONLY" >> "$GITHUB_OUTPUT"
 
       - name: Check out repo
         if: steps.gate.outputs.run == 'true'
@@ -46,6 +52,7 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         env:
           REQUIRE_EDIT: "true"   # set to "false" to publish drafts even if you didn't edit them
+          SCHEDULED_ONLY: ${{ steps.gate.outputs.only }}
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/publish_drafts.py
@@ -56,7 +63,7 @@ jobs:
             echo "Nothing to publish."
             exit 0
           fi
-          git commit -m "Publish edited drafts"
+          git commit -m "Publish drafts"
           git push || (git pull --rebase && git push)
           # Pushes made with the built-in token don't start other workflows, so start the site deploy directly.
           if git diff --name-only HEAD~1 HEAD | grep -qE '^posts/.*\.md$'; then
