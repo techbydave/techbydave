@@ -521,8 +521,8 @@ CSS = """
 :root{
   --bg:#0a1124; --panel:#131d3b; --line:#1f2c55; --ink:#eceef2; --ink-soft:#c6ccd6; --mute:#8a93a4;
   --trail:#c6ccd6; --beacon:#eef1f5; --on-beacon:#0a1124; --code:#0e1630; color-scheme:dark;
-  --display:"Archivo Expanded","Arial Black",system-ui,sans-serif; --text:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --disp:"Archivo Expanded","Arial Black",sans-serif; --ui:Geist,system-ui,sans-serif;
+  --display:Fraunces,Georgia,"Times New Roman",serif; --text:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --disp:Fraunces,Georgia,serif; --ui:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;
   --lunar:linear-gradient(135deg,#ffffff 0%,#d9dee6 28%,#f4f6f9 46%,#b3bac7 72%,#eef1f5 100%);
   --ease:cubic-bezier(.16,1,.3,1);
 }
@@ -926,7 +926,7 @@ footer.site-foot .sp{flex:1}
 }
 """
 
-# Brass Awning look (Dec 2026): midnight navy + lunar silver, Archivo Expanded headlines + Geist text.
+# Brass Awning look (Dec 2026): midnight navy + lunar silver. Newsroom type: Fraunces headlines, Source Serif 4 text, Geist UI.
 CSS = CSS.replace("font:800 ", "font:600 ").replace("font-weight:800", "font-weight:600")
 import re as _re
 def _small_to_ui(m):
@@ -935,10 +935,12 @@ def _small_to_ui(m):
         v=float(size[:-3]) if size.endswith('rem') else (float(size[:-2])/16 if size.endswith('px') else 2)
     except ValueError:
         v=2
-    return m.group(0).replace('var(--display)','var(--ui)') if v<0.98 else m.group(0)
-CSS = _re.sub(r'font:(\d{3}) ([\d.]+(?:rem|px))(?:/[\d.]+)? var\(--display\)', _small_to_ui, CSS)
+    return m.group(0).replace('var(--display)','var(--ui)').replace('var(--text)','var(--ui)') if v<0.98 else m.group(0)
+CSS = _re.sub(r'font:(\d{3}) ([\d.]+(?:rem|px))(?:/[\d.]+)? var\(--(?:display|text)\)', _small_to_ui, CSS)
 CSS += """
-@font-face{font-family:"Archivo Expanded";src:url("/fonts/archivo-expanded.woff") format("woff");font-weight:500 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url("/fonts/fraunces.woff") format("woff");font-weight:500 800;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url("/fonts/source-serif-4.woff") format("woff");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url("/fonts/source-serif-4-italic.woff") format("woff");font-weight:400 600;font-style:italic;font-display:swap}
 @font-face{font-family:Geist;src:url("/fonts/geist.woff") format("woff");font-weight:100 900;font-display:swap}
 body{font-size:1.0625rem;line-height:1.65;letter-spacing:-.005em}
 .post-body{font-size:1.0625rem;line-height:1.75}
@@ -957,7 +959,7 @@ header.site-head .bar{padding:6px 8px 6px 10px;max-width:none}
 .brand .lens-d{height:30px;width:auto;display:block}
 .brand .lens-d circle{transition:transform .5s var(--ease);transform-origin:46px 50px}
 .brand:hover .lens-d circle{transform:scale(1.35)}
-.brand .bn{font:800 1.08rem/1 var(--display);letter-spacing:-.025em;color:#fff}
+.brand .bn{font:650 1.2rem/1 var(--display);letter-spacing:-.015em;color:#fff}
 .brand .bn i{font-style:normal;color:#8a93a4}
 #theme-toggle,.nl-btn{border:0;background:rgba(255,255,255,.06);color:#dfe2e8;border-radius:999px}
 .nl-btn{background:var(--lunar);color:#0a1124;font-weight:600;padding:.55rem 1rem}
@@ -968,7 +970,7 @@ header.site-head .bar{padding:6px 8px 6px 10px;max-width:none}
 /* navy hero band with rounded bottom, like brassawning.com */
 .hero{color-scheme:dark;--bg:#0a1124;--panel:#131d3b;--line:#1f2c55;--ink:#fff;--ink-soft:#c6ccd6;--mute:#a8b0bd;--trail:#c6ccd6;--beacon:#eef1f5;
   background:#0a1124;color:#fff;border:0;margin:-74px 12px 0;padding-top:74px;border-radius:0 0 32px 32px}
-.hero h1{font:800 clamp(2.5rem,6.6vw,5.4rem)/.98 var(--disp);letter-spacing:-.025em;max-width:14ch;
+.hero h1{font:650 clamp(2.6rem,6.8vw,5.6rem)/.98 var(--disp);letter-spacing:-.02em;max-width:14ch;font-variation-settings:'opsz' 144;
   background:var(--lunar);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero h1 .c{color:transparent}
 .hero p.sub{color:#a8b0bd;font-size:1.1rem}
@@ -977,9 +979,9 @@ header.site-head .bar{padding:6px 8px 6px 10px;max-width:none}
 /* cards and pills */
 .thumb{border-radius:22px;border:0;box-shadow:0 1px 0 var(--line)}
 .pill{border:0;background:rgba(10,17,36,.82);color:#eceef2;backdrop-filter:blur(8px)}
-.sec-title,.page-head h1,.post-title,.nl-page__title{letter-spacing:-.025em;font-weight:800}
+.sec-title,.page-head h1,.post-title,.nl-page__title{letter-spacing:-.02em;font-weight:650}
 .post-title{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.06}
-.story h2,.story h3,.feed h3,.post-body h2,.post-body h3{letter-spacing:-.02em;font-weight:700}
+.story h2,.story h3,.feed h3,.post-body h2,.post-body h3{letter-spacing:-.012em;font-weight:620}
 .pill,.nl-btn,.price-btn,.newsletter-form button,.topic-strip a,.tags-row a,.vt-filter button,nav a,.toc,.meta,.byline,.post-meta,.kicker{font-family:var(--ui)}
 .price-btn,.newsletter-form button[type="submit"],.share-btn:hover{border-radius:999px;background:var(--lunar);color:#0a1124;box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(10,17,36,.12)}
 html[data-theme="light"] .price-btn,html[data-theme="light"] .newsletter-form button[type="submit"],html[data-theme="light"] .share-btn:hover{background:#0a1124;color:#fff;box-shadow:0 10px 24px rgba(10,17,36,.22)}
@@ -1625,8 +1627,8 @@ def render_page(*, title, description, canonical, prefix="", body, hero="", main
 <link rel="manifest" href="{prefix}manifest.webmanifest"/>
 {head_extra}
 <script>{THEME_BOOT}</script>
-<link rel="preload" href="/fonts/geist.woff" as="font" type="font/woff" crossorigin/>
-<link rel="preload" href="/fonts/archivo-expanded.woff" as="font" type="font/woff" crossorigin/>
+<link rel="preload" href="/fonts/fraunces.woff" as="font" type="font/woff" crossorigin/>
+<link rel="preload" href="/fonts/source-serif-4.woff" as="font" type="font/woff" crossorigin/>
 <style>{CSS}</style>
 {_analytics_snippet()}
 </head>
