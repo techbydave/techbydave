@@ -31,7 +31,6 @@ If the post has no image at all, a themed placeholder is shown instead.
 import re
 import os
 import shutil
-import sys
 import html
 import json
 import urllib.parse
@@ -1710,17 +1709,8 @@ def render_feed_item(meta, href):
 _BODY_IMG_RE = re.compile(r'<img src="([^"]+)"')
 
 
-def post_share_image(meta):
-    """Link-preview picture: the 1200x630 card with the headline, else the cover photo."""
-    share = COVERS.get(meta.get("slug"), {}).get("share")
-    return IMG_MARK + share if share else post_image(meta)
-
-
 def post_image(meta):
-    """Cover image for a post: its branded cover, else `image:` frontmatter, else first image in the body."""
-    cover = COVERS.get(meta.get("slug"), {}).get("wide")
-    if cover:
-        return IMG_MARK + cover
+    """Cover image for a post: `image:` frontmatter, else first image in the body, else None."""
     if meta.get("image", "").strip():
         return resolve_image_src(meta["image"])
     m = _BODY_IMG_RE.search(meta.get("body_html", ""))
@@ -1992,24 +1982,6 @@ def render_hero(posts):
 THUMB_W = 640
 LARGE_W = 1400
 RESIZED = {}  # original file name -> {"thumb": "_w/x-640.webp", "large": "_w/x-1400.webp"}
-COVERS = {}   # post slug -> {"wide": "_c/slug-1600.webp", "thumb": "_c/slug-640.webp", "share": "_c/slug-share.jpg"}
-
-
-def make_post_covers(posts):
-    """Branded covers (navy, photo card, blue glow) for every post; see scripts/covers.py.
-    Without Pillow the site keeps using the original photos."""
-    try:
-        sys.path.insert(0, os.path.join(ROOT, "scripts"))
-        import covers
-    except ImportError:
-        print("NOTE: Pillow isn't installed, so posts keep their original photos.")
-        return
-    made = covers.make_covers(posts, IMAGES_DIR, os.path.join(DIST_DIR, "images", "_c"), slugify, image_name)
-    COVERS.update(made)
-    for c in made.values():
-        if "wide" in c:
-            RESIZED[c["wide"]] = {"thumb": c["thumb"], "large": c["wide"]}
-    print(f"Made branded covers for {sum('wide' in c for c in made.values())} posts.")
 
 
 def make_resized_images():
@@ -2394,7 +2366,6 @@ def build():
         posts.append(meta)
 
     posts.sort(key=lambda m: m["_published"], reverse=True)
-    make_post_covers(posts)
 
     with open(os.path.join(DIST_DIR, "feed.xml"), "w", encoding="utf-8") as f:
         f.write(generate_rss(posts))
@@ -2423,14 +2394,7 @@ def build():
             first = _BODY_IMG_RE.search(meta["body_html"])
             already_in_text = first and first.group(1) == src and meta["body_html"].lstrip().startswith("<p><img")
             missing = src.startswith(IMG_MARK) and urllib.parse.unquote(src[len(IMG_MARK):]) in MISSING_IMAGES
-            branded = COVERS.get(meta["slug"], {}).get("wide")
-            if branded and not missing:
-                if already_in_text:  # the branded hero replaces the same photo at the top of the text
-                    meta["body_html"] = re.sub(r'^\s*<p>\s*<img [^>]*>\s*</p>\s*', "", meta["body_html"], count=1)
-                # data-photo keeps the plain photo for tools that reuse it (the dashboard's carousel maker)
-                hero_html = (f'<figure class="post-hero"><img src="{html.escape(IMG_MARK + branded)}" '
-                             f'data-photo="{html.escape(src)}" alt="{html.escape(meta["title"])}"></figure>')
-            elif not already_in_text and not missing:
+            if not already_in_text and not missing:
                 hero_html = (f'<figure class="post-hero"><img src="{html.escape(src)}" '
                              f'alt="{html.escape(meta["title"])}"></figure>')
         topic_list = topics_for(meta)
@@ -2439,7 +2403,7 @@ def build():
             links = "".join(f'<a href="../topics/{slug}.html">{html.escape(name)}</a>' for name, slug in topic_list)
             tags_html = f'<div class="tags-row"><span class="tags-label">More on</span>{links}</div>'
 
-        share_img = post_share_image(meta)
+        share_img = post_image(meta)
         share_img = fix_images(share_img, base + "/") if share_img else ""
         share_html = render_share_bar(f"{base}/posts/{meta['slug']}.html", meta["title"], share_img)
 
@@ -2493,7 +2457,7 @@ def build():
             canonical=f"{base}/posts/{meta['slug']}.html",
             prefix="../",
             body=body,
-            image=post_share_image(meta),
+            image=post_image(meta),
             og_type="article",
             head_extra=(('<meta name="robots" content="noindex, follow"/>\n' if not in_google(meta) else "")
                         + article_schema(meta, f"{base}/posts/{meta['slug']}.html")
