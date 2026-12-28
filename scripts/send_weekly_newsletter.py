@@ -209,10 +209,12 @@ TRAIL, BEACON, ON_BEACON = "#2a3a68", "#0a1124", "#ffffff"
 NAVY, SILVER = "#0a1124", "#c6ccd6"
 LUNAR = "linear-gradient(135deg,#ffffff 0%,#d9dee6 28%,#f4f6f9 46%,#b3bac7 72%,#eef1f5 100%)"
 # No quotes in these lists: they sit inside style='...' attributes.
-DISPLAY = "Archivo Expanded,Archivo,Arial Black,Helvetica,Arial,sans-serif"
-TEXT = "Geist,Segoe UI,Helvetica,Arial,sans-serif"
+DISPLAY = "Fraunces,Georgia,Times New Roman,serif"
+TEXT = "Source Serif 4,Georgia,Times New Roman,serif"
+UI = "Geist,Segoe UI,Helvetica,Arial,sans-serif"
 # Mail apps that load web fonts (Apple Mail, iOS) get the site's own fonts; others fall back.
-FONT_FACE = ("<style>@font-face{font-family:'Archivo Expanded';src:url(https://techbydave.com/fonts/archivo-expanded.woff) format('woff');font-weight:500 900}"
+FONT_FACE = ("<style>@font-face{font-family:Fraunces;src:url(https://techbydave.com/fonts/fraunces.woff) format('woff');font-weight:500 800}"
+             "@font-face{font-family:'Source Serif 4';src:url(https://techbydave.com/fonts/source-serif-4.woff) format('woff');font-weight:400 700}"
              "@font-face{font-family:Geist;src:url(https://techbydave.com/fonts/geist.woff) format('woff');font-weight:100 900}</style>")
 
 
@@ -241,7 +243,7 @@ def post_image(fm, body):
 
 
 def kicker(text):
-    return (f"<div style='font:600 12px/1 {DISPLAY};letter-spacing:1.5px;text-transform:uppercase;"
+    return (f"<div style='font:600 12px/1 {UI};letter-spacing:1.5px;text-transform:uppercase;"
             f"color:{TRAIL};margin:0 0 10px'>{esc(text)}</div>") if text else ""
 
 
@@ -263,7 +265,7 @@ def verdict(p):
     word, color = VERDICTS[p["verdict"]]
     line = (f" <span style='color:{INK_SOFT};font:400 15px/1.5 {TEXT}'>{esc(p['verdict_line'])}</span>"
             if p["verdict_line"] else "")
-    return (f"<p style='margin:0 0 14px;font:700 14px/1.5 {DISPLAY};color:{color}'>"
+    return (f"<p style='margin:0 0 14px;font:700 14px/1.5 {UI};color:{color}'>"
             f"<span style='display:inline-block;border:1px solid {color};border-radius:99px;padding:3px 10px;margin-right:6px'>"
             f"My verdict: {word}</span>{line}</p>")
 
@@ -281,7 +283,7 @@ def lead_story(p, label=""):
         + verdict(p)
         + f"<table role='presentation' cellpadding='0' cellspacing='0' border='0'><tr>"
           f"<td style='background:{BEACON};border-radius:99px'>"
-          f"<a href='{esc(p['url'])}' style='display:inline-block;padding:12px 22px;font:700 15px/1 {DISPLAY};"
+          f"<a href='{esc(p['url'])}' style='display:inline-block;padding:12px 22px;font:700 15px/1 {UI};"
           f"color:{ON_BEACON};text-decoration:none'>Read the story &rarr;</a></td></tr></table>"
         + "</td></tr>"
     )
@@ -299,7 +301,7 @@ def more_story(p):
         + (f"<p style='margin:0 0 10px;font:400 16px/1.55 {TEXT};color:{INK_SOFT}'>{esc(p['excerpt'])}</p>"
            if p["excerpt"] else "")
         + verdict(p)
-        + f"<a href='{esc(p['url'])}' style='font:600 14px/1 {DISPLAY};color:{TRAIL};text-decoration:none'>"
+        + f"<a href='{esc(p['url'])}' style='font:600 14px/1 {UI};color:{TRAIL};text-decoration:none'>"
           f"Read more &rarr;</a></td></tr>"
     )
 
@@ -315,7 +317,7 @@ def chip(word):
     if word not in VERDICTS:
         return ""
     label, color = VERDICTS[word]
-    return (f"<span style='display:inline-block;font:700 12px/1 {DISPLAY};letter-spacing:1px;color:#ffffff;"
+    return (f"<span style='display:inline-block;font:700 12px/1 {UI};letter-spacing:1px;color:#ffffff;"
             f"background:{color};border-radius:99px;padding:5px 9px'>{esc(label.upper())}</span>")
 
 
@@ -333,11 +335,11 @@ def verdict_check(c):
         + f"<tr><td style='padding:6px 32px 24px'>"
           f"<a href='{esc(c['url'])}' style='font:700 17px/1.35 {DISPLAY};color:{INK};text-decoration:none'>{esc(c['title'])}</a>"
           f"<table role='presentation' cellpadding='0' cellspacing='0' border='0' style='margin:14px 0 12px'><tr>"
-          f"<td style='font:600 12px/1 {DISPLAY};color:{MUTE};padding-right:8px'>THEN</td><td>{chip(c['then'])}</td>"
+          f"<td style='font:600 12px/1 {UI};color:{MUTE};padding-right:8px'>THEN</td><td>{chip(c['then'])}</td>"
           f"<td style='font:700 16px/1 {DISPLAY};color:{MUTE};padding:0 12px'>&rarr;</td>"
-          f"<td style='font:600 12px/1 {DISPLAY};color:{MUTE};padding-right:8px'>NOW</td><td>{chip(c['now'])}</td></tr></table>"
+          f"<td style='font:600 12px/1 {UI};color:{MUTE};padding-right:8px'>NOW</td><td>{chip(c['now'])}</td></tr></table>"
           f"<p style='margin:0 0 10px;font:400 16px/1.55 {TEXT};color:{INK_SOFT}'>{esc(said)} {esc(c['note'])}</p>"
-          f"<a href='{esc(SITE_URL)}/verdicts.html' style='font:600 14px/1 {DISPLAY};color:{TRAIL};text-decoration:none'>"
+          f"<a href='{esc(SITE_URL)}/verdicts.html' style='font:600 14px/1 {UI};color:{TRAIL};text-decoration:none'>"
           f"See every call I've made &rarr;</a></td></tr>"
     )
 
@@ -360,7 +362,7 @@ def deal_block(d):
         + (f"<p style='margin:0 0 10px;font:700 20px/1.2 {DISPLAY};color:{BEACON}'>{esc(d.get('price', ''))}</p>" if d.get("price") else "")
         + (f"<p style='margin:0 0 16px;font:400 16px/1.55 {TEXT};color:{INK_SOFT}'>{esc(d.get('why', ''))}</p>" if d.get("why") else "")
         + f"<a href='{esc(d['link'])}' style='display:inline-block;padding:11px 20px;border:1px solid {BEACON};border-radius:99px;"
-          f"font:700 14px/1 {DISPLAY};color:{BEACON};text-decoration:none'>See the deal &rarr;</a></td></tr>"
+          f"font:700 14px/1 {UI};color:{BEACON};text-decoration:none'>See the deal &rarr;</a></td></tr>"
     )
 
 
@@ -385,7 +387,7 @@ def desk_block(paras):
     body = "".join(f"<p style='margin:0 0 12px;font:400 17px/1.6 {TEXT};color:{INK_SOFT}'>{esc(p)}</p>" for p in paras)
     return (section_head("From Dave's desk")
             + f"<tr><td style='padding:4px 32px 10px'>{body}"
-              f"<p style='margin:4px 0 0;font:700 15px/1 {DISPLAY};color:{INK}'>Dave</p></td></tr>")
+              f"<p style='margin:4px 0 0;font:700 15px/1 {UI};color:{INK}'>Dave</p></td></tr>")
 
 
 def week_label():
@@ -425,16 +427,16 @@ def build_html(posts, checks=None, issue=None):
   <tr><td style="padding:28px 32px 26px;background:{NAVY}">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
       <td style="vertical-align:middle;padding-right:12px"><a href="{esc(SITE_URL)}/newsletter.html"><img src="{esc(SITE_URL)}/email-logo.png" width="40" height="40" alt="TechByDave" style="display:block;width:40px;height:40px;border:0"></a></td>
-      <td style="vertical-align:middle;font:600 13px/1.3 {DISPLAY};color:{SILVER}">{esc(week_label())}</td>
+      <td style="vertical-align:middle;font:600 13px/1.3 {UI};color:{SILVER}">{esc(week_label())}</td>
     </tr></table>
     <a href="{esc(SITE_URL)}/newsletter.html" style="text-decoration:none">
-      <div style="margin:22px 0 0;font:800 32px/1.05 {DISPLAY};letter-spacing:-0.8px;color:#ffffff">TechByDave <span style="color:#8a93a4">Weekly</span></div>
+      <div style="margin:22px 0 0;font:650 34px/1.05 {DISPLAY};letter-spacing:-0.5px;color:#ffffff">TechByDave <span style="color:#8a93a4">Weekly</span></div>
     </a>
     <p style="margin:12px 0 0;font:400 16px/1.55 {TEXT};color:{SILVER}">{esc(intro)}</p>
   </td></tr>
   {sections}
   <tr><td style="height:24px;line-height:24px">&nbsp;</td></tr>
-  <tr><td style="padding:24px 32px 28px;background:{NAVY};font:500 14px/1.7 {DISPLAY};color:#a8b0bd">
+  <tr><td style="padding:24px 32px 28px;background:{NAVY};font:500 14px/1.7 {UI};color:#a8b0bd">
     <a href="{esc(SITE_URL)}/" style="color:#ffffff;text-decoration:none;font-weight:700">{SITE_NAME}</a>
     &nbsp;&middot;&nbsp; <a href="{esc(SITE_URL)}/" style="color:{SILVER};text-decoration:none">{esc(SITE_URL.split('//')[-1])}</a><br>
     {socials}<br>
