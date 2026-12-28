@@ -1,0 +1,82 @@
+name: Video scripts
+
+# Writes video scripts for the dashboard's Scripts page (saved in video-scripts/):
+#   - Mondays at 5:13am Toronto: five scripts for Monday to Friday, from the week's biggest tech stories.
+#   - Right after a blog post goes live ("Publish edited drafts" starts this with mode "recent").
+#   - Any time from the dashboard or "Run workflow": week, recent, or post (with the post's slug).
+
+on:
+  schedule:
+    - cron: "13 9 * * 1"    # 5:13am Toronto in summer time (EDT, UTC-4)
+    - cron: "13 10 * * 1"   # 5:13am Toronto in winter time (EST, UTC-5)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "week, recent or post"
+        default: "week"
+        required: false
+      slug:
+        description: "The post's slug (only for mode post)"
+        default: ""
+        required: false
+      force:
+        description: "Remake this week's scripts even if they exist (true/false)"
+        default: "false"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: video-scripts
+  cancel-in-progress: false
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only run the cron that matches Toronto's current UTC offset
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          OFFSET=$(TZ=America/Toronto date +%z)
+          RUN=false
+          if [ "$EVENT" != "schedule" ]; then
+            RUN=true
+          elif [ "$OFFSET" = "-0400" ] && [ "$SCHEDULE" = "13 9 * * 1" ]; then
+            RUN=true
+          elif [ "$OFFSET" = "-0500" ] && [ "$SCHEDULE" = "13 10 * * 1" ]; then
+            RUN=true
+          fi
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Write the scripts
+        if: steps.gate.outputs.run == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODE: ${{ github.event.inputs.mode || 'week' }}
+          SLUG: ${{ github.event.inputs.slug }}
+          FORCE: ${{ github.event.inputs.force || 'false' }}
+        run: |
+          pip install anthropic
+          case "$MODE" in
+            week|recent) python scripts/generate_video_scripts.py "$MODE" ;;
+            post) python scripts/generate_video_scripts.py post "$SLUG" ;;
+            *) echo "Unknown mode $MODE"; exit 1 ;;
+          esac
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add video-scripts
+          git diff --cached --quiet && { echo "No new scripts."; exit 0; }
+          git commit -m "Video scripts ($MODE)"
+          git push || (git pull --rebase && git push)
