@@ -974,6 +974,25 @@ header.site-head .bar{padding:6px 8px 6px 10px;max-width:none}
 .hero p.sub{color:#a8b0bd;font-size:1.1rem}
 .hero-tag{color:#c6ccd6}
 
+/* Light mode: white frosted menu bar and a white top section; dark mode keeps the navy versions above */
+html[data-theme="light"] header.site-head{--ink:#0a1124;--mute:#4a5266;--panel:#eceef2;--line:#dfe2e8;--trail:#1c2a52;
+  background:rgba(255,255,255,.86);box-shadow:0 14px 34px rgba(10,17,36,.10),inset 0 0 0 1px rgba(10,17,36,.06)}
+html[data-theme="light"] .brand,html[data-theme="light"] .brand .bn{color:#0a1124}
+html[data-theme="light"] #theme-toggle{background:#eceef2;color:#1c2a52}
+html[data-theme="light"] .nl-btn,html[data-theme="light"] .nl-btn:hover{background:#0a1124;color:#fff}
+html[data-theme="light"] .search-btn{color:#1c2a52}
+html[data-theme="light"] .burger[aria-expanded="true"]{color:#0a1124}
+html[data-theme="light"] .drawer{--panel:#ffffff;--ink:#0a1124;--mute:#4a5266;--line:#dfe2e8;--trail:#1c2a52;color:#0a1124}
+html[data-theme="light"] .hero{color-scheme:light;--bg:#ffffff;--panel:#eceef2;--line:#dfe2e8;--ink:#0a1124;--ink-soft:#2a3a68;--mute:#4a5266;--trail:#1c2a52;--beacon:#0a1124;
+  background:#ffffff;color:#0a1124;box-shadow:0 1px 0 #dfe2e8}
+html[data-theme="light"] .hero h1{background:linear-gradient(135deg,#0a1124 0%,#1c2a52 60%,#2a3a68 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] .hero p.sub{color:#4a5266}
+html[data-theme="light"] .hero-tag{color:#2a3a68}
+/* "Wait" verdicts: silver chip with navy text in light mode (navy-on-navy was unreadable) */
+html[data-theme="light"] .v-wait{--vc:#c6ccd6}
+html[data-theme="light"] .v-wait .side-verdict b,html[data-theme="light"] .side-verdict.v-wait b{color:#1c2a52}
+html[data-theme="light"] .nl-v--wait{color:#1c2a52;border-color:#c6ccd6}
+
 /* cards and pills */
 .thumb{border-radius:22px;border:0;box-shadow:0 1px 0 var(--line)}
 .pill{border:0;background:rgba(10,17,36,.82);color:#eceef2;backdrop-filter:blur(8px)}
