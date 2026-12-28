@@ -521,8 +521,8 @@ CSS = """
 :root{
   --bg:#0a1124; --panel:#131d3b; --line:#1f2c55; --ink:#eceef2; --ink-soft:#c6ccd6; --mute:#8a93a4;
   --trail:#c6ccd6; --beacon:#eef1f5; --on-beacon:#0a1124; --code:#0e1630; color-scheme:dark;
-  --display:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; --text:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --disp:"Archivo Cond",Inter,sans-serif;
+  --display:"Archivo Expanded","Arial Black",system-ui,sans-serif; --text:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --disp:"Archivo Expanded","Arial Black",sans-serif; --ui:Geist,system-ui,sans-serif;
   --lunar:linear-gradient(135deg,#ffffff 0%,#d9dee6 28%,#f4f6f9 46%,#b3bac7 72%,#eef1f5 100%);
   --ease:cubic-bezier(.16,1,.3,1);
 }
@@ -926,10 +926,20 @@ footer.site-foot .sp{flex:1}
 }
 """
 
-# Brass Awning look (Dec 2026): midnight navy + lunar silver, Inter + Archivo Condensed.
+# Brass Awning look (Dec 2026): midnight navy + lunar silver, Archivo Expanded headlines + Geist text.
 CSS = CSS.replace("font:800 ", "font:600 ").replace("font-weight:800", "font-weight:600")
+import re as _re
+def _small_to_ui(m):
+    size=m.group(2)
+    try:
+        v=float(size[:-3]) if size.endswith('rem') else (float(size[:-2])/16 if size.endswith('px') else 2)
+    except ValueError:
+        v=2
+    return m.group(0).replace('var(--display)','var(--ui)') if v<0.98 else m.group(0)
+CSS = _re.sub(r'font:(\d{3}) ([\d.]+(?:rem|px))(?:/[\d.]+)? var\(--display\)', _small_to_ui, CSS)
 CSS += """
-@font-face{font-family:"Archivo Cond";src:url("/fonts/archivo-cond.woff") format("woff");font-weight:700 900;font-stretch:62% 100%;font-display:swap}
+@font-face{font-family:"Archivo Expanded";src:url("/fonts/archivo-expanded.woff") format("woff");font-weight:500 900;font-display:swap}
+@font-face{font-family:Geist;src:url("/fonts/geist.woff") format("woff");font-weight:100 900;font-display:swap}
 body{font-size:1.0625rem;line-height:1.65;letter-spacing:-.005em}
 .post-body{font-size:1.0625rem;line-height:1.75}
 .post-body p,.post-body li{color:var(--ink-soft)}
@@ -942,7 +952,7 @@ header.site-head{--ink:#eceef2;--mute:#a8b0bd;--panel:rgba(255,255,255,.06);--li
   background:rgba(10,17,36,.9);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
   box-shadow:0 18px 40px rgba(6,11,25,.28),inset 0 0 0 1px rgba(255,255,255,.07)}
 header.site-head .bar{padding:6px 8px 6px 10px;max-width:none}
-.brand{font:600 1.05rem/1 var(--display);letter-spacing:-.02em;gap:.55rem;color:#fff}
+.brand{font:600 1.05rem/1 var(--ui);letter-spacing:-.01em;gap:.55rem;color:#fff}
 .brand{padding-left:6px}
 .brand .lens-d{height:30px;width:auto;display:block}
 .brand .lens-d circle{transition:transform .5s var(--ease);transform-origin:46px 50px}
@@ -958,7 +968,7 @@ header.site-head .bar{padding:6px 8px 6px 10px;max-width:none}
 /* navy hero band with rounded bottom, like brassawning.com */
 .hero{color-scheme:dark;--bg:#0a1124;--panel:#131d3b;--line:#1f2c55;--ink:#fff;--ink-soft:#c6ccd6;--mute:#a8b0bd;--trail:#c6ccd6;--beacon:#eef1f5;
   background:#0a1124;color:#fff;border:0;margin:-74px 12px 0;padding-top:74px;border-radius:0 0 32px 32px}
-.hero h1{font:800 clamp(3.2rem,11vw,8.4rem)/.86 var(--disp);font-stretch:68%;text-transform:uppercase;letter-spacing:.005em;max-width:12ch;
+.hero h1{font:800 clamp(2.5rem,6.6vw,5.4rem)/.98 var(--disp);letter-spacing:-.025em;max-width:14ch;
   background:var(--lunar);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero h1 .c{color:transparent}
 .hero p.sub{color:#a8b0bd;font-size:1.1rem}
@@ -967,8 +977,10 @@ header.site-head .bar{padding:6px 8px 6px 10px;max-width:none}
 /* cards and pills */
 .thumb{border-radius:22px;border:0;box-shadow:0 1px 0 var(--line)}
 .pill{border:0;background:rgba(10,17,36,.82);color:#eceef2;backdrop-filter:blur(8px)}
-.sec-title,.page-head h1,.post-title,.nl-page__title{letter-spacing:-.04em;font-weight:600}
-.post-title{font-size:clamp(2.2rem,5.2vw,3.5rem);line-height:1.02}
+.sec-title,.page-head h1,.post-title,.nl-page__title{letter-spacing:-.025em;font-weight:800}
+.post-title{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.06}
+.story h2,.story h3,.feed h3,.post-body h2,.post-body h3{letter-spacing:-.02em;font-weight:700}
+.pill,.nl-btn,.price-btn,.newsletter-form button,.topic-strip a,.tags-row a,.vt-filter button,nav a,.toc,.meta,.byline,.post-meta,.kicker{font-family:var(--ui)}
 .price-btn,.newsletter-form button[type="submit"],.share-btn:hover{border-radius:999px;background:var(--lunar);color:#0a1124;box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(10,17,36,.12)}
 html[data-theme="light"] .price-btn,html[data-theme="light"] .newsletter-form button[type="submit"],html[data-theme="light"] .share-btn:hover{background:#0a1124;color:#fff;box-shadow:0 10px 24px rgba(10,17,36,.22)}
 .newsletter-form input[type="email"]{border-radius:999px;padding:.85rem 1.2rem}
@@ -1613,10 +1625,8 @@ def render_page(*, title, description, canonical, prefix="", body, hero="", main
 <link rel="manifest" href="{prefix}manifest.webmanifest"/>
 {head_extra}
 <script>{THEME_BOOT}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="stylesheet" href="{FONTS_URL}" media="print" onload="this.media='all'"/>
-<noscript><link rel="stylesheet" href="{FONTS_URL}"/></noscript>
+<link rel="preload" href="/fonts/geist.woff" as="font" type="font/woff" crossorigin/>
+<link rel="preload" href="/fonts/archivo-expanded.woff" as="font" type="font/woff" crossorigin/>
 <style>{CSS}</style>
 {_analytics_snippet()}
 </head>
