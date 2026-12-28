@@ -209,13 +209,12 @@ TRAIL, BEACON, ON_BEACON = "#2a3a68", "#0a1124", "#ffffff"
 NAVY, SILVER = "#0a1124", "#c6ccd6"
 LUNAR = "linear-gradient(135deg,#ffffff 0%,#d9dee6 28%,#f4f6f9 46%,#b3bac7 72%,#eef1f5 100%)"
 # No quotes in these lists: they sit inside style='...' attributes.
-DISPLAY = "Fraunces,Georgia,Times New Roman,serif"
-TEXT = "Source Serif 4,Georgia,Times New Roman,serif"
-UI = "Geist,Segoe UI,Helvetica,Arial,sans-serif"
+DISPLAY = "Plus Jakarta Sans,Segoe UI,Helvetica,Arial,sans-serif"
+TEXT = "Literata,Georgia,Times New Roman,serif"
+UI = "Plus Jakarta Sans,Segoe UI,Helvetica,Arial,sans-serif"
 # Mail apps that load web fonts (Apple Mail, iOS) get the site's own fonts; others fall back.
-FONT_FACE = ("<style>@font-face{font-family:Fraunces;src:url(https://techbydave.com/fonts/fraunces.woff) format('woff');font-weight:500 800}"
-             "@font-face{font-family:'Source Serif 4';src:url(https://techbydave.com/fonts/source-serif-4.woff) format('woff');font-weight:400 700}"
-             "@font-face{font-family:Geist;src:url(https://techbydave.com/fonts/geist.woff) format('woff');font-weight:100 900}</style>")
+FONT_FACE = ("<style>@font-face{font-family:'Plus Jakarta Sans';src:url(https://techbydave.com/fonts/plus-jakarta-sans.woff) format('woff');font-weight:400 800}"
+             "@font-face{font-family:Literata;src:url(https://techbydave.com/fonts/literata.woff) format('woff');font-weight:400 700}</style>")
 
 
 def esc(s):
@@ -431,7 +430,7 @@ def build_html(posts, checks=None, issue=None):
       <td style="vertical-align:middle;font:600 13px/1.3 {UI};color:{SILVER}">{esc(week_label())}</td>
     </tr></table>
     <a href="{esc(SITE_URL)}/newsletter.html" style="text-decoration:none">
-      <div style="margin:22px 0 0;font:650 34px/1.05 {DISPLAY};letter-spacing:-0.5px;color:#ffffff">TechByDave <span style="color:#8a93a4">Weekly</span></div>
+      <div style="margin:22px 0 0;font:800 32px/1.05 {DISPLAY};letter-spacing:-1px;color:#ffffff">TechByDave <span style="color:#8a93a4">Weekly</span></div>
     </a>
     <p style="margin:12px 0 0;font:400 16px/1.55 {TEXT};color:{SILVER}">{esc(intro)}</p>
   </td></tr>
