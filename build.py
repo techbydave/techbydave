@@ -1846,7 +1846,10 @@ def article_schema(meta, url):
         "datePublished": published,
         "dateModified": _modified(meta, published),
         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
-        "author": [{"@type": "Person", "name": meta.get("author", AUTHOR_NAME), "url": f"{base}/about.html"}],
+        "author": [{"@type": "Person", "@id": f"{base}/about.html#dave", "name": meta.get("author", AUTHOR_NAME),
+                    "url": f"{base}/about.html", "jobTitle": "Tech reviewer", "sameAs": [u for _, u in SOCIAL_LINKS]}],
+        "isPartOf": {"@id": base + "/#website"},
+        "inLanguage": "en",
         "publisher": {"@type": "Organization", "name": SITE_TITLE, "url": base + "/",
                       "logo": {"@type": "ImageObject", "url": f"{base}/icon-512.png", "width": 512, "height": 512}},
     }
@@ -1855,7 +1858,23 @@ def article_schema(meta, url):
         data["image"] = [fix_images(img, base + "/")]
     if meta.get("tags"):
         data["keywords"] = [t.strip() for t in meta["tags"].split(",") if t.strip()]
-    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    # The verdict up front, so search engines and AI answers can quote it directly
+    word = meta.get("verdict", "").strip().upper()
+    line = meta.get("verdict_line", "").strip()
+    if word in VERDICT_WORDS:
+        data["abstract"] = f"TechByDave verdict: {word.title()}." + (f" {line}" if line else "")
+    topics = topics_for(meta)
+    if topics:
+        data["articleSection"] = topics[0][0]
+    crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": base + "/"}]
+    if topics:
+        crumbs.append({"@type": "ListItem", "position": 2, "name": topics[0][0], "item": f"{base}/topics/{topics[0][1]}.html"})
+    crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": meta["title"][:110], "item": url})
+    graph = {"@context": "https://schema.org", "@graph": [
+        {k: v for k, v in data.items() if k != "@context"},
+        {"@type": "BreadcrumbList", "itemListElement": crumbs},
+    ]}
+    payload = json.dumps(graph, ensure_ascii=False).replace("</", "<\\/")
     return f'<script type="application/ld+json">{payload}</script>'
 
 
@@ -2551,6 +2570,26 @@ def build():
             description=html.escape("A free email every Sunday: the week's biggest tech stories in five minutes, "
                                     "with Dave's honest verdict on each: worth it, wait or skip."),
             canonical=f"{base}/newsletter.html", body=nl_body, signup=False))
+
+    # ---- llms.txt: a plain-text map of the site for AI search tools (ChatGPT, Perplexity, Gemini, Claude) ----
+    indexed = [m for m in posts if in_google(m)]
+    lines = [f"# {SITE_TITLE}", "",
+             f"> {SITE_TITLE} (Tech by Dave) is an independent consumer-tech blog by Dave in Toronto. "
+             "Every review ends in a plain verdict: Buy, Wait or Skip, based on price, real use and cheaper alternatives. "
+             "Review units are disclosed in the post, and brands never pay for a verdict.", "",
+             "## About", "",
+             f"- [About Dave]({base}/about.html): who writes the site and how products are tested",
+             f"- [Editorial policy]({base}/editorial-policy.html): how verdicts are made, corrections and disclosures",
+             f"- [Verdict tracker]({base}/verdicts.html): every Buy, Wait or Skip call and how it held up",
+             f"- [TechByDave Weekly]({base}/newsletter.html): free Sunday newsletter", "",
+             "## Latest verdicts", ""]
+    for m in indexed[:60]:
+        w = m.get("verdict", "").strip().upper()
+        note = (f"{w.title()}. " if w in VERDICT_WORDS else "") + (m.get("verdict_line") or m.get("snippet") or "").strip()
+        lines.append(f"- [{m['title']}]({base}/posts/{m['slug']}.html): {note}")
+    lines += ["", "## Follow", ""] + [f"- {label}: {u}" for label, u in SOCIAL_LINKS]
+    with open(os.path.join(DIST_DIR, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
 
     # ---- search index, app manifest ----
     with open(os.path.join(DIST_DIR, "search.json"), "w", encoding="utf-8") as f:
