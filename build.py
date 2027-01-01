@@ -1907,7 +1907,7 @@ def article_schema(meta, url):
     line = meta.get("verdict_line", "").strip()
     if word in VERDICT_WORDS:
         data["abstract"] = f"TechByDave verdict: {word.title()}." + (f" {line}" if line else "")
-    topics = topics_for(meta)
+    topics = sorted(topics_for(meta), key=lambda t: t[1] in ("deals", "apple"))  # product category before Deals/Apple
     if topics:
         data["articleSection"] = topics[0][0]
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": base + "/"}]
