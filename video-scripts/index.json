@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T15:33:48-05:00",
+  "updated": "2027-01-01T14:26:28-05:00",
   "weeks": [
     {
       "kind": "week",
@@ -16,5 +16,17 @@
       ]
     }
   ],
-  "posts": []
+  "posts": [
+    {
+      "kind": "post",
+      "id": "nothing-phone-4c-price-and-release-us-availability",
+      "file": "posts/nothing-phone-4c-price-and-release-us-availability.json",
+      "made": "2027-01-01T14:26:28-05:00",
+      "post_title": "Nothing Phone (4c) Price and Release: US Availability?",
+      "post_url": "https://techbydave.com/posts/nothing-phone-4c-price-and-release-us-availability.html",
+      "titles": [
+        "Nothing Phone (4c): 4GB RAM for $250? Skip"
+      ]
+    }
+  ]
 }

@@ -1,0 +1,112 @@
+{
+  "kind": "post",
+  "made": "2027-01-01T14:26:28-05:00",
+  "post_title": "Nothing Phone (4c) Price and Release: US Availability?",
+  "post_url": "https://techbydave.com/posts/nothing-phone-4c-price-and-release-us-availability.html",
+  "scripts": [
+    {
+      "title": "Nothing Phone (4c): 4GB RAM for $250? Skip",
+      "format": "On-camera or faceless Short",
+      "length_seconds": 45,
+      "topic": "Nothing Phone (4c) price, specs and US availability",
+      "verdict": "SKIP",
+      "hook": "Nothing's new phone costs $250 and only has 4GB of RAM.",
+      "lines": [
+        {
+          "time": "0-3s",
+          "say": "Nothing's new phone costs $250 and only has 4GB of RAM.",
+          "on_screen": "$250. 4GB RAM.",
+          "shot": "Talking head, quick zoom-in. Price and RAM text pop on screen."
+        },
+        {
+          "time": "3-7s",
+          "say": "It's the Nothing Phone (4c). The price is $250 US, or 23,999 rupees in India.",
+          "on_screen": "$250 USD",
+          "shot": "Product render of Phone (4c) with price text next to it."
+        },
+        {
+          "time": "7-12s",
+          "say": "The good stuff first. 6.67-inch, 120 hertz display. A 50 megapixel main camera. And a headphone jack.",
+          "on_screen": "Headphone jack",
+          "shot": "B-roll of the spec sheet, highlight display, camera and headphone jack in turn."
+        },
+        {
+          "time": "12-17s",
+          "say": "The chip is a MediaTek Dimensity 6300. Storage is 128 gigs. And then there's that 4 gigs of RAM.",
+          "on_screen": "Dimensity 6300",
+          "shot": "Spec sheet screenshot, circle the RAM line in red."
+        },
+        {
+          "time": "17-22s",
+          "say": "What got cut? The see-through back with the Glyph lights. This one doesn't get that design.",
+          "on_screen": "No Glyph back",
+          "shot": "Photo of a classic transparent Nothing phone, then a cross over it."
+        },
+        {
+          "time": "22-27s",
+          "say": "Software is Android 16, but only two years of OS updates. That's short for a brand new phone.",
+          "on_screen": "2 years of updates",
+          "shot": "Talking head with the text popping on screen."
+        },
+        {
+          "time": "27-33s",
+          "say": "The Phone (4b) came out in September and has 6 gigs of RAM. I'd pay a little more for that one. I could change my mind after hands-on time.",
+          "on_screen": "4b: 6GB RAM",
+          "shot": "Side-by-side graphic: 4c 4GB vs 4b 6GB."
+        },
+        {
+          "time": "33-38s",
+          "say": "Want something cheaper? I'd look at the CMF Phone 2 Pro.",
+          "on_screen": "CMF Phone 2 Pro",
+          "shot": "Product photo of CMF Phone 2 Pro."
+        },
+        {
+          "time": "38-42s",
+          "say": "US or Canada? Nothing hasn't confirmed either yet.",
+          "on_screen": "US/Canada: not confirmed",
+          "shot": "Talking head, maps or flag icons with a question mark."
+        },
+        {
+          "time": "42-45s",
+          "say": "My verdict: skip. It's okay if you mostly just text and call. But $250 for 4 gigs of RAM? That's why this one's a skip.",
+          "on_screen": "SKIP",
+          "shot": "Talking head, big red SKIP stamp. Cut back to the $250 and 4GB text so it loops into the hook."
+        }
+      ],
+      "caption_keywords": [
+        "$250",
+        "4GB RAM",
+        "Nothing Phone (4c)",
+        "SKIP",
+        "Phone (4b)",
+        "CMF Phone 2 Pro",
+        "Android 16",
+        "headphone jack"
+      ],
+      "title_options": [
+        "Nothing Phone (4c): $250 for 4GB RAM?",
+        "Nothing Phone (4c) Is a Skip. Here's Why",
+        "Nothing Phone (4c) vs 4b: Pay More"
+      ],
+      "hashtags": [
+        "techbydave",
+        "nothingphone",
+        "nothingphone4c",
+        "budgetphone",
+        "androidphone",
+        "techverdict"
+      ],
+      "pinned_comment": "Would you buy a $250 phone with 4GB of RAM, or pay more for the 4b? Full breakdown on techbydave.com",
+      "description": "Nothing's Phone (4c) is reported at $250 USD with a Dimensity 6300 chip and just 4GB of RAM. Here's what it has, what got cut, and why my verdict is SKIP. Full breakdown on techbydave.com.",
+      "post_slug": "nothing-phone-4c-price-and-release-us-availability",
+      "sources": [
+        "9to5Google (https://9to5google.com/2026/12/28/nothing-phone-4c-specs-price/)",
+        "Digital Trends (https://www.digitaltrends.com/phones/nothing-phone-4c-arrives-with-a-fresh-look-a-headphone-jack-and-a-budget-price/)",
+        "Android Police (https://www.androidpolice.com/nothing-phone-4c-price-release-date/)",
+        "Gadget Hacks (https://smartphones.gadgethacks.com/news/nothing-phone-4c-specs-headphone-jack-returns-ram-cut/)",
+        "PhoneArena (https://www.phonearena.com/news/nothing-phone-4c-official-specs-features-original-dual-camera-design-price-release-date_id185816)",
+        "TechByDave blog post: https://techbydave.com/posts/nothing-phone-4c-price-and-release-us-availability.html"
+      ]
+    }
+  ]
+}
