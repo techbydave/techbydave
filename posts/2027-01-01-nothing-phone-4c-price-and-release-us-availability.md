@@ -8,6 +8,7 @@ snippet: The Nothing Phone (4c) costs ₹23,999 (about $250) and goes on sale in
 verdict: SKIP
 verdict_line: Skip it unless you're in India and want a headphone jack; 4GB RAM and a 720p LCD are weak, and there's no US or Canada release.
 image: nothing-phone-4c-price-and-release-us-availability-mydbj928.jpg
+published: 2027-01-01T14:25:49-05:00
 ---
 Nothing is yet to release a device that would take over the field of budget phones and wave of new tech yet to be release by the company
 
