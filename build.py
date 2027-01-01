@@ -746,6 +746,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .page-head h1{font:800 clamp(2rem,5vw,3rem)/1.05 var(--display);letter-spacing:-.035em}
 .page-head p{margin-top:.6rem;color:var(--mute);font-size:1.05rem}
 .page-head .topic-strip{margin-top:1.2rem}
+.topic-tips{margin:2.6rem 0 1rem;padding:1.4rem 1.6rem;border:1px solid var(--line);border-radius:18px;background:var(--panel);max-width:80ch}
+.topic-tips h2{font:800 1.3rem/1.2 var(--display);letter-spacing:-.02em;margin-bottom:.7rem}
+.topic-tips ul{padding-left:1.2rem;display:grid;gap:.55rem;color:var(--ink-soft);font-size:1rem;line-height:1.6}
 .page-head .topic-intro{max-width:70ch;color:var(--mute);font-size:1rem;line-height:1.65}
 .home-intro{margin:2.2rem 0 .6rem;padding:1.4rem 1.6rem;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(255,255,255,.03)}
 .home-intro h2{font:800 1.35rem/1.2 var(--display);letter-spacing:-.02em;margin-bottom:.5rem}
@@ -1744,6 +1747,47 @@ TOPIC_INTROS = {
 }
 
 
+# "Before you buy" checklist under each topic's posts: practical, evergreen advice so the page stands on its own.
+TOPIC_TIPS = {
+    "phones": ["Check how many years of software updates it gets. Five or more is the bar now, and it decides how long the phone stays safe to use.",
+               "Compare it with last year's model. The price usually drops a lot when a new one launches, and the changes are often small.",
+               "Look at the Canadian or US price, not the launch-event price in another country, and make sure the bands work on your carrier."],
+    "audio": ["Try the fit if you can. Comfort and seal matter more to sound and noise cancelling than any spec.",
+              "Check which codecs your phone supports. LDAC or aptX only help if both ends have them.",
+              "Headphones go on sale often. If it isn't a record low, waiting a few weeks usually saves money."],
+    "smart-home": ["Add up the subscription. A cheap doorbell or camera can cost more than a pricier one after two years of fees.",
+                   "Pick one ecosystem (Apple Home, Google Home or Alexa) and check the device works with it, ideally through Matter.",
+                   "Check what still works offline or if the company shuts the service down."],
+    "wearables": ["Read the real battery life with the always-on screen and GPS turned on, not the best-case number.",
+                  "Check which features need a monthly subscription, especially sleep and health scores.",
+                  "Make sure it fully works with your phone. Some watches lose features on iPhone or Android."],
+    "computers": ["Buy enough memory. 16GB is the sensible minimum now, and most laptops can't be upgraded later.",
+                  "Match the chip to what you actually do. Email and school don't need the top tier.",
+                  "Check the return window and try the keyboard and screen in a store if you can."],
+    "gaming": ["Check which games and accessories carry over from what you already own.",
+               "Bundles and price drops come often after launch. Waiting usually pays unless a game you want is exclusive.",
+               "For handhelds and VR, read battery life and comfort reviews, not just performance."],
+    "tvs-monitors": ["Pick the size for your room first. Sit about 1.2 to 1.5 times the screen size away.",
+                     "OLED is best in a dark room. In a bright room, a bright mini-LED often looks better.",
+                     "Last year's model on sale is often 90% of the picture for much less."],
+    "apple": ["Apple rarely discounts much, so timing matters. Check if a new model is due before you buy.",
+              "Apple's own refurbished store comes with the same warranty and saves real money.",
+              "Storage can't be upgraded later, so buy the size you'll need for the years you plan to keep it."],
+    "deals": ["Check the price history. A \"deal\" at the usual price isn't a deal.",
+              "Compare with the current model. A big discount on an old version can still be worse value.",
+              "Prices change fast, so check the date on the post and confirm the price before you buy."],
+}
+
+
+def render_topic_tips(slug, name):
+    tips = TOPIC_TIPS.get(slug)
+    if not tips:
+        return ""
+    items = "".join(f"<li>{html.escape(t)}</li>" for t in tips)
+    return (f'<section class="topic-tips"><h2>Before you buy {html.escape(name.lower())}</h2>'
+            f'<ul>{items}</ul></section>')
+
+
 def render_topic_intro(slug):
     text = TOPIC_INTROS.get(slug)
     return f'<p class="topic-intro">{html.escape(text)}</p>' if text else ""
@@ -2191,7 +2235,7 @@ def render_verdict_tracker(posts, base):
     </section>
     <script>{TRACKER_JS}</script>"""
     return render_page(
-        title=html.escape(f"Verdict Tracker: Every Buy, Wait or Skip Call, Re-checked \u00b7 {SITE_TITLE}"),
+        title=html.escape(f"Verdict Tracker: Every Buy, Wait or Skip Call \u00b7 {SITE_TITLE}"),
         description=html.escape(f"Every {SITE_TITLE} verdict and how it held up: which buy, wait and skip calls still "
                                 f"stand, and which changed after price drops and reviews."),
         canonical=f"{base}/verdicts.html",
@@ -2621,7 +2665,8 @@ def build():
       {render_topic_intro(slug)}
       {render_topic_strip("../", slug)}
     </header>
-    <div class="topic-grid">{cards}</div>"""
+    <div class="topic-grid">{cards}</div>
+    {render_topic_tips(slug, name)}"""
         page = render_page(
             title=html.escape(TOPIC_TITLES.get(slug, f"{name}: Is It Worth It? \u00b7 {SITE_TITLE}")),
             description=html.escape(f"Every {SITE_TITLE} post on {name.lower()}: honest buy, wait or skip verdicts, "
