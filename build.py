@@ -611,16 +611,6 @@ nav.site-nav a:hover{color:var(--ink)}
 .drawer-small a:hover{color:var(--ink)}
 
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 55% at 88% 0%,color-mix(in srgb,var(--trail) 14%,transparent),transparent 70%)}
-.lens{position:absolute;z-index:1;top:-9rem;right:-14rem;width:min(62rem,120vw);height:auto;color:var(--trail);opacity:.22;pointer-events:none}
-html[data-theme="light"] .lens{opacity:.16}
-.lens-scale{transform-origin:500px 500px;transform:rotate(var(--turn,0deg));transition:transform .4s var(--ease)}
-.lens-iris{transform-origin:500px 500px;animation:iris 1.8s .2s var(--ease) both}
-@keyframes iris{from{transform:rotate(-38deg) scale(.55);opacity:0}to{transform:none;opacity:1}}
-.lens-glint{opacity:.7}
-.lens-dot{fill:var(--beacon)}
-@media (max-width:700px){.lens{top:-6rem;right:-10rem;width:42rem}}
-@media (prefers-reduced-motion:reduce){.lens-iris{animation:none}.lens-scale{transition:none}}
 .hero .in{position:relative;z-index:2;padding-top:2.5rem;padding-bottom:3.5rem}
 .hero h1{font:800 clamp(2.8rem,9vw,6.6rem)/.95 var(--display);letter-spacing:-.045em;max-width:9ch}
 .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-right:.22em}
@@ -1144,7 +1134,7 @@ COMMON_JS = """
 })();
 """
 
-# Homepage only: headline entrance and the lens ring (focus scale turns as you scroll).
+# Homepage only: headline entrance.
 HERO_JS = """
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1156,12 +1146,6 @@ HERO_JS = """
       wd.split('').forEach(function(ch){var c=document.createElement('span'); c.className='c'; c.style.setProperty('--i',n++); c.textContent=ch; w.appendChild(c);});
       h.appendChild(w); h.appendChild(document.createTextNode(' '));
     });
-  }
-  var lens=document.getElementById('lens');
-  if(lens&&!reduce){
-    var ticking=false;
-    var turn=function(){ticking=false; lens.style.setProperty('--turn',(Math.min(scrollY,1600)*0.06).toFixed(2)+'deg');};
-    addEventListener('scroll',function(){ if(!ticking){ticking=true; requestAnimationFrame(turn);} },{passive:true});
   }
 })();
 """
@@ -1924,17 +1908,6 @@ def render_home_body(posts):
 def render_hero(posts):
     return f"""
 <section class="hero" id="hero">
-  <svg class="lens" id="lens" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
-    <defs><radialGradient id="lensGlass" cx="42%" cy="38%" r="62%"><stop offset="0" stop-color="currentColor" stop-opacity=".16"/><stop offset=".55" stop-color="currentColor" stop-opacity=".04"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>
-    <circle cx="500" cy="500" r="330" fill="url(#lensGlass)"/>
-    <g class="lens-scale"><circle cx="500" cy="500" r="484" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M936.0 500.0L966.0 500.0M935.4 522.8L951.4 523.7M933.6 545.6L949.5 547.2M930.6 568.2L946.4 570.7M926.5 590.6L942.1 594.0M921.1 612.8L950.1 620.6M914.7 634.7L929.9 639.7M907.0 656.2L922.0 662.0M898.3 677.3L912.9 683.8M888.5 697.9L902.7 705.2M877.6 718.0L903.6 733.0M865.7 737.5L879.1 746.2M852.7 756.3L865.7 765.7M838.8 774.4L851.3 784.5M824.0 791.7L835.9 802.4M808.3 808.3L829.5 829.5M791.7 824.0L802.4 835.9M774.4 838.8L784.5 851.3M756.3 852.7L765.7 865.7M737.5 865.7L746.2 879.1M718.0 877.6L733.0 903.6M697.9 888.5L705.2 902.7M677.3 898.3L683.8 912.9M656.2 907.0L662.0 922.0M634.7 914.7L639.7 929.9M612.8 921.1L620.6 950.1M590.6 926.5L594.0 942.1M568.2 930.6L570.7 946.4M545.6 933.6L547.2 949.5M522.8 935.4L523.7 951.4M500.0 936.0L500.0 966.0M477.2 935.4L476.3 951.4M454.4 933.6L452.8 949.5M431.8 930.6L429.3 946.4M409.4 926.5L406.0 942.1M387.2 921.1L379.4 950.1M365.3 914.7L360.3 929.9M343.8 907.0L338.0 922.0M322.7 898.3L316.2 912.9M302.1 888.5L294.8 902.7M282.0 877.6L267.0 903.6M262.5 865.7L253.8 879.1M243.7 852.7L234.3 865.7M225.6 838.8L215.5 851.3M208.3 824.0L197.6 835.9M191.7 808.3L170.5 829.5M176.0 791.7L164.1 802.4M161.2 774.4L148.7 784.5M147.3 756.3L134.3 765.7M134.3 737.5L120.9 746.2M122.4 718.0L96.4 733.0M111.5 697.9L97.3 705.2M101.7 677.3L87.1 683.8M93.0 656.2L78.0 662.0M85.3 634.7L70.1 639.7M78.9 612.8L49.9 620.6M73.5 590.6L57.9 594.0M69.4 568.2L53.6 570.7M66.4 545.6L50.5 547.2M64.6 522.8L48.6 523.7M64.0 500.0L34.0 500.0M64.6 477.2L48.6 476.3M66.4 454.4L50.5 452.8M69.4 431.8L53.6 429.3M73.5 409.4L57.9 406.0M78.9 387.2L49.9 379.4M85.3 365.3L70.1 360.3M93.0 343.8L78.0 338.0M101.7 322.7L87.1 316.2M111.5 302.1L97.3 294.8M122.4 282.0L96.4 267.0M134.3 262.5L120.9 253.8M147.3 243.7L134.3 234.3M161.2 225.6L148.7 215.5M176.0 208.3L164.1 197.6M191.7 191.7L170.5 170.5M208.3 176.0L197.6 164.1M225.6 161.2L215.5 148.7M243.7 147.3L234.3 134.3M262.5 134.3L253.8 120.9M282.0 122.4L267.0 96.4M302.1 111.5L294.8 97.3M322.7 101.7L316.2 87.1M343.8 93.0L338.0 78.0M365.3 85.3L360.3 70.1M387.2 78.9L379.4 49.9M409.4 73.5L406.0 57.9M431.8 69.4L429.3 53.6M454.4 66.4L452.8 50.5M477.2 64.6L476.3 48.6M500.0 64.0L500.0 34.0M522.8 64.6L523.7 48.6M545.6 66.4L547.2 50.5M568.2 69.4L570.7 53.6M590.6 73.5L594.0 57.9M612.8 78.9L620.6 49.9M634.7 85.3L639.7 70.1M656.2 93.0L662.0 78.0M677.3 101.7L683.8 87.1M697.9 111.5L705.2 97.3M718.0 122.4L733.0 96.4M737.5 134.3L746.2 120.9M756.3 147.3L765.7 134.3M774.4 161.2L784.5 148.7M791.7 176.0L802.4 164.1M808.3 191.7L829.5 170.5M824.0 208.3L835.9 197.6M838.8 225.6L851.3 215.5M852.7 243.7L865.7 234.3M865.7 262.5L879.1 253.8M877.6 282.0L903.6 267.0M888.5 302.1L902.7 294.8M898.3 322.7L912.9 316.2M907.0 343.8L922.0 338.0M914.7 365.3L929.9 360.3M921.1 387.2L950.1 379.4M926.5 409.4L942.1 406.0M930.6 431.8L946.4 429.3M933.6 454.4L949.5 452.8M935.4 477.2L951.4 476.3" stroke="currentColor" stroke-width="2"/></g>
-    <circle cx="500" cy="500" r="412" fill="none" stroke="currentColor" stroke-width="16" stroke-opacity=".45"/>
-    <circle cx="500" cy="500" r="372" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <circle cx="500" cy="500" r="330" fill="none" stroke="currentColor" stroke-width="3"/>
-    <g class="lens-iris"><path d="M500.0 350.0L791.4 345.1M617.3 406.5L802.8 631.2M646.2 533.4L586.2 818.5M565.1 635.1L304.7 766.0M434.9 635.1L170.3 513.2M353.8 533.4L284.1 250.4M382.7 406.5L560.5 175.6" stroke="currentColor" stroke-width="2"/><polygon points="500.0,350.0 617.3,406.5 646.2,533.4 565.1,635.1 434.9,635.1 353.8,533.4 382.7,406.5" fill="none" stroke="currentColor" stroke-width="2"/></g>
-    <path class="lens-glint" d="M278 318A300 300 0 0 1 418 214" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
-    <circle class="lens-dot" cx="500" cy="500" r="14"/>
-  </svg>
   <div class="wrap in">
     <h1 class="sr-only">{html.escape(SITE_TITLE)}: Tech by Dave, honest tech reviews</h1>
     <p class="hero-tag">{html.escape(HERO_SUBLINE)}</p>
