@@ -97,6 +97,7 @@ SOCIAL_LINKS = [
     ("Youtube", "https://www.youtube.com/@techby_dave"),
     ("tiktok", "https://www.tiktok.com/@techby_dave"),
     ("Pinterest", "https://ca.pinterest.com/techby_dave/"),
+    ("Flipboard", "https://flipboard.com/@techby_dave/techbydave-k0941nnuy"),
 ]
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -1429,6 +1430,8 @@ ICONS = {
     "pinterest": ('<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16'
                   'a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7'
                   'a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>', False),
+    # Flipboard's stepped "F" mark, as a simple filled shape.
+    "flipboard": ('<path d="M4 4h16v5.33h-5.33v5.34H9.33V20H4z"/>', True),
 }
 
 SEARCH_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
